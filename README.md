@@ -207,8 +207,13 @@ implements `ValidatorException` and carries a code from VAL 3200–3299:
 ## 9. Integrations
 
 ```php
-// kariricode/processor-pipeline, or anything that takes a contract Processor
-$pipeline->addProcessor(new ValidationProcessor($engine, ['email' => ['required', 'email']]));
+use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
+
+// kariricode/processor-pipeline 2, or anything that takes a contract Processor
+$pipeline = new Pipeline([
+    new ValidationProcessor($engine, ['email' => ['required', 'email']]),
+]);
+$valid = $pipeline->process(['email' => 'ana@example.com']);
 
 // a kariricode/contract container
 (new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR')))->register($container);
@@ -218,7 +223,9 @@ $engine = new ValidatorEngine(observer: static fn (object $event) => $dispatcher
 ```
 
 The processor returns valid input unchanged and throws
-`ValidationException` otherwise. The provider binds the registry, the
+`ValidationException` otherwise; in a processor-pipeline it reaches the
+caller as `PipelineExecutionException`, with the `ValidationException`
+as `getPrevious()`. The provider binds the registry, the
 message resolver, the engine and the `AttributeValidator` (bind a
 `PropertyInspector` for it). The observer receives a
 `ValidationStartedEvent` (field names, group) and a
