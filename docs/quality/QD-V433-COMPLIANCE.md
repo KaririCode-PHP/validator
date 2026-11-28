@@ -27,7 +27,7 @@ Measured locally on 2026-11-28 (§2). CI reported the same tests (565,
 | Conformance | `composer test-conformance` | all pass | 30 tests: `ArfaConformanceTest` 27 (25 rules and 2 documentation checks, §3), `CodeBlockRegistryTest` 3 | pass |
 | PHPStan | `composer phpstan` | level max on `src` and `tests`, strict and PHPUnit rules, cognitive complexity ≤ 15 | 0 errors | pass |
 | Psalm | `composer psalm` | level 1 on `src`, no baseline | 0 errors; `#[\Override]` required; `NoInterfaceProperties` suppressed in `psalm.xml` (tool limitation, ADR-007) | pass |
-| Coding standard | `composer cs-check` | PER-CS (E-045, E-046) | 0 of 108 files to fix | pass |
+| Coding standard | `composer cs-check` | PER-CS (E-045, E-046) | 0 of 111 files to fix | pass |
 | Complexity | `composer complexity`, `composer phpstan` | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4 per method of `src`; cognitive ≤ 15 (§13) | 238 methods; no accepted breach (empty baseline); one soft warning: `RuleContext` has 11 public methods (soft budget 10) | pass |
 | Mutation | `composer mutation` | MSI ≥ 80 and covered-code MSI ≥ 80 (§19.4) | 1,077 mutants: 1,074 killed, 3 escaped; MSI 99.72 %, covered-code MSI 99.72 %; mutation code coverage 100 % (§7) | pass |
 | Security | `composer security` | valid manifest and lock, no advisory, no secret | manifest and lock valid; no advisories in the runtime lock or in `.kcode/composer.lock`; secret scan 0 findings (self-test ok) | pass |
