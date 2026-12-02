@@ -57,7 +57,7 @@ Level 2 is the target. The controls above map to these tests:
 | Messages without values | `MessagesTest`, `ExceptionsTest` |
 | Strict comparisons | `LogicRulesTest` (choice), `NumericRulesTest`, `CollectionAndCrossFieldRulesTest` |
 | No static state | the conformance rule on static properties and variables |
-| No secrets committed | `tools/secret-scan.php` and its self-test |
+| No secrets committed | `kcode secret:scan` and its self-test |
 
 ## Supply Chain
 
