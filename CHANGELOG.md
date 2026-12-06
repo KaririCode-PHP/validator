@@ -18,7 +18,7 @@ updating from either.
 **Breaking**
 
 - PHP 8.4. Requires `kariricode/contract` ^2.12 and `kariricode/exception`
-  ^2.0.2; `kariricode/property-inspector` ^3.0 is a suggestion for
+  ^2.0.3; `kariricode/property-inspector` ^3.0 is a suggestion for
   attribute validation (ADR-003).
 - `ValidationRule` has `validate()` and `violation(ValidationContext)`;
   `getErrorCode()` and `getDefaultMessage()` are gone (ADR-001, ADR-005).
