@@ -78,6 +78,19 @@ final class AttributeValidatorTest extends TestCase
     }
 
     #[Test]
+    public function aMisspelledParameterInAnAttributeIsRefused(): void
+    {
+        $account = new class {
+            #[Validate(['length', ['minimum' => 12, 'max' => 64]])]
+            public string $password = 'ab';
+        };
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'password', rule: 'length', parameter: 'minimum', known: ['min', 'max']));
+
+        (new AttributeValidator(new ValidatorEngine(), new ReflectionInspector()))->validate($account);
+    }
+
+    #[Test]
     public function validateTakesPositionalRulesOnly(): void
     {
         self::assertSame(['required', ['length', ['min' => 1]]], (new Validate('required', ['length', ['min' => 1]]))->rules);

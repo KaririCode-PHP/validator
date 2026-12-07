@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Logic;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §1.
  */
-final readonly class NullableRule implements ValidationRule
+final readonly class NullableRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -42,5 +43,11 @@ final readonly class NullableRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'logic.nullable', message: 'The {field} must be null or valid.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

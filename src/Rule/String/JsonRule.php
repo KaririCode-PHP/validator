@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: RFC 8259; PHP json_validate(); SPEC-002 §2.
  */
-final readonly class JsonRule implements ValidationRule
+final readonly class JsonRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -40,5 +41,11 @@ final readonly class JsonRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'string.json', message: 'The {field} must be valid JSON.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

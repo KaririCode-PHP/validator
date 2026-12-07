@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Brazilian;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: Caixa Econômica Federal, PIS/PASEP check digit (modulo 11); SPEC-002 §10.
  */
-final readonly class PisRule implements ValidationRule
+final readonly class PisRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -59,5 +60,11 @@ final readonly class PisRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'brazilian.pis', message: 'The {field} is not a valid PIS/PASEP.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

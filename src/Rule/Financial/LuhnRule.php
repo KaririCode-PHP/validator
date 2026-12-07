@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Financial;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: ISO/IEC 7812-1:2017 Annex B; SPEC-002 §9.
  */
-final readonly class LuhnRule implements ValidationRule
+final readonly class LuhnRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -59,5 +60,11 @@ final readonly class LuhnRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'financial.luhn', message: 'The {field} is not a valid card number.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

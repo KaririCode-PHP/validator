@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: ULID specification (github.com/ulid/spec); SPEC-002 §2.
  */
-final readonly class UlidRule implements ValidationRule
+final readonly class UlidRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -40,5 +41,11 @@ final readonly class UlidRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'string.ulid', message: 'The {field} must be a valid ULID.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

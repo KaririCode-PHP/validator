@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Type;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -31,7 +32,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: PHP type functions; SPEC-002 §6.
  */
-final readonly class TypeRule implements ValidationRule
+final readonly class TypeRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -57,5 +58,11 @@ final readonly class TypeRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'type.mismatch', message: 'The {field} must be of type {type}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['type'];
     }
 }

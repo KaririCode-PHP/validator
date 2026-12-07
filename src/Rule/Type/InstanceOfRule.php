@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Type;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §6.
  */
-final readonly class InstanceOfRule implements ValidationRule
+final readonly class InstanceOfRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -48,5 +49,11 @@ final readonly class InstanceOfRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'type.instance_of', message: 'The {field} must be an instance of {class}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['class'];
     }
 }

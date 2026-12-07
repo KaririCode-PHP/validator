@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\CrossField;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §8.
  */
-final readonly class DifferentFromRule implements ValidationRule
+final readonly class DifferentFromRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -42,5 +43,11 @@ final readonly class DifferentFromRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'crossfield.different_from', message: 'The {field} must differ from {other}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['other'];
     }
 }

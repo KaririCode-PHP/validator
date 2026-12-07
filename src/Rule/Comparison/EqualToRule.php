@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Comparison;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §5.
  */
-final readonly class EqualToRule implements ValidationRule
+final readonly class EqualToRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -45,5 +46,11 @@ final readonly class EqualToRule implements ValidationRule
     private function expected(ValidationContext $context): mixed
     {
         return $context->hasParameter('expected') ? $context->parameter('expected') : throw InvalidRuleException::missingParameter(field: $context->field, parameter: 'expected');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['expected'];
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: RFC 3986 §3.1; OWASP ASVS 5.0 V1.2 (URL encoding and allow-listed schemes); SPEC-002 §2.
  */
-final readonly class UrlRule implements ValidationRule
+final readonly class UrlRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -67,5 +68,11 @@ final readonly class UrlRule implements ValidationRule
 
         /** @var list<string> $schemes */
         return array_map(strtolower(...), $schemes);
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['schemes'];
     }
 }

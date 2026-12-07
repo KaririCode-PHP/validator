@@ -41,6 +41,7 @@ enum ValidatorCode: int implements ErrorCode
     case MissingRuleParameter = 3204;
     case InvalidRuleParameter = 3205;
     case NamedAttributeArguments = 3206;
+    case UnknownRuleParameter = 3207;
     case InvalidSetting = 3220;
     case InvalidBinding = 3221;
     case ValidationFailed = 3230;

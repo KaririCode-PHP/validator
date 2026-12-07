@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Numeric;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: PHP FILTER_VALIDATE_INT; SPEC-002 §3.
  */
-final readonly class IntegerRule implements ValidationRule
+final readonly class IntegerRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -41,5 +42,11 @@ final readonly class IntegerRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'numeric.integer', message: 'The {field} must be an integer.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

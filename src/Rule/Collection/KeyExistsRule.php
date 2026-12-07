@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Collection;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §7.
  */
-final readonly class KeyExistsRule implements ValidationRule
+final readonly class KeyExistsRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -47,5 +48,11 @@ final readonly class KeyExistsRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'collection.key_exists', message: 'The {field} must contain the key {key}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['key'];
     }
 }

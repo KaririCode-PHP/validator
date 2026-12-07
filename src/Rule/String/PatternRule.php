@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -31,7 +32,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: PHP PCRE; SPEC-002 §2.
  */
-final readonly class PatternRule implements ValidationRule
+final readonly class PatternRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -59,5 +60,11 @@ final readonly class PatternRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'string.pattern', message: 'The {field} format is invalid.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['pattern'];
     }
 }

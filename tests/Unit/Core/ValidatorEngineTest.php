@@ -6,8 +6,10 @@ namespace KaririCode\Validator\Tests\Unit\Core;
 
 use ArrayObject;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\MessageResolver;
 use KaririCode\Validator\Contract\ValidationContext;
+use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\DefaultMessageResolver;
 use KaririCode\Validator\Core\InMemoryRuleRegistry;
 use KaririCode\Validator\Core\ValidatorEngine;
@@ -18,6 +20,7 @@ use KaririCode\Validator\Exception\ValidatorCode;
 use KaririCode\Validator\Result\ValidationError;
 use KaririCode\Validator\Rule\Logic\CallbackRule;
 use KaririCode\Validator\Rule\String\EmailRule;
+use KaririCode\Validator\Rule\String\LengthRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -111,6 +114,64 @@ final class ValidatorEngineTest extends TestCase
         $this->expectExceptionObject(InvalidRuleException::unknownAlias('emial'));
 
         (new ValidatorEngine())->validate(['email' => 'x'], ['email' => [['emial', []]]]);
+    }
+
+    #[Test]
+    public function aParameterTheRuleDoesNotReadIsRefusedBeforeTheFieldIsRead(): void
+    {
+        $engine = new ValidatorEngine();
+
+        try {
+            $engine->validate([], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
+            self::fail('A misspelled parameter was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertSame(ValidatorCode::UnknownRuleParameter, $exception->errorCode);
+            self::assertSame('[VAL_3207] The rule "length" on field "password" has no parameter "minimum"; it takes "min", "max".', $exception->getMessage());
+        }
+
+        try {
+            $engine->validate(['feed' => 'ftp://example.com/feed.xml'], ['feed' => [['url', ['scheme' => ['ftp']]]]]);
+            self::fail('A misspelled parameter was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertSame('[VAL_3207] The rule "url" on field "feed" has no parameter "scheme"; it takes "schemes".', $exception->getMessage());
+        }
+
+        try {
+            $engine->validate(['code' => 'x'], ['code' => [[new LengthRule(), ['min' => 1, 'maxx' => 3]]]]);
+            self::fail('A misspelled parameter of a rule instance was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Rule\\\\String\\\\LengthRule" on field "code" has no parameter "maxx"; it takes "min", "max".', $exception->getMessage());
+        }
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'email', rule: 'email', parameter: 'strict', known: []));
+        $engine->validate(['email' => 'ana@example.com'], ['email' => [['email', ['strict' => true]]]]);
+    }
+
+    #[Test]
+    public function aCustomRuleThatDeclaresItsParametersIsCheckedToo(): void
+    {
+        $multiple = new readonly class implements ValidationRule, DeclaresParameters {
+            public function validate(mixed $value, ValidationContext $context): bool
+            {
+                return is_int($value) && $value % $context->intParameter('of', 2) === 0;
+            }
+
+            public function violation(ValidationContext $context): \KaririCode\Validator\Result\Violation
+            {
+                return new \KaririCode\Validator\Result\Violation(code: 'custom.multiple', message: 'The {field} must be a multiple of {of}.');
+            }
+
+            public function parameterNames(): array
+            {
+                return ['of'];
+            }
+        };
+        $engine = new ValidatorEngine();
+
+        self::assertSame(['qty' => ['The qty must be a multiple of 5.']], $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['of' => 5]]]])->messages());
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'qty', rule: get_debug_type($multiple), parameter: 'factor', known: ['of']));
+        $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['factor' => 5]]]]);
     }
 
     #[Test]

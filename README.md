@@ -52,9 +52,9 @@ a coded exception instead of passing or failing silently.
 - **Messages** — a catalog in en, pt_BR and es, custom messages per
   locale, a pluggable `MessageResolver`; a bound the rule applied by
   default still appears in the message (ADR-005).
-- **Strict parameters** — a missing bound, a misspelled type, a pattern
-  that does not compile throw `InvalidRuleException` with a VAL code
-  (ADR-004).
+- **Strict parameters** — a missing bound, a misspelled type or
+  parameter name, a pattern that does not compile throw
+  `InvalidRuleException` with a VAL code (ADR-004, ADR-009).
 - **Integrations** — a kariricode/contract `Processor` and `Validator`
   for pipelines, a `ServiceProvider` for containers, an observer that
   receives start and completion events (ADR-006).
@@ -124,7 +124,14 @@ A rule map lists, per field, the rule definitions to apply in order:
 | rule with parameters | `[new CompositeRule('custom.code', 'The {field} is invalid.', new LengthRule(), new PatternRule()), ['max' => 8, 'pattern' => '/\A\d+\z/']]` |
 
 Field names are dotted paths into nested arrays; a key that contains
-dots itself is matched first. A missing field reads as null.
+dots itself is matched first. A missing field reads as null. A
+parameter name the rule does not read throws instead of being ignored:
+
+```php
+$engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
+// InvalidRuleException: [VAL_3207] The rule "length" on field "password"
+// has no parameter "minimum"; it takes "min", "max".
+```
 
 Register your own rules under an alias:
 
@@ -135,6 +142,13 @@ $engine->registry->register('even', new CallbackRule(
     message: 'The {field} must be even.',
 ));
 ```
+
+A rule class of your own that reads parameters can implement
+`Contract\DeclaresParameters` and list their names in
+`parameterNames()`; the engine then refuses any other name in its
+definitions, as it does for the built-in rules. Without it, and for
+`CallbackRule`, `CompositeRule` and the other rules built in code, the
+parameters reach the rule unchecked.
 
 ## The rules
 

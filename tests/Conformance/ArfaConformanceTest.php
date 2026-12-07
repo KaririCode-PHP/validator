@@ -319,7 +319,7 @@ final class ArfaConformanceTest extends TestCase
             }
         }
 
-        self::assertSame(4, $checked);
+        self::assertSame(5, $checked);
     }
 
     /** ARFA 1.3 E-003: only the code table is backed, because getCode() reads its integer. */
@@ -375,7 +375,7 @@ final class ArfaConformanceTest extends TestCase
             $codes[$case->value] = $case->name;
         }
 
-        self::assertCount(10, $codes);
+        self::assertCount(11, $codes);
         self::assertSame('VAL', ValidatorCode::prefix());
         self::assertSame([self::ERROR_CODE_MIN, self::ERROR_CODE_MAX], [ValidatorCode::block()->first, ValidatorCode::block()->last]);
     }
@@ -558,7 +558,7 @@ final class ArfaConformanceTest extends TestCase
     public function documentationFollowsTheCanonicalLayout(): void
     {
         $adrs = self::glob('/docs/adr/ADR-*.md');
-        self::assertCount(8, $adrs);
+        self::assertCount(9, $adrs);
 
         foreach ($adrs as $path) {
             $adr = (string) file_get_contents($path);

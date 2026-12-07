@@ -17,7 +17,7 @@ The rules themselves are specified in SPEC-002.
 src/
 ├── Attribute/      Validate, ValidationGroup
 ├── Configuration/  ValidatorConfiguration
-├── Contract/       ValidationRule, ValidationContext, RuleRegistry, MessageResolver
+├── Contract/       ValidationRule, DeclaresParameters, ValidationContext, RuleRegistry, MessageResolver
 ├── Core/           ValidatorEngine, RuleContext, InMemoryRuleRegistry, DefaultMessageResolver, MessageCatalog,
 │                   AttributeValidator, AttributeRules; DataPath, NumericValue, DateValue, Blank (shared by rules)
 ├── Event/          ValidationStartedEvent, ValidationCompletedEvent
@@ -32,7 +32,8 @@ src/
 validate(data, fieldRules, group)
   ├── ValidationStartedEvent ─► observer
   ├── for each field: RuleContext(data, field, group)
-  │     ├── definitions → [rule, parameters] (InvalidRuleException when malformed)
+  │     ├── definitions → [rule, parameters] (InvalidRuleException when malformed
+  │     │     or when a parameter name is not one the rule declares)
   │     ├── value = DataPath(data, field); null and 'nullable' → skip
   │     └── for each rule: validate(value, context + parameters)
   │           └── false → violation() → MessageResolver → ValidationError
@@ -53,6 +54,7 @@ failure. Invariants:
 | R-2 | A rule returns false for value types it does not handle; it never throws for input. |
 | R-3 | A rule reads its parameters before the value, through the typed readers, so a misconfiguration throws whatever the value. |
 | R-4 | `violation()` is called with the context `validate()` returned false for. |
+| R-5 | A rule registered by alias declares the parameter names it reads in `validate()` and `violation()` (`DeclaresParameters::parameterNames()`), and the engine refuses any other name (VAL_3207). The five rules built in code, and custom rules without the interface, are not checked (ADR-009). |
 
 ## 4. The Context
 
@@ -86,7 +88,12 @@ is a list of definitions:
 | `[alias or rule, parameters]` | with parameters, a map of names to values |
 
 Anything else throws `InvalidRuleException::invalidDefinition`
-(VAL_3203); an unknown alias throws VAL_3202.
+(VAL_3203); an unknown alias throws VAL_3202. When the rule implements
+`DeclaresParameters`, each parameter name is checked against
+`parameterNames()` while the field's definitions are resolved, before
+the field is read; any other name throws VAL_3207, naming the rule by
+its alias, or by its class when the definition holds an instance
+(ADR-009).
 
 ## 6. Results, Errors and Violations
 
@@ -147,6 +154,7 @@ Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
 | 3204 | InvalidRuleException | Configuration | missingParameter, missingBounds |
 | 3205 | InvalidRuleException | Configuration | invalidParameter |
 | 3206 | InvalidRuleException | Configuration | namedArguments |
+| 3207 | InvalidRuleException | Configuration | unknownParameter |
 | 3220 | ConfigurationException | Configuration | invalidSetting |
 | 3221 | ConfigurationException | Configuration | invalidBinding |
 | 3230 | ValidationException | Validation | failed (carries the result) |
@@ -181,7 +189,7 @@ Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
 |---|---|
 | src/Attribute | 2 |
 | src/Configuration | 1 |
-| src/Contract | 4 |
+| src/Contract | 5 |
 | src/Core | 11 |
 | src/Event | 2 |
 | src/Exception | 6 |
@@ -189,7 +197,7 @@ Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
 | src/Provider | 1 |
 | src/Result | 3 |
 | src/Rule | 57 |
-| tests/Unit | 13 |
+| tests/Unit | 14 |
 | tests/Integration | 1 |
 | tests/Conformance | 2 |
-| tests/Support | 4 |
+| tests/Support | 5 |

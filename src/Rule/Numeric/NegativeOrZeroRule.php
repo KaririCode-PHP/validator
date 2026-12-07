@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Numeric;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\NumericValue;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §3.
  */
-final readonly class NegativeOrZeroRule implements ValidationRule
+final readonly class NegativeOrZeroRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -43,5 +44,11 @@ final readonly class NegativeOrZeroRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'numeric.negative_or_zero', message: 'The {field} must be negative or zero.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Brazilian;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: Receita Federal do Brasil, CPF check digit algorithm (modulo 11); SPEC-002 §10.
  */
-final readonly class CpfRule implements ValidationRule
+final readonly class CpfRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -60,5 +61,11 @@ final readonly class CpfRule implements ValidationRule
         }
 
         return $sum * 10 % 11 % 10;
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

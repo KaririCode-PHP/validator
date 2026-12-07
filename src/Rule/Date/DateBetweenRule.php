@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Date;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\DateValue;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §4.
  */
-final readonly class DateBetweenRule implements ValidationRule
+final readonly class DateBetweenRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -46,5 +47,11 @@ final readonly class DateBetweenRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'date.between', message: 'The {field} must be a date between {after} and {before}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['after', 'before', 'format'];
     }
 }

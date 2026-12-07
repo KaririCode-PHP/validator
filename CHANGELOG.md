@@ -4,6 +4,28 @@ All notable changes to `kariricode/validator` are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `Contract\DeclaresParameters`: a rule lists the parameter names it
+  reads in `parameterNames()`. The 52 rules registered by alias
+  implement it. A custom rule that implements it is checked like a
+  built-in one; one that does not, and the five rules built in code,
+  receive their parameters unchecked, as before (ADR-009).
+- `ValidatorCode::UnknownRuleParameter` (3207) and
+  `InvalidRuleException::unknownParameter()`.
+
+### Fixed
+
+- A parameter name a rule does not read is refused with
+  `InvalidRuleException` (VAL_3207) while the field's definitions are
+  resolved, before the field is read, for rule maps and `#[Validate]`
+  alike. 3.0.0 ignored it and the rule ran without the constraint:
+  `['length', ['minimum' => 12, 'max' => 64]]` accepted "ab". A rule
+  map that relied on that silence now throws
+  ([#6](https://github.com/KaririCode-PHP/validator/issues/6)).
+
 ## [3.0.0] — 2026-11-28
 
 A new line, built from the September 2026 component tarball (57 rules,

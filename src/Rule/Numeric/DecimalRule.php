@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Numeric;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\NumericValue;
@@ -32,7 +33,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §3.
  */
-final readonly class DecimalRule implements ValidationRule
+final readonly class DecimalRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -62,5 +63,11 @@ final readonly class DecimalRule implements ValidationRule
         $places = $context->intParameter('places', 2);
 
         return $places >= 0 ? $places : throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'places', expected: '0 or more', given: (string) $places);
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['places'];
     }
 }

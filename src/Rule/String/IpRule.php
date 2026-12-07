@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: RFC 791; RFC 4291 §2.2; PHP FILTER_VALIDATE_IP; SPEC-002 §2.
  */
-final readonly class IpRule implements ValidationRule
+final readonly class IpRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -50,5 +51,11 @@ final readonly class IpRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'string.ip', message: 'The {field} must be a valid IP address.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['version'];
     }
 }

@@ -6,6 +6,7 @@ namespace KaririCode\Validator\Core;
 
 use Closure;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\MessageResolver;
 use KaririCode\Validator\Contract\RuleRegistry;
 use KaririCode\Validator\Contract\ValidationRule;
@@ -34,7 +35,8 @@ use KaririCode\Validator\Rule\Logic\NullableRule;
  *
  * Preconditions: a rule definition is an alias, a ValidationRule, or a
  * list [alias or rule, parameters]; anything else is an
- * InvalidRuleException, as is an unknown alias or a missing parameter.
+ * InvalidRuleException, as is an unknown alias, a missing parameter, or a
+ * parameter name a rule that implements DeclaresParameters does not read.
  *
  * Thread-safety: immutable; the registry is read, never written.
  *
@@ -48,7 +50,7 @@ use KaririCode\Validator\Rule\Logic\NullableRule;
  *     );
  *     $result->messages(); // ['age' => ['The age must be at least 18.']]
  *
- * References: ADR-001; ADR-002; ADR-006; SPEC-001.
+ * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
  */
 final readonly class ValidatorEngine
 {
@@ -156,7 +158,13 @@ final readonly class ValidatorEngine
             throw InvalidRuleException::invalidDefinition(field: $field, reason: 'a rule is an alias, a ValidationRule, or [alias or rule, parameters]');
         }
 
-        return [$this->rule($field, $definition[0] ?? null), $this->parameters($field, $definition[1] ?? [])];
+        /** @var mixed $named */
+        $named = $definition[0] ?? null;
+        $rule = $this->rule($field, $named);
+        $parameters = $this->parameters($field, $definition[1] ?? []);
+        $this->refuseUnknownParameters(field: $field, rule: $rule, ruleName: is_string($named) ? $named : get_debug_type($rule), parameters: $parameters);
+
+        return [$rule, $parameters];
     }
 
     private function rule(string $field, mixed $rule): ValidationRule
@@ -179,6 +187,25 @@ final readonly class ValidatorEngine
 
         /** @var array<string, mixed> $parameters */
         return $parameters;
+    }
+
+    /**
+     * @param string               $ruleName   the alias the definition used, or the rule's class
+     * @param array<string, mixed> $parameters
+     */
+    private function refuseUnknownParameters(string $field, ValidationRule $rule, string $ruleName, array $parameters): void
+    {
+        if (!$rule instanceof DeclaresParameters) {
+            return;
+        }
+
+        $known = $rule->parameterNames();
+
+        foreach (array_keys($parameters) as $name) {
+            if (!in_array(needle: $name, haystack: $known, strict: true)) {
+                throw InvalidRuleException::unknownParameter(field: $field, rule: $ruleName, parameter: $name, known: $known);
+            }
+        }
     }
 
     private function fieldIsDone(int $errors): bool

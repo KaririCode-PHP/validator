@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: Unicode TR #18 (properties L and N); SPEC-002 §2.
  */
-final readonly class AlphanumericRule implements ValidationRule
+final readonly class AlphanumericRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -41,5 +42,11 @@ final readonly class AlphanumericRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'string.alphanumeric', message: 'The {field} must contain only letters and numbers.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

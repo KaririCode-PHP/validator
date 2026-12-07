@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Date;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\DateValue;
@@ -31,7 +32,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: PHP DateTimeImmutable::createFromFormat(); SPEC-002 §4.
  */
-final readonly class DateBeforeRule implements ValidationRule
+final readonly class DateBeforeRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -47,5 +48,11 @@ final readonly class DateBeforeRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'date.before', message: 'The {field} must be a date before {before}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['before', 'format'];
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §2.
  */
-final readonly class StartsWithRule implements ValidationRule
+final readonly class StartsWithRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -49,5 +50,11 @@ final readonly class StartsWithRule implements ValidationRule
         $affix = $context->stringParameter($name);
 
         return $affix !== '' ? $affix : throw InvalidRuleException::invalidParameter(field: $context->field, parameter: $name, expected: 'a non-empty string');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['prefix'];
     }
 }

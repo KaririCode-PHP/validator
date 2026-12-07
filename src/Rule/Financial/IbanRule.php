@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Financial;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: ISO 13616-1:2020; ISO/IEC 7064:2003 (MOD 97-10); SPEC-002 §9.
  */
-final readonly class IbanRule implements ValidationRule
+final readonly class IbanRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -59,5 +60,11 @@ final readonly class IbanRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'financial.iban', message: 'The {field} is not a valid IBAN.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

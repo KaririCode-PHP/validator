@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Comparison;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\NumericValue;
@@ -29,7 +30,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §5.
  */
-final readonly class LessThanOrEqualRule implements ValidationRule
+final readonly class LessThanOrEqualRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -44,5 +45,11 @@ final readonly class LessThanOrEqualRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'comparison.less_than_or_equal', message: 'The {field} must be less than or equal to {threshold}.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['threshold'];
     }
 }

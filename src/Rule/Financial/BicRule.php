@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Financial;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: ISO 9362:2022; SPEC-002 §9.
  */
-final readonly class BicRule implements ValidationRule
+final readonly class BicRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -42,5 +43,11 @@ final readonly class BicRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'financial.bic', message: 'The {field} is not a valid BIC/SWIFT code.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

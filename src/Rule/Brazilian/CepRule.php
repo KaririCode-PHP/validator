@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Brazilian;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -28,7 +29,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: Correios, Código de Endereçamento Postal; SPEC-002 §10.
  */
-final readonly class CepRule implements ValidationRule
+final readonly class CepRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -40,5 +41,11 @@ final readonly class CepRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'brazilian.cep', message: 'The {field} is not a valid CEP.');
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

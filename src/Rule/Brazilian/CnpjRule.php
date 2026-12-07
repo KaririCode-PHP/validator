@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Brazilian;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Result\Violation;
@@ -34,7 +35,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: IN RFB nº 2.229/2024; RFB, Perguntas e Respostas sobre o CNPJ alfanumérico (questions 1, 2 and 14); NT Conjunta DF-e 2025.001 (pattern [A-Z0-9]{12}[0-9]{2}); SPEC-002 §10.
  */
-final readonly class CnpjRule implements ValidationRule
+final readonly class CnpjRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -69,5 +70,11 @@ final readonly class CnpjRule implements ValidationRule
         $remainder = $sum % 11;
 
         return $remainder < 2 ? 0 : 11 - $remainder;
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

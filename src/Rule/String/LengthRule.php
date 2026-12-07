@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\String;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: SPEC-002 §2.
  */
-final readonly class LengthRule implements ValidationRule
+final readonly class LengthRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -73,5 +74,11 @@ final readonly class LengthRule implements ValidationRule
         }
 
         return [$min, $max];
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['min', 'max'];
     }
 }

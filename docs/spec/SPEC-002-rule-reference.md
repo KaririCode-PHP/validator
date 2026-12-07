@@ -5,7 +5,9 @@
 
 Every rule returns false for value types it does not handle and reads
 its parameters before the value; a missing parameter throws VAL_3204, a
-parameter of the wrong type VAL_3205 (SPEC-001 §4). "Bare or formatted"
+parameter of the wrong type VAL_3205 (SPEC-001 §4). A rule registered
+by alias declares the names in its Parameters column, so any other name
+throws VAL_3207 while the rule map is resolved (SPEC-001 R-5). "Bare or formatted"
 means each separator is optional. Error codes are the keys of
 `MessageCatalog` (en, pt_BR, es).
 

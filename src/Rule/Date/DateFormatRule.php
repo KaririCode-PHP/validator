@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Rule\Date;
 
+use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\DateValue;
@@ -30,7 +31,7 @@ use KaririCode\Validator\Result\Violation;
  *
  * References: ISO 8601-1:2019 (the default format); PHP DateTimeImmutable::createFromFormat(); SPEC-002 §4.
  */
-final readonly class DateFormatRule implements ValidationRule
+final readonly class DateFormatRule implements ValidationRule, DeclaresParameters
 {
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
@@ -48,5 +49,11 @@ final readonly class DateFormatRule implements ValidationRule
     public function violation(ValidationContext $context): Violation
     {
         return new Violation(code: 'date.format', message: 'The {field} must be a date in the format {format}.', parameters: ['format' => $context->stringParameter('format', 'Y-m-d')]);
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['format'];
     }
 }
