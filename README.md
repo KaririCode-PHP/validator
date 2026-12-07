@@ -1,20 +1,42 @@
 # KaririCode Validator
 
 [![CI](https://github.com/KaririCode-PHP/validator/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/validator/actions/workflows/ci.yml)
-![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4)
-![ARFA 1.3 level 1](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)
-![License MIT](https://img.shields.io/badge/license-MIT-green)
+[![Packagist](https://img.shields.io/packagist/v/kariricode/validator)](https://packagist.org/packages/kariricode/validator)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
+[![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%202-blue)](SECURITY.md)
 
-Rule-based data validation for PHP 8.4: 57 built-in rules, from strings
-and numbers to IBANs and Brazilian documents (the alphanumeric CNPJ
-included), applied to arrays by a rule map or to objects by `#[Validate]`
-attributes. Every failing rule of every field is reported, with a
-message in English, Portuguese or Spanish; a rule written down wrongly
-is the application's mistake and throws a coded exception instead of
-passing or failing silently. Part of the KaririCode Framework; Spec
-V4.3.3, ARFA 1.3 level 1.
+Validates data with 57 rules, collect-all results and localized messages, per field or through attributes.
 
-## 1. Features
+Rule-based data validation for PHP 8.4: 57 built-in rules, from strings and
+numbers to IBANs and Brazilian documents (the alphanumeric CNPJ included),
+applied to arrays by a rule map or to objects by `#[Validate]` attributes. Every
+failing rule of every field is reported, with a message in English, Portuguese
+or Spanish; a rule written down wrongly is the application's mistake and throws
+a coded exception instead of passing or failing silently.
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Rule maps](#rule-maps)
+- [The rules](#the-rules)
+- [Attributes](#attributes)
+- [Results and messages](#results-and-messages)
+- [Integrations](#integrations)
+- [Errors](#errors)
+- [Conformance](#conformance)
+- [Development](#development)
+- [Documentation](#documentation)
+- [Security](#security)
+- [Contributing](#contributing)
+- [Changelog](#changelog)
+- [License](#license)
+
+## Features
 
 - **57 rules** in ten groups: logic, strings, numbers, comparisons,
   dates, types, collections, cross-field, financial, Brazilian
@@ -39,16 +61,18 @@ V4.3.3, ARFA 1.3 level 1.
 - **No dependencies** beyond kariricode/contract and
   kariricode/exception.
 
-## 2. Installation
+## Requirements
+
+PHP 8.4 or later.
+
+## Installation
 
 ```bash
 composer require kariricode/validator
 composer require kariricode/property-inspector   # only for #[Validate] on objects
 ```
 
-PHP 8.4 or later.
-
-## 3. Quick Start
+## Usage
 
 ```php
 <?php
@@ -88,7 +112,7 @@ echo json_encode($result->messages(), JSON_PRETTY_PRINT), PHP_EOL;
 `cnpj` passes (it is the Receita Federal's example of an alphanumeric
 CNPJ) and `nickname` is null, so 'nullable' skips its other rules.
 
-## 4. Rule Maps
+## Rule maps
 
 A rule map lists, per field, the rule definitions to apply in order:
 
@@ -112,7 +136,7 @@ $engine->registry->register('even', new CallbackRule(
 ));
 ```
 
-## 5. The Rules
+## The rules
 
 | Group | Aliases |
 |---|---|
@@ -141,7 +165,7 @@ parameters and what it accepts. Points worth knowing:
   PHP would roll over (February 30); bounds may be strings in the
   format or `DateTimeInterface` objects.
 
-## 6. Attributes
+## Attributes
 
 ```php
 use KaririCode\PropertyInspector\Core\ReflectionPropertyInspector;
@@ -172,7 +196,7 @@ $result = $validator->validate($signUp, 'create');   // skips $id
 A property without `#[ValidationGroup]` is validated in every group.
 Cross-field rules see the properties that carry `#[Validate]`.
 
-## 7. Results and Messages
+## Results and messages
 
 `ValidationResult` holds `ValidationError`s (field, error code, message,
 parameters) in the order the rules ran: `isValid()`, `errorsFor()`,
@@ -191,20 +215,7 @@ rule's own message. Placeholders take the rule's parameters and the
 field name; a value the rule applied by default (`decimal`'s two places)
 is filled in too.
 
-## 8. Exceptions
-
-Invalid input is reported in the result. Exceptions are for mistakes in
-the rules and for callers that asked for one; every exception
-implements `ValidatorException` and carries a code from VAL 3200–3299:
-
-| Code | Exception | Family | Meaning |
-|---|---|---|---|
-| 3201–3206 | InvalidRuleException | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments |
-| 3220–3221 | ConfigurationException | Configuration | a setting out of range, a container binding of the wrong type |
-| 3230 | ValidationException | Validation | input failed where an exception was asked for (it carries the result) |
-| 3240 | UnsupportedInputException | Validation | the processor received something other than an array |
-
-## 9. Integrations
+## Integrations
 
 ```php
 use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
@@ -232,14 +243,29 @@ message resolver, the engine and the `AttributeValidator` (bind a
 `ValidationCompletedEvent` (result, duration in ms); neither carries
 values.
 
-## 10. Security
+## Errors
 
-Validation is an input control: run it before the data reaches anything
-that trusts it, and validate on the server. Messages are plain text;
-escape them where you render HTML. See [SECURITY.md](SECURITY.md) for
-the threat model and the ASVS 5.0 mapping.
+Invalid input is reported in the result. Exceptions are for mistakes in
+the rules and for callers that asked for one; every exception
+implements `ValidatorException` and carries a code from VAL 3200–3299:
 
-## 11. Architecture and Quality
+| Code | Exception | Family | Meaning |
+|---|---|---|---|
+| 3201–3206 | InvalidRuleException | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments |
+| 3220–3221 | ConfigurationException | Configuration | a setting out of range, a container binding of the wrong type |
+| 3230 | ValidationException | Validation | input failed where an exception was asked for (it carries the result) |
+| 3240 | UnsupportedInputException | Validation | the processor received something other than an array |
+
+## Conformance
+
+| Standard | Declared in `composer.json` |
+|---|---|
+| KaririCode Specification | V4.3.3 |
+| ARFA | 1.3, level 1 |
+| OWASP ASVS | 5.0, level 2 |
+| Error codes | VAL 3200–3299 |
+
+### Quality gates
 
 | Gate | Result |
 |---|---|
@@ -252,6 +278,51 @@ The gates run through KaririCode Devkit (`kcode`); see
 [CONTRIBUTING.md](CONTRIBUTING.md). Design decisions are in
 [docs/adr](docs/adr), the specification in [docs/spec](docs/spec).
 
-## 12. License
+## Development
 
-MIT — see [LICENSE](LICENSE).
+The tools come from
+[KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`); nothing
+is in `require-dev`.
+
+```bash
+composer install   # the runtime dependencies
+kcode init         # the toolchain pinned in devkit.php, into .kcode/
+composer check     # every gate: style, static analysis, complexity, tests, mutation
+composer test      # the test suites
+composer mutation  # mutation testing
+composer security  # Composer audit and the secret scan
+composer sbom      # CycloneDX SBOM
+```
+
+## Documentation
+
+- [SPEC-001: KaririCode\Validator 3.0 — The Engine](docs/spec/SPEC-001-validation-engine.md)
+- [SPEC-002: KaririCode\Validator 3.0 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [Architecture decision records](docs/adr) (8)
+- [QD-V433-COMPLIANCE: kariricode/validator 3.0.0](docs/quality/QD-V433-COMPLIANCE.md)
+- [KaririCode\Validator — Documentation](docs/README.md)
+
+## Security
+
+Validation is an input control: run it before the data reaches anything
+that trusts it, and validate on the server. Messages are plain text;
+escape them where you render HTML. See [SECURITY.md](SECURITY.md) for
+the threat model and the ASVS 5.0 mapping.
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes;
+please do not open a public issue.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the code rules.
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/validator/issues); pull
+requests must pass `composer check`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE) © KaririCode Framework
