@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-08
+
+Upgrading changes only rule maps and `#[Validate]` attributes that
+name a parameter their rule does not read: they now throw VAL_3207,
+where 3.0.0 ignored the name.
+
 ### Added
 
 - `Contract\DeclaresParameters`: a rule lists the parameter names it
@@ -26,7 +32,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   map that relied on that silence now throws
   ([#6](https://github.com/KaririCode-PHP/validator/issues/6)).
 
-## [3.0.0] — 2026-11-28
+## [3.0.0] — 2026-12-07
 
 A new line, built from the September 2026 component tarball (57 rules,
 ARFA 1.3) with the alphanumeric CNPJ of the March 2026 main line, and
