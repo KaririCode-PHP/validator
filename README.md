@@ -81,7 +81,7 @@ declare(strict_types=1);
 
 use KaririCode\Validator\Core\ValidatorEngine;
 
-require __DIR__ . '/vendor/autoload.php';
+require 'vendor/autoload.php';
 
 $engine = new ValidatorEngine();
 
@@ -128,6 +128,7 @@ dots itself is matched first. A missing field reads as null. A
 parameter name the rule does not read throws instead of being ignored:
 
 ```php
+// illustrative — shows the exception a misspelled parameter throws
 $engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
 // InvalidRuleException: [VAL_3207] The rule "length" on field "password"
 // has no parameter "minimum"; it takes "min", "max".
@@ -136,6 +137,8 @@ $engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' =>
 Register your own rules under an alias:
 
 ```php
+use KaririCode\Validator\Rule\Logic\CallbackRule;
+
 $engine->registry->register('even', new CallbackRule(
     static fn (mixed $value): bool => is_int($value) && $value % 2 === 0,
     errorCode: 'custom.even',
@@ -182,6 +185,7 @@ parameters and what it accepts. Points worth knowing:
 ## Attributes
 
 ```php
+// illustrative — needs kariricode/property-inspector, the suggested implementation of the Inspection ports
 use KaririCode\PropertyInspector\Core\ReflectionPropertyInspector;
 use KaririCode\Validator\Attribute\Validate;
 use KaririCode\Validator\Attribute\ValidationGroup;
@@ -217,6 +221,9 @@ parameters) in the order the rules ran: `isValid()`, `errorsFor()`,
 `firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()`.
 
 ```php
+use KaririCode\Validator\Configuration\ValidatorConfiguration;
+use KaririCode\Validator\Core\ValidatorEngine;
+
 $engine = new ValidatorEngine(configuration: new ValidatorConfiguration(
     defaultLocale: 'pt_BR',
     failFast: true,
@@ -232,6 +239,7 @@ is filled in too.
 ## Integrations
 
 ```php
+// illustrative — needs kariricode/processor-pipeline and the other processors of the pipeline
 use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
 
 // kariricode/processor-pipeline 2, or anything that takes a contract Processor
