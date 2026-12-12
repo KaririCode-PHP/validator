@@ -27,6 +27,7 @@ a coded exception instead of passing or failing silently.
 - [Attributes](#attributes)
 - [Results and messages](#results-and-messages)
 - [Integrations](#integrations)
+- [Limits](#limits)
 - [Errors](#errors)
 - [Conformance](#conformance)
 - [Compatibility](#compatibility)
@@ -265,6 +266,12 @@ message resolver, the engine and the `AttributeValidator` (bind a
 `ValidationStartedEvent` (field names, group) and a
 `ValidationCompletedEvent` (result, duration in ms); neither carries
 values.
+
+## Limits
+
+- Messages are plain text: HTML rendering must escape them ([ADR-005](docs/adr/ADR-005-violations-messages-and-locales.md)).
+- Cross-field rules on objects see only the properties that carry `#[Validate]`, and attribute validation needs an implementation of the Inspection ports ([ADR-003](docs/adr/ADR-003-attributes-through-the-inspection-ports.md)).
+- Parameters a configuration file delivers as strings ("3") must be cast before they reach a rule ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
 
 ## Errors
 
