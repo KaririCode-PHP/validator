@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Result;
 
+use KaririCode\Contract\Result\ValidationError as ValidationErrorContract;
+use KaririCode\Contract\Result\ValidationResult as ValidationResultContract;
 use KaririCode\Validator\Result\ValidationError;
 use KaririCode\Validator\Result\ValidationResult;
 use KaririCode\Validator\Result\Violation;
@@ -31,6 +33,44 @@ final class ValidationResultTest extends TestCase
         self::assertSame([], $result->failedFields());
         self::assertSame([], $result->messages());
         self::assertNull($result->firstErrorFor('email'));
+    }
+
+    #[Test]
+    public function theResultAndItsErrorsAreTheContractTypes(): void
+    {
+        $error = new ValidationError('email', 'string.email', 'Bad email.');
+        $result = new ValidationResult($error);
+
+        self::assertContains(ValidationResultContract::class, class_implements(ValidationResult::class));
+        self::assertContains(ValidationErrorContract::class, class_implements(ValidationError::class));
+        self::assertFalse($result->isValid);
+        self::assertFalse($result->isValid());
+        self::assertTrue((new ValidationResult())->isValid);
+        self::assertFalse((new ValidationResult())->with($error)->isValid);
+        self::assertFalse((new ValidationResult())->merge($result)->isValid);
+        self::assertSame('string.email', $error->code);
+        self::assertSame($error->errorCode, $error->code);
+    }
+
+    #[Test]
+    public function aConsumerTypedAgainstTheContractReadsEveryError(): void
+    {
+        $messages = static function (ValidationResultContract $result): array {
+            $byField = [];
+
+            foreach ($result->errors as $error) {
+                $byField[$error->field][] = $error->code . ': ' . $error->message;
+            }
+
+            return $byField;
+        };
+
+        $result = new ValidationResult(
+            new ValidationError('email', 'required', 'The email is required.'),
+            new ValidationError('email', 'string.email', 'The email must be a valid email address.'),
+        );
+
+        self::assertSame(['email' => ['required: The email is required.', 'string.email: The email must be a valid email address.']], $messages($result));
     }
 
     #[Test]

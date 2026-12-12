@@ -6,6 +6,24 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.2.0] — 2026-12-12
+
+Implements the result contracts of kariricode/contract 2.13.0 (its
+ADR-010). Nothing is removed or renamed.
+
+### Added
+
+- `ValidationResult` implements `KaririCode\Contract\Result\ValidationResult`
+  and gains the `$isValid` property, set with the errors (Specification
+  4.6.1 E-042); `isValid()` returns it.
+- `ValidationError` implements `KaririCode\Contract\Result\ValidationError`
+  and gains `$code`, the same value as `$errorCode` under the contract's
+  name.
+
+### Changed
+
+- Requires kariricode/contract ^2.13.
+
 ## [3.1.0] — 2026-12-08
 
 Upgrading changes only rule maps and `#[Validate]` attributes that
