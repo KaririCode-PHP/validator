@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['birthday' => ['date_format'], 'starts_at' => [['date_format', ['format' => 'Y-m-d H:i']]]]
  *
  * References: ISO 8601-1:2019 (the default format); PHP DateTimeImmutable::createFromFormat(); SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class DateFormatRule implements ValidationRule, DeclaresParameters
 {

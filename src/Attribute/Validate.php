@@ -35,6 +35,8 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  *     public string $password;
  *
  * References: ADR-003; SPEC-001 §7.
+ *
+ * @api
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final readonly class Validate

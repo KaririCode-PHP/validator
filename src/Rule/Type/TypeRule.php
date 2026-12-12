@@ -31,6 +31,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['tags' => [['type', ['type' => 'array']]]]
  *
  * References: PHP type functions; SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class TypeRule implements ValidationRule, DeclaresParameters
 {

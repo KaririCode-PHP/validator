@@ -25,6 +25,8 @@ namespace KaririCode\Validator\Contract;
  *     $rule = $registry->resolve('even');
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 interface RuleRegistry
 {

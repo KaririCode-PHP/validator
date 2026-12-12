@@ -33,6 +33,8 @@ use KaririCode\Validator\Attribute\ValidationGroup;
  *     $engine->validate($rules->values(null), $rules->fieldRules(null));
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
+ *
+ * @api
  */
 final class AttributeRules implements PropertyAttributeHandler
 {

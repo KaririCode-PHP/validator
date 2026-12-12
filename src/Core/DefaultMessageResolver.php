@@ -31,6 +31,8 @@ use KaririCode\Validator\Contract\MessageResolver;
  *     $resolver = (new DefaultMessageResolver('pt_BR'))->withMessages('pt_BR', ['custom.even' => 'O campo {field} deve ser par.']);
  *
  * References: ADR-005.
+ *
+ * @api
  */
 final readonly class DefaultMessageResolver implements MessageResolver
 {

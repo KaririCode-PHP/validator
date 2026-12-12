@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['middle_name' => ['nullable', ['length', ['max' => 100]]]]
  *
  * References: SPEC-002 §1.
+ *
+ * @api
  */
 final readonly class NullableRule implements ValidationRule, DeclaresParameters
 {

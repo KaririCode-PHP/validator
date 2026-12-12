@@ -32,6 +32,8 @@ use KaririCode\Exception\ErrorCode;
  *     $error->errorCode === ValidatorCode::UnknownRuleAlias; // [VAL_3202]
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
+ *
+ * @api
  */
 enum ValidatorCode: int implements ErrorCode
 {

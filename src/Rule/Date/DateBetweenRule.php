@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['travel_on' => [['date_between', ['after' => '2026-12-01', 'before' => '2027-01-31']]]]
  *
  * References: SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class DateBetweenRule implements ValidationRule, DeclaresParameters
 {

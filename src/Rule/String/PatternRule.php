@@ -31,6 +31,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['code' => [['pattern', ['pattern' => '/\A[A-Z]{3}-\d{4}\z/']]]]
  *
  * References: PHP PCRE; SPEC-002 §2.
+ *
+ * @api
  */
 final readonly class PatternRule implements ValidationRule, DeclaresParameters
 {

@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['amount' => ['positive']]
  *
  * References: SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class PositiveRule implements ValidationRule, DeclaresParameters
 {

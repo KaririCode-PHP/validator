@@ -42,6 +42,8 @@ use KaririCode\Validator\Result\Violation;
  *     }
  *
  * References: ADR-001; SPEC-001 §3.
+ *
+ * @api
  */
 interface ValidationRule
 {

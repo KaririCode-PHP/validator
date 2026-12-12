@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['card' => ['luhn']]
  *
  * References: ISO/IEC 7812-1:2017 Annex B; SPEC-002 §9.
+ *
+ * @api
  */
 final readonly class LuhnRule implements ValidationRule, DeclaresParameters
 {

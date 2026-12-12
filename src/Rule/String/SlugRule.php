@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['slug' => ['slug']]
  *
  * References: SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class SlugRule implements ValidationRule, DeclaresParameters
 {

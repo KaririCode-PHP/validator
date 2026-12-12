@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['password' => [['length', ['min' => 12]]], 'name' => [['length', ['min' => 2, 'max' => 100]]]]
  *
  * References: SPEC-002 §2.
+ *
+ * @api
  */
 final readonly class LengthRule implements ValidationRule, DeclaresParameters
 {

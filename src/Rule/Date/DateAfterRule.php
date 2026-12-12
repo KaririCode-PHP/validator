@@ -31,6 +31,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['ends_on' => [['date_after', ['after' => '2030-01-01']]]]
  *
  * References: PHP DateTimeImmutable::createFromFormat(); SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class DateAfterRule implements ValidationRule, DeclaresParameters
 {

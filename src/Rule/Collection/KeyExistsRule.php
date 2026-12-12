@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['options' => [['key_exists', ['key' => 'mode']]]]
  *
  * References: SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class KeyExistsRule implements ValidationRule, DeclaresParameters
 {

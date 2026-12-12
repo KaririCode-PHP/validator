@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['email' => [['ends_with', ['suffix' => '@example.com']]]]
  *
  * References: SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class EndsWithRule implements ValidationRule, DeclaresParameters
 {

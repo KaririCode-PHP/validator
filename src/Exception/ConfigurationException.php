@@ -27,6 +27,8 @@ use KaririCode\Exception\ConfigurationException as ConfigurationBase;
  *     throw ConfigurationException::invalidSetting('maxErrorsPerField', 'must be 0 (no limit) or more');
  *
  * References: ADR-004.
+ *
+ * @api
  */
 final class ConfigurationException extends ConfigurationBase implements ValidatorException
 {

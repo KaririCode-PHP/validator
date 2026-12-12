@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['middle_name' => ['not_null']]
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class NotNullRule implements ValidationRule, DeclaresParameters
 {

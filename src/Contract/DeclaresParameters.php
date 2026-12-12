@@ -39,6 +39,8 @@ namespace KaririCode\Validator\Contract;
  *     }
  *
  * References: ADR-009; SPEC-001 §3, §5, §9.
+ *
+ * @api
  */
 interface DeclaresParameters
 {

@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['terms' => [['equal_to', ['expected' => true]]]]
  *
  * References: SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class EqualToRule implements ValidationRule, DeclaresParameters
 {

@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['id' => ['uuid']]
  *
  * References: RFC 9562 §4; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class UuidRule implements ValidationRule, DeclaresParameters
 {

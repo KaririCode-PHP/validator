@@ -26,6 +26,8 @@ namespace KaririCode\Validator\Core;
  *     DataPath::value(['address' => ['city' => 'Crato']], 'address.city'); // 'Crato'
  *
  * References: SPEC-001 §4 (INV-005).
+ *
+ * @api
  */
 final class DataPath
 {

@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['pis' => ['pis']]
  *
  * References: Caixa Econômica Federal, PIS/PASEP check digit (modulo 11); SPEC-002 §10.
+ *
+ * @internal
  */
 final readonly class PisRule implements ValidationRule, DeclaresParameters
 {

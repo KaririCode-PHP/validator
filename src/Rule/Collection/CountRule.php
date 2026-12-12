@@ -31,6 +31,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['tags' => [['count', ['min' => 1, 'max' => 10]]]]
  *
  * References: SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class CountRule implements ValidationRule, DeclaresParameters
 {

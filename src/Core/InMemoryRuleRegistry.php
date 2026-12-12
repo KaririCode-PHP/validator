@@ -83,6 +83,8 @@ use KaririCode\Validator\Rule\Type\TypeRule;
  *     $registry->register('cpf_or_cnpj', new AtLeastOneOfRule(new CpfRule(), new CnpjRule()));
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 final class InMemoryRuleRegistry implements RuleRegistry
 {

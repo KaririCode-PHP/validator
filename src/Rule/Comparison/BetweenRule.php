@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['ratio' => [['between', ['min' => 0, 'max' => 1]]]]
  *
  * References: SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class BetweenRule implements ValidationRule, DeclaresParameters
 {

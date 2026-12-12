@@ -34,6 +34,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['cnpj' => ['cnpj']]; // '11.222.333/0001-81' and '12.ABC.345/01DE-35' pass
  *
  * References: IN RFB nº 2.229/2024; RFB, Perguntas e Respostas sobre o CNPJ alfanumérico (questions 1, 2 and 14); NT Conjunta DF-e 2025.001 (pattern [A-Z0-9]{12}[0-9]{2}); SPEC-002 §10.
+ *
+ * @internal
  */
 final readonly class CnpjRule implements ValidationRule, DeclaresParameters
 {

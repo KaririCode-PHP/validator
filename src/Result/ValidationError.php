@@ -28,6 +28,8 @@ namespace KaririCode\Validator\Result;
  *     $error->message;   // 'The email must be a valid email address.'
  *
  * References: ADR-002; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class ValidationError
 {

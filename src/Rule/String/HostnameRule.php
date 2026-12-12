@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['host' => ['hostname']]
  *
  * References: RFC 1123 §2.1; RFC 1035 §2.3.4; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class HostnameRule implements ValidationRule, DeclaresParameters
 {

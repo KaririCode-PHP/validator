@@ -29,6 +29,8 @@ namespace KaririCode\Validator\Contract;
  *     $other = $context->fieldValue($context->stringParameter('other'));
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 interface ValidationContext
 {

@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['phone' => [['required_without', ['other' => 'email']]]]
  *
  * References: SPEC-002 §8.
+ *
+ * @internal
  */
 final readonly class RequiredWithoutRule implements ValidationRule, DeclaresParameters
 {

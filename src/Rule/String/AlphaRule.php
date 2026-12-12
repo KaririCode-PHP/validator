@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['name' => ['alpha']]
  *
  * References: Unicode TR #18 (property L); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class AlphaRule implements ValidationRule, DeclaresParameters
 {

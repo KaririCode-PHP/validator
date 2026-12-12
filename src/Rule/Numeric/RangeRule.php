@@ -31,6 +31,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['age' => [['range', ['min' => 18, 'max' => 130]]]]
  *
  * References: SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class RangeRule implements ValidationRule, DeclaresParameters
 {

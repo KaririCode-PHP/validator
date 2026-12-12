@@ -28,6 +28,8 @@ use KaririCode\Validator\Exception\ConfigurationException;
  *     new ValidatorConfiguration(defaultLocale: 'pt_BR', maxErrorsPerField: 1, customMessages: ['pt_BR' => ['custom.even' => 'O campo {field} deve ser par.']]);
  *
  * References: SPEC-001 §8 (INV-006, INV-007).
+ *
+ * @api
  */
 final readonly class ValidatorConfiguration
 {

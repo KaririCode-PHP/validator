@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     $registry->register('cpf_or_cnpj', new AtLeastOneOfRule(new CpfRule(), new CnpjRule()));
  *
  * References: SPEC-002 §1.
+ *
+ * @api
  */
 final readonly class AtLeastOneOfRule implements ValidationRule
 {

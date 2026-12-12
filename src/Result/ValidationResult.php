@@ -27,6 +27,8 @@ namespace KaririCode\Validator\Result;
  *     }
  *
  * References: ADR-002 (collect-all); SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class ValidationResult
 {

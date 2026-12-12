@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['comment' => ['not_empty']]
  *
  * References: SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class NotEmptyRule implements ValidationRule, DeclaresParameters
 {

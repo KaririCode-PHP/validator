@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['emails' => [new EachRule(new EmailRule())]]
  *
  * References: SPEC-002 §7.
+ *
+ * @api
  */
 final readonly class EachRule implements ValidationRule
 {

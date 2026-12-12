@@ -26,6 +26,8 @@ namespace KaririCode\Validator\Core;
  *     Blank::is(0);     // false
  *
  * References: SPEC-002 §1.
+ *
+ * @api
  */
 final class Blank
 {

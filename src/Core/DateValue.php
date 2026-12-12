@@ -35,6 +35,8 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat() ("!"
  * resets unparsed fields); SPEC-002 §4.
+ *
+ * @api
  */
 final class DateValue
 {

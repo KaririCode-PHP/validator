@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['website' => ['url'], 'feed' => [['url', ['schemes' => ['https']]]]]
  *
  * References: RFC 3986 §3.1; OWASP ASVS 5.0 V1.2 (URL encoding and allow-listed schemes); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class UrlRule implements ValidationRule, DeclaresParameters
 {
