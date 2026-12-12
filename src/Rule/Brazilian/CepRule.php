@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['cep' => ['cep']]
  *
  * References: Correios, Código de Endereçamento Postal; SPEC-002 §10.
+ *
+ * @internal
  */
 final readonly class CepRule implements ValidationRule, DeclaresParameters
 {

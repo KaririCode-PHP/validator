@@ -28,6 +28,8 @@ namespace KaririCode\Validator\Core;
  *     NumericValue::of(INF);   // null
  *
  * References: PHP manual, numeric strings; SPEC-002 §3.
+ *
+ * @api
  */
 final class NumericValue
 {

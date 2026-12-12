@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['name' => ['required']]
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class RequiredRule implements ValidationRule, DeclaresParameters
 {

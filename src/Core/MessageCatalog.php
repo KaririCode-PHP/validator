@@ -26,6 +26,8 @@ namespace KaririCode\Validator\Core;
  *     MessageCatalog::MESSAGES['pt_BR']['logic.required']; // 'O campo {field} é obrigatório.'
  *
  * References: ADR-005; SPEC-002.
+ *
+ * @api
  */
 final class MessageCatalog
 {

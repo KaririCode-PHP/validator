@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['cpf' => ['cpf']]
  *
  * References: Receita Federal do Brasil, CPF check digit algorithm (modulo 11); SPEC-002 §10.
+ *
+ * @internal
  */
 final readonly class CpfRule implements ValidationRule, DeclaresParameters
 {

@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['quantity' => [['less_than', ['threshold' => 0]]]]
  *
  * References: SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class LessThanRule implements ValidationRule, DeclaresParameters
 {

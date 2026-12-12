@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['email' => ['required', 'email']]
  *
  * References: RFC 5321 §4.1.2 and §4.5.3.1.3; PHP FILTER_VALIDATE_EMAIL; SPEC-002 §2.
+ *
+ * @api
  */
 final readonly class EmailRule implements ValidationRule, DeclaresParameters
 {

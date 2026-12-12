@@ -42,6 +42,8 @@ use KaririCode\Validator\Exception\ConfigurationException;
  *     $engine = $container->get(ValidatorEngine::class);
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
+ *
+ * @api
  */
 final readonly class ValidatorServiceProvider implements ServiceProvider
 {

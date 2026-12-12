@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['new_password' => [['different_from', ['other' => 'current_password']]]]
  *
  * References: SPEC-002 §8.
+ *
+ * @internal
  */
 final readonly class DifferentFromRule implements ValidationRule, DeclaresParameters
 {

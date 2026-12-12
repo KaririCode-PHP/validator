@@ -34,6 +34,8 @@ use KaririCode\Validator\Result\Violation;
  *     ));
  *
  * References: SPEC-002 §1.
+ *
+ * @api
  */
 final readonly class CallbackRule implements ValidationRule
 {

@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['amount' => ['negative_or_zero']]
  *
  * References: SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class NegativeOrZeroRule implements ValidationRule, DeclaresParameters
 {

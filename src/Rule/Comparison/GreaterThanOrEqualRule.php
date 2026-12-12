@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['quantity' => [['greater_than_or_equal', ['threshold' => 0]]]]
  *
  * References: SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class GreaterThanOrEqualRule implements ValidationRule, DeclaresParameters
 {

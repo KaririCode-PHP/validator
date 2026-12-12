@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['when' => [['instance_of', ['class' => DateTimeInterface::class]]]]
  *
  * References: SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class InstanceOfRule implements ValidationRule, DeclaresParameters
 {

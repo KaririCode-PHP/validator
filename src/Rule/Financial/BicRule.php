@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['swift' => ['bic']]
  *
  * References: ISO 9362:2022; SPEC-002 §9.
+ *
+ * @internal
  */
 final readonly class BicRule implements ValidationRule, DeclaresParameters
 {

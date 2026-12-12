@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['id' => ['ulid']]
  *
  * References: ULID specification (github.com/ulid/spec); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class UlidRule implements ValidationRule, DeclaresParameters
 {

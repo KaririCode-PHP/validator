@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['username' => [['not_equal_to', ['expected' => 'admin']]]]
  *
  * References: SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class NotEqualToRule implements ValidationRule, DeclaresParameters
 {

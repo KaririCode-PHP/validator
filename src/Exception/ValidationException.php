@@ -33,6 +33,8 @@ use KaririCode\Validator\Result\ValidationResult;
  *     }
  *
  * References: ADR-002; ADR-004.
+ *
+ * @api
  */
 final class ValidationException extends ValidationBase implements ValidatorException
 {

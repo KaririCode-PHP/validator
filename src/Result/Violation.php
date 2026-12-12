@@ -28,6 +28,8 @@ namespace KaririCode\Validator\Result;
  *     return new Violation(code: 'string.length_min', message: 'The {field} must be at least {min} characters.');
  *
  * References: ADR-005; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class Violation
 {

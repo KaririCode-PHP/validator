@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['quantity' => ['integer']]
  *
  * References: PHP FILTER_VALIDATE_INT; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class IntegerRule implements ValidationRule, DeclaresParameters
 {

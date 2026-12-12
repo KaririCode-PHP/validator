@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['emails' => ['unique']]
  *
  * References: SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class UniqueElementsRule implements ValidationRule, DeclaresParameters
 {

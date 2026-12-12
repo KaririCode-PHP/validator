@@ -31,6 +31,8 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  *     $context->intParameter('min'); // 18
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 final readonly class RuleContext implements ValidationContext
 {

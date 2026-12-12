@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['payload' => ['json']]
  *
  * References: RFC 8259; PHP json_validate(); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class JsonRule implements ValidationRule, DeclaresParameters
 {

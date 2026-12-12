@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['password_confirmation' => [['same_as', ['other' => 'password']]]]
  *
  * References: SPEC-002 §8.
+ *
+ * @internal
  */
 final readonly class SameAsRule implements ValidationRule, DeclaresParameters
 {

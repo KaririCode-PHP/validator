@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['status' => [['choice', ['choices' => ['draft', 'published']]]]]
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class ChoiceRule implements ValidationRule, DeclaresParameters
 {

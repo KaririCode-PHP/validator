@@ -34,6 +34,8 @@ use KaririCode\Validator\Result\ValidationResult;
  *     $pipeline->addProcessor(new ValidationProcessor($engine, ['email' => ['required', 'email']]));
  *
  * References: kariricode/contract Processor and Validator; ADR-002.
+ *
+ * @api
  */
 final readonly class ValidationProcessor implements Processor, Validator
 {

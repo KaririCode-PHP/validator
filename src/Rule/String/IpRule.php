@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['server' => [['ip', ['version' => 4]]]]
  *
  * References: RFC 791; RFC 4291 §2.2; PHP FILTER_VALIDATE_IP; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class IpRule implements ValidationRule, DeclaresParameters
 {

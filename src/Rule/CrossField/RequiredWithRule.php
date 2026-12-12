@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['state' => [['required_with', ['other' => 'country']]]]
  *
  * References: SPEC-002 §8.
+ *
+ * @internal
  */
 final readonly class RequiredWithRule implements ValidationRule, DeclaresParameters
 {

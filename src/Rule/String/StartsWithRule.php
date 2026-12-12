@@ -28,6 +28,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['phone' => [['starts_with', ['prefix' => '+55']]]]
  *
  * References: SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class StartsWithRule implements ValidationRule, DeclaresParameters
 {

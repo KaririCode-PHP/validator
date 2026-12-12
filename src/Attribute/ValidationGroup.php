@@ -29,6 +29,8 @@ use Attribute;
  *     public ?string $id = null;
  *
  * References: SPEC-001 §7.
+ *
+ * @api
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
 final readonly class ValidationGroup

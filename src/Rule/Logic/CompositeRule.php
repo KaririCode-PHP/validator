@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     $engine->validate($data, ['password' => [[$strong, ['min' => 12, 'pattern' => '/\d/']]]]);
  *
  * References: SPEC-002 §1.
+ *
+ * @api
  */
 final readonly class CompositeRule implements ValidationRule
 {

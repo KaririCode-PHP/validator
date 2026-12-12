@@ -32,6 +32,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['price' => ['decimal'], 'rate' => [['decimal', ['places' => 4]]]]
  *
  * References: SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class DecimalRule implements ValidationRule, DeclaresParameters
 {

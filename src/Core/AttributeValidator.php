@@ -35,6 +35,8 @@ use KaririCode\Validator\Result\ValidationResult;
  *     $result = $validator->validate(new SignUp(email: 'ana@example.com', password: 'secret'));
  *
  * References: kariricode/property-inspector ADR-008 and ADR-009; ADR-003.
+ *
+ * @api
  */
 final readonly class AttributeValidator
 {

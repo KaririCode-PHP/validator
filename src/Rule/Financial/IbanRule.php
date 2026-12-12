@@ -30,6 +30,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['account' => ['iban']]
  *
  * References: ISO 13616-1:2020; ISO/IEC 7064:2003 (MOD 97-10); SPEC-002 §9.
+ *
+ * @internal
  */
 final readonly class IbanRule implements ValidationRule, DeclaresParameters
 {

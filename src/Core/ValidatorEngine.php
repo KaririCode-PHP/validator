@@ -51,6 +51,8 @@ use KaririCode\Validator\Rule\Logic\NullableRule;
  *     $result->messages(); // ['age' => ['The age must be at least 18.']]
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
+ *
+ * @api
  */
 final readonly class ValidatorEngine
 {

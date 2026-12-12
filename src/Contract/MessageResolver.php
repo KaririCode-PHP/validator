@@ -25,6 +25,8 @@ namespace KaririCode\Validator\Contract;
  *     $message = $resolver->resolve(errorCode: 'string.email', fallback: 'The {field} must be a valid email address.', parameters: ['field' => 'email']);
  *
  * References: ADR-005.
+ *
+ * @api
  */
 interface MessageResolver
 {

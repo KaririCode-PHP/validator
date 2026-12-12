@@ -29,6 +29,8 @@ use KaririCode\Validator\Result\Violation;
  *     ['username' => ['alphanumeric']]
  *
  * References: Unicode TR #18 (properties L and N); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class AlphanumericRule implements ValidationRule, DeclaresParameters
 {
