@@ -100,8 +100,8 @@ its alias, or by its class when the definition holds an instance
 | Type | Content |
 |---|---|
 | `Violation` | `code`, `message` (English, with placeholders), `parameters` (computed by the rule) |
-| `ValidationError` | `field`, `errorCode`, `message` (resolved), `parameters` (rule parameters and violation parameters) |
-| `ValidationResult` | `errors` in rule order; `isValid()`, `errorCount()`, `errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()` |
+| `ValidationError` | `field`, `errorCode`, `message` (resolved), `parameters` (rule parameters and violation parameters); `code`, the same value as `errorCode`; implements kariricode/contract `Result\ValidationError` |
+| `ValidationResult` | `errors` in rule order; `isValid`, true exactly when there is no error, and `isValid()`; `errorCount()`, `errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()`; implements kariricode/contract `Result\ValidationResult` |
 
 Invariants:
 

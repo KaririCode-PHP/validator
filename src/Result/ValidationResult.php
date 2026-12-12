@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Result;
 
+use KaririCode\Contract\Result\ValidationResult as ValidationResultContract;
+
 // ── Result: ValidationResult ─────────────────────────────────────────
 // Every error a validation found, in the order the rules ran.
 // ─────────────────────────────────────────────────────────────────────
@@ -12,7 +14,9 @@ namespace KaririCode\Validator\Result;
  * Collects the errors of one validation, field by field and rule by rule,
  * and answers the questions callers ask of them: is the data valid, what
  * failed on this field, which fields failed, what are the messages per
- * field. Results combine without changing either side.
+ * field. Results combine without changing either side. It is the
+ * kariricode/contract ValidationResult, so a consumer reads `$isValid` and
+ * `$errors` without depending on this package; isValid() answers the same.
  *
  * Preconditions: none.
  *
@@ -26,23 +30,28 @@ namespace KaririCode\Validator\Result;
  *         return new JsonResponse(['errors' => $result->messages()], 422);
  *     }
  *
- * References: ADR-002 (collect-all); SPEC-001 §6.
+ * References: ADR-002 (collect-all); SPEC-001 §6;
+ * kariricode/contract ADR-010.
  *
  * @api
  */
-final readonly class ValidationResult
+final readonly class ValidationResult implements ValidationResultContract
 {
     /** @var list<ValidationError> */
     public array $errors;
 
+    /** True exactly when there is no error (Spec 4.6.1 E-042). */
+    public bool $isValid;
+
     public function __construct(ValidationError ...$errors)
     {
         $this->errors = array_values($errors);
+        $this->isValid = $this->errors === [];
     }
 
     public function isValid(): bool
     {
-        return $this->errors === [];
+        return $this->isValid;
     }
 
     public function errorCount(): int

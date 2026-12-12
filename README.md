@@ -219,8 +219,13 @@ Cross-field rules see the properties that carry `#[Validate]`.
 ## Results and messages
 
 `ValidationResult` holds `ValidationError`s (field, error code, message,
-parameters) in the order the rules ran: `isValid()`, `errorsFor()`,
-`firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()`.
+parameters) in the order the rules ran: `$isValid` (and `isValid()`),
+`errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`,
+`merge()`, `with()`. Both implement the kariricode/contract result
+contracts (`Result\ValidationResult`, `Result\ValidationError`, contract
+2.13), so a consumer reads `$isValid`, `$errors` and each error's `$field`,
+`$code` and `$message` without depending on this package; `$code` holds
+the same value as `$errorCode`.
 
 ```php
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
