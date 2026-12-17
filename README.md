@@ -247,7 +247,7 @@ is filled in too.
 
 ```php
 // illustrative — needs kariricode/processor-pipeline and the other processors of the pipeline
-use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
+use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
 
 // kariricode/processor-pipeline 2, or anything that takes a contract Processor
 $pipeline = new Pipeline([
