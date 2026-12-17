@@ -65,10 +65,10 @@ final readonly class UrlRule implements ValidationRule, DeclaresParameters
         $schemes = $context->arrayParameter('schemes');
 
         if ($schemes === [] || !array_is_list($schemes) || !array_all($schemes, static fn(mixed $scheme): bool => is_string($scheme))) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'schemes', expected: 'a non-empty list of scheme names', given: get_debug_type($schemes));
+            throw InvalidRuleException::schemesInvalid(field: $context->field, givenType: get_debug_type($schemes));
         }
 
-        /** @var list<string> $schemes */
+        /** @var list<string> $schemes the analysers do not narrow a list from array_all() over its items (E-077) */
         return array_map(strtolower(...), $schemes);
     }
 

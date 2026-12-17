@@ -51,7 +51,7 @@ final readonly class StartsWithRule implements ValidationRule, DeclaresParameter
     {
         $affix = $context->stringParameter($name);
 
-        return $affix !== '' ? $affix : throw InvalidRuleException::invalidParameter(field: $context->field, parameter: $name, expected: 'a non-empty string');
+        return $affix !== '' ? $affix : throw InvalidRuleException::affixEmpty(field: $context->field, parameter: $name);
     }
 
     #[\Override]

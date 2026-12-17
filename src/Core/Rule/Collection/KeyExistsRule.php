@@ -40,7 +40,7 @@ final readonly class KeyExistsRule implements ValidationRule, DeclaresParameters
         $key = $context->hasParameter('key') ? $context->parameter('key') : throw InvalidRuleException::missingParameter(field: $context->field, parameter: 'key');
 
         if (!is_int($key) && !is_string($key)) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'key', expected: 'an integer or a string', given: get_debug_type($key));
+            throw InvalidRuleException::keyInvalid(field: $context->field, givenType: get_debug_type($key));
         }
 
         return is_array($value) && array_key_exists($key, $value);

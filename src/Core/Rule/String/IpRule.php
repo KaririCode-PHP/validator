@@ -37,13 +37,13 @@ final readonly class IpRule implements ValidationRule, DeclaresParameters
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
     {
-        /** @var mixed $version */
+        /** @var mixed $version Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $version = $context->parameter('version');
         $flags = match ($version) {
             null => FILTER_FLAG_NONE,
             4, '4' => FILTER_FLAG_IPV4,
             6, '6' => FILTER_FLAG_IPV6,
-            default => throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'version', expected: '4 or 6', given: is_scalar($version) ? var_export($version, true) : get_debug_type($version)),
+            default => throw InvalidRuleException::ipVersionInvalid($context->field),
         };
 
         return is_string($value) && filter_var(value: $value, filter: FILTER_VALIDATE_IP, options: $flags) !== false;

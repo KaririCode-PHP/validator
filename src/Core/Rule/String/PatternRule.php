@@ -42,7 +42,7 @@ final readonly class PatternRule implements ValidationRule, DeclaresParameters
         $pattern = $context->stringParameter('pattern');
 
         if ($pattern === '') {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'pattern', expected: 'a regular expression');
+            throw InvalidRuleException::patternEmpty($context->field);
         }
 
         if (!is_string($value)) {
@@ -52,7 +52,7 @@ final readonly class PatternRule implements ValidationRule, DeclaresParameters
         $matched = @preg_match($pattern, $value);
 
         if ($matched === false && preg_last_error() === PREG_INTERNAL_ERROR) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'pattern', expected: 'a regular expression that compiles');
+            throw InvalidRuleException::patternInvalid($context->field);
         }
 
         return $matched === 1;

@@ -150,15 +150,24 @@ Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
 |---|---|---|---|
 | 3201 | InvalidRuleException | Configuration | duplicateAlias |
 | 3202 | InvalidRuleException | Configuration | unknownAlias |
-| 3203 | InvalidRuleException | Configuration | invalidDefinition, emptyAlias, noRules |
+| 3203 | InvalidRuleException | Configuration | rulesNotAList, ruleMalformed, ruleNameMissing, ruleParametersNotAMap, emptyAlias, compositeWithoutRules |
 | 3204 | InvalidRuleException | Configuration | missingParameter, missingBounds |
-| 3205 | InvalidRuleException | Configuration | invalidParameter |
+| 3205 | InvalidRuleException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotAnArray, parameterBelowMinimum, schemesInvalid, keyInvalid, choicesEmpty, ipVersionInvalid, typeNameUnknown, patternEmpty, patternInvalid, affixEmpty, classUnknown, dateBoundInvalid |
 | 3206 | InvalidRuleException | Configuration | namedArguments |
-| 3207 | InvalidRuleException | Configuration | unknownParameter |
-| 3220 | ConfigurationException | Configuration | invalidSetting |
+| 3207 | InvalidRuleException | Configuration | parameterNotTaken |
+| 3220 | ConfigurationException | Configuration | defaultLocaleEmpty, maxErrorsPerFieldNegative, customMessagesMalformed |
 | 3221 | ConfigurationException | Configuration | invalidBinding |
 | 3230 | ValidationException | Validation | failed (carries the result) |
 | 3240 | UnsupportedInputException | Validation | notAnArray |
+
+Each named constructor states one rule; messages name fields, rules,
+parameters, settings and types, never values. `invalidDefinition()`,
+`invalidParameter()`, `noRules()`, `unknownParameter()` and
+`invalidSetting()`, which take a text or repeat the name given, are
+deprecated until 5.0.0. A handler reads the typed properties: `$field`,
+`$parameter`, `$minimum`, `$givenType`, `$format`, `$alias`, `$ruleName`,
+`$ruleClass`, `$known`, `$attribute`, `$names`, `$setting`, `$serviceId`,
+`$resolvedType` (ADR-010).
 
 ## 10. Integrations
 

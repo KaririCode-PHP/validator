@@ -85,7 +85,7 @@ final class AttributeValidatorTest extends TestCase
             public string $password = 'ab';
         };
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'password', rule: 'length', parameter: 'minimum', known: ['min', 'max']));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'password', ruleName: 'length', known: ['min', 'max']));
 
         (new AttributeValidator(new ValidatorEngine(), new ReflectionInspector()))->validate($account);
     }

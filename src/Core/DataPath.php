@@ -65,7 +65,7 @@ final class DataPath
                 return [false, null];
             }
 
-            /** @var mixed $current */
+            /** @var mixed $current Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $current = $current[$segment];
         }
 

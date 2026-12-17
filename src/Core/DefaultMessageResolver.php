@@ -72,7 +72,7 @@ final readonly class DefaultMessageResolver implements MessageResolver
         $message = $this->messages[$locale ?? $this->locale][$errorCode] ?? $this->messages['en'][$errorCode] ?? $fallback;
         $replacements = [];
 
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ($parameters as $name => $value) {
             $text = self::text($value);
 

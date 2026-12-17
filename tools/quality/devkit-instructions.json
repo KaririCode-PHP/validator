@@ -1,0 +1,14 @@
+{
+    "schema_version": "1.0",
+    "php_version": "8.4.28",
+    "lanes": {
+        "validator-validate/jit": {
+            "instructions": 112615424,
+            "ratio": null
+        },
+        "validator-validate/opcache": {
+            "instructions": 145965092,
+            "ratio": null
+        }
+    }
+}

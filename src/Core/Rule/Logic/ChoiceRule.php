@@ -40,7 +40,7 @@ final readonly class ChoiceRule implements ValidationRule, DeclaresParameters
         $choices = $context->arrayParameter('choices');
 
         if ($choices === []) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'choices', expected: 'a non-empty list');
+            throw InvalidRuleException::choicesEmpty($context->field);
         }
 
         return in_array(needle: $value, haystack: $choices, strict: true);

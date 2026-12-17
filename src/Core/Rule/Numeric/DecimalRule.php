@@ -64,7 +64,7 @@ final readonly class DecimalRule implements ValidationRule, DeclaresParameters
     {
         $places = $context->intParameter('places', 2);
 
-        return $places >= 0 ? $places : throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'places', expected: '0 or more', given: (string) $places);
+        return $places >= 0 ? $places : throw InvalidRuleException::parameterBelowMinimum(field: $context->field, parameter: 'places', minimum: 0);
     }
 
     #[\Override]

@@ -46,11 +46,11 @@ final readonly class ValidatorConfiguration
         array $customMessages = [],
     ) {
         if ($defaultLocale === '') {
-            throw ConfigurationException::invalidSetting(setting: 'defaultLocale', reason: 'must not be empty');
+            throw ConfigurationException::defaultLocaleEmpty();
         }
 
         if ($maxErrorsPerField < 0) {
-            throw ConfigurationException::invalidSetting(setting: 'maxErrorsPerField', reason: 'must be 0 (no limit) or more');
+            throw ConfigurationException::maxErrorsPerFieldNegative();
         }
 
         $this->customMessages = self::catalog($customMessages);
@@ -65,11 +65,11 @@ final readonly class ValidatorConfiguration
     {
         foreach ($messages as $locale => $catalog) {
             if (!is_string($locale) || !is_array($catalog) || array_any($catalog, static fn(mixed $message, int|string $code): bool => !is_string($code) || !is_string($message))) {
-                throw ConfigurationException::invalidSetting(setting: 'customMessages', reason: 'must map locales to maps of error codes to strings');
+                throw ConfigurationException::customMessagesMalformed();
             }
         }
 
-        /** @var array<string, array<string, string>> $messages */
+        /** @var array<string, array<string, string>> $messages the analysers do not narrow an array from a loop that throws on any other shape (E-077) */
         return $messages;
     }
 }

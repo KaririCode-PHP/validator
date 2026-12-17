@@ -52,7 +52,7 @@ final readonly class TypeRule implements ValidationRule, DeclaresParameters
             'numeric' => is_numeric($value),
             'scalar' => is_scalar($value),
             'callable' => is_callable($value),
-            default => throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'type', expected: 'string, int, float, bool, array, object, null, numeric, scalar or callable', given: var_export($type, true)),
+            default => throw InvalidRuleException::typeNameUnknown($context->field),
         };
     }
 

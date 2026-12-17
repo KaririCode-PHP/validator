@@ -175,6 +175,18 @@ final class NumericRulesTest extends RuleTestCase
         self::assertSame(['places' => 4], (new DecimalRule())->violation(self::context(['places' => 4]))->parameters);
     }
 
+    #[Test]
+    public function negativePlacesNameTheMinimum(): void
+    {
+        try {
+            (new DecimalRule())->validate('1.5', self::context(['places' => -1]));
+            self::fail('Negative places were accepted.');
+        } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
+            self::assertSame(0, $exception->minimum);
+            self::assertStringEndsWith('The parameter "places" of a rule on field "field" must be an integer of 0 or more.', $exception->getMessage());
+        }
+    }
+
     /**
      * @return iterable<string, array{ValidatorCode, ValidationRule, array<string, mixed>}>
      */

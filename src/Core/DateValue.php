@@ -66,14 +66,9 @@ final class DateValue
      */
     public static function bound(ValidationContext $context, string $name, string $format): DateTimeImmutable
     {
-        /** @var mixed $bound */
+        /** @var mixed $bound Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $bound = $context->hasParameter($name) ? $context->parameter($name) : throw InvalidRuleException::missingParameter(field: $context->field, parameter: $name);
 
-        return self::of($bound, $format) ?? throw InvalidRuleException::invalidParameter(
-            field: $context->field,
-            parameter: $name,
-            expected: "a date in the format {$format} or a DateTimeInterface",
-            given: is_string($bound) ? var_export($bound, true) : get_debug_type($bound),
-        );
+        return self::of($bound, $format) ?? throw InvalidRuleException::dateBoundInvalid(field: $context->field, parameter: $name, format: $format);
     }
 }

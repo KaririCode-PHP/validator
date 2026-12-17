@@ -246,11 +246,11 @@ final class StringRulesTest extends RuleTestCase
     }
 
     #[Test]
-    public function parameterErrorsNameWhatWasGiven(): void
+    public function parameterErrorsNameWhatTheParameterMustBe(): void
     {
         foreach ([
-            [new IpRule(), ['version' => 5], 'must be 4 or 6, 5 given.'],
-            [new IpRule(), ['version' => [4]], 'must be 4 or 6, array given.'],
+            [new IpRule(), ['version' => 5], 'must be 4 or 6.'],
+            [new IpRule(), ['version' => [4]], 'must be 4 or 6.'],
             [new PatternRule(), ['pattern' => ''], 'must be a regular expression.'],
             [new PatternRule(), ['pattern' => '/(/'], 'must be a regular expression that compiles.'],
         ] as [$rule, $parameters, $ending]) {

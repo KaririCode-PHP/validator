@@ -126,24 +126,24 @@ final class ValidatorEngineTest extends TestCase
             self::fail('A misspelled parameter was accepted.');
         } catch (InvalidRuleException $exception) {
             self::assertSame(ValidatorCode::UnknownRuleParameter, $exception->errorCode);
-            self::assertSame('[VAL_3207] The rule "length" on field "password" has no parameter "minimum"; it takes "min", "max".', $exception->getMessage());
+            self::assertSame('[VAL_3207] The rule "length" on field "password" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
 
         try {
             $engine->validate(['feed' => 'ftp://example.com/feed.xml'], ['feed' => [['url', ['scheme' => ['ftp']]]]]);
             self::fail('A misspelled parameter was accepted.');
         } catch (InvalidRuleException $exception) {
-            self::assertSame('[VAL_3207] The rule "url" on field "feed" has no parameter "scheme"; it takes "schemes".', $exception->getMessage());
+            self::assertSame('[VAL_3207] The rule "url" on field "feed" was given a parameter it does not take; it takes "schemes".', $exception->getMessage());
         }
 
         try {
             $engine->validate(['code' => 'x'], ['code' => [[new LengthRule(), ['min' => 1, 'maxx' => 3]]]]);
             self::fail('A misspelled parameter of a rule instance was accepted.');
         } catch (InvalidRuleException $exception) {
-            self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Core\\\\Rule\\\\String\\\\LengthRule" on field "code" has no parameter "maxx"; it takes "min", "max".', $exception->getMessage());
+            self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Core\\\\Rule\\\\String\\\\LengthRule" on field "code" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'email', rule: 'email', parameter: 'strict', known: []));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'email', ruleName: 'email', known: []));
         $engine->validate(['email' => 'ana@example.com'], ['email' => [['email', ['strict' => true]]]]);
     }
 
@@ -170,7 +170,7 @@ final class ValidatorEngineTest extends TestCase
 
         self::assertSame(['qty' => ['The qty must be a multiple of 5.']], $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['of' => 5]]]])->messages());
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'qty', rule: get_debug_type($multiple), parameter: 'factor', known: ['of']));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'qty', ruleName: get_debug_type($multiple), known: ['of']));
         $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['factor' => 5]]]]);
     }
 
