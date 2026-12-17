@@ -44,7 +44,7 @@ final readonly class CompositeRule implements ValidationRule
         ValidationRule ...$rules,
     ) {
         if ($rules === []) {
-            throw InvalidRuleException::noRules('CompositeRule');
+            throw InvalidRuleException::compositeWithoutRules('CompositeRule');
         }
 
         $this->rules = $rules;

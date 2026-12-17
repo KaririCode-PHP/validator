@@ -153,13 +153,13 @@ final class DateAndTypeRulesTest extends RuleTestCase
     }
 
     #[Test]
-    public function anInvalidBoundNamesTheFormatAndTheValue(): void
+    public function anInvalidBoundNamesTheFormat(): void
     {
         try {
             (new DateAfterRule())->validate('2024-01-02', self::context(['after' => 'tomorrow']));
             self::fail('An invalid bound was accepted.');
         } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
-            self::assertStringEndsWith("must be a date in the format Y-m-d or a DateTimeInterface, 'tomorrow' given.", $exception->getMessage());
+            self::assertStringEndsWith('must be a date in the format "Y-m-d" or a DateTimeInterface.', $exception->getMessage());
         }
     }
 }

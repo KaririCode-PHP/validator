@@ -39,7 +39,7 @@ final readonly class AtLeastOneOfRule implements ValidationRule
     public function __construct(ValidationRule ...$rules)
     {
         if ($rules === []) {
-            throw InvalidRuleException::noRules('AtLeastOneOfRule');
+            throw InvalidRuleException::compositeWithoutRules('AtLeastOneOfRule');
         }
 
         $this->rules = $rules;

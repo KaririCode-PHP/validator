@@ -41,7 +41,7 @@ final readonly class InstanceOfRule implements ValidationRule, DeclaresParameter
         $class = $context->stringParameter('class');
 
         if (!class_exists($class) && !interface_exists($class) && !enum_exists($class)) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'class', expected: 'an existing class, interface or enum', given: var_export($class, true));
+            throw InvalidRuleException::classUnknown($context->field);
         }
 
         return $value instanceof $class;
