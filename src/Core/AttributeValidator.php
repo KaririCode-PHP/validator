@@ -7,7 +7,7 @@ namespace KaririCode\Validator\Core;
 use KaririCode\Contract\Inspection\PropertyInspector;
 use KaririCode\Validator\Attribute\Validate;
 use KaririCode\Validator\Attribute\ValidationGroup;
-use KaririCode\Validator\Result\ValidationResult;
+use KaririCode\Validator\Core\Result\ValidationResult;
 
 // ── Core: AttributeValidator ─────────────────────────────────────────
 // Validates an object by the #[Validate] attributes on its properties.

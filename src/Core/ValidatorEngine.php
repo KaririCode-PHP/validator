@@ -13,10 +13,10 @@ use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Event\ValidationCompletedEvent;
 use KaririCode\Validator\Event\ValidationStartedEvent;
 use KaririCode\Validator\Exception\InvalidRuleException;
-use KaririCode\Validator\Result\ValidationError;
-use KaririCode\Validator\Result\ValidationResult;
-use KaririCode\Validator\Result\Violation;
-use KaririCode\Validator\Rule\Logic\NullableRule;
+use KaririCode\Validator\Core\Result\ValidationError;
+use KaririCode\Validator\Core\Result\ValidationResult;
+use KaririCode\Validator\Core\Result\Violation;
+use KaririCode\Validator\Core\Rule\Logic\NullableRule;
 
 // ── Core: ValidatorEngine ────────────────────────────────────────────
 // Runs the rules of each field and collects every failure.

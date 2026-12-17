@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace KaririCode\Validator\Exception;
 
 use KaririCode\Exception\ValidationException as ValidationBase;
-use KaririCode\Validator\Result\ValidationResult;
+use KaririCode\Validator\Core\Result\ValidationResult;
 
 // ── Exception: ValidationException ───────────────────────────────────
 // Input broke rules where the caller asked for an exception (code 3230).

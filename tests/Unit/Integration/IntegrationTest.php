@@ -64,7 +64,7 @@ final class IntegrationTest extends TestCase
     {
         $groups = new ArrayObject();
         $registry = InMemoryRuleRegistry::withDefaults();
-        $registry->register('spy', new \KaririCode\Validator\Rule\Logic\CallbackRule(static function (mixed $value, \KaririCode\Validator\Contract\ValidationContext $context) use ($groups): bool {
+        $registry->register('spy', new \KaririCode\Validator\Core\Rule\Logic\CallbackRule(static function (mixed $value, \KaririCode\Validator\Contract\ValidationContext $context) use ($groups): bool {
             $groups->append($context->group);
 
             return true;
