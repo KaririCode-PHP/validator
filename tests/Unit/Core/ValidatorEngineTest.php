@@ -17,10 +17,10 @@ use KaririCode\Validator\Event\ValidationCompletedEvent;
 use KaririCode\Validator\Event\ValidationStartedEvent;
 use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
-use KaririCode\Validator\Result\ValidationError;
-use KaririCode\Validator\Rule\Logic\CallbackRule;
-use KaririCode\Validator\Rule\String\EmailRule;
-use KaririCode\Validator\Rule\String\LengthRule;
+use KaririCode\Validator\Core\Result\ValidationError;
+use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+use KaririCode\Validator\Core\Rule\String\EmailRule;
+use KaririCode\Validator\Core\Rule\String\LengthRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -100,7 +100,7 @@ final class ValidatorEngineTest extends TestCase
     public function theEngineUsesTheRegistryAndAllTheParametersItIsGiven(): void
     {
         $registry = new InMemoryRuleRegistry();
-        $registry->register('adult', new \KaririCode\Validator\Rule\Numeric\RangeRule());
+        $registry->register('adult', new \KaririCode\Validator\Core\Rule\Numeric\RangeRule());
         $engine = new ValidatorEngine($registry);
 
         self::assertSame($registry, $engine->registry);
@@ -140,7 +140,7 @@ final class ValidatorEngineTest extends TestCase
             $engine->validate(['code' => 'x'], ['code' => [[new LengthRule(), ['min' => 1, 'maxx' => 3]]]]);
             self::fail('A misspelled parameter of a rule instance was accepted.');
         } catch (InvalidRuleException $exception) {
-            self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Rule\\\\String\\\\LengthRule" on field "code" has no parameter "maxx"; it takes "min", "max".', $exception->getMessage());
+            self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Core\\\\Rule\\\\String\\\\LengthRule" on field "code" has no parameter "maxx"; it takes "min", "max".', $exception->getMessage());
         }
 
         $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'email', rule: 'email', parameter: 'strict', known: []));
@@ -156,9 +156,9 @@ final class ValidatorEngineTest extends TestCase
                 return is_int($value) && $value % $context->intParameter('of', 2) === 0;
             }
 
-            public function violation(ValidationContext $context): \KaririCode\Validator\Result\Violation
+            public function violation(ValidationContext $context): \KaririCode\Validator\Core\Result\Violation
             {
-                return new \KaririCode\Validator\Result\Violation(code: 'custom.multiple', message: 'The {field} must be a multiple of {of}.');
+                return new \KaririCode\Validator\Core\Result\Violation(code: 'custom.multiple', message: 'The {field} must be a multiple of {of}.');
             }
 
             public function parameterNames(): array

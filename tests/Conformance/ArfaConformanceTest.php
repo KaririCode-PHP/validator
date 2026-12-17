@@ -79,7 +79,7 @@ final class ArfaConformanceTest extends TestCase
         'Configuration/ValidatorConfiguration.php',
         'Core/RuleContext.php',
         'Event/ValidationCompletedEvent.php', 'Event/ValidationStartedEvent.php',
-        'Result/ValidationError.php', 'Result/ValidationResult.php', 'Result/Violation.php',
+        'Core/Result/ValidationError.php', 'Core/Result/ValidationResult.php', 'Core/Result/Violation.php',
     ];
 
     /** Where each kariricode/contract and kariricode/exception namespace may be imported (§31). */
@@ -89,7 +89,7 @@ final class ArfaConformanceTest extends TestCase
         'KaririCode\\Contract\\DI' => ['Provider/'],
         'KaririCode\\Contract\\Processor' => ['Integration/'],
         'KaririCode\\Contract\\Validator' => ['Integration/'],
-        'KaririCode\\Contract\\Result' => ['Result/ValidationError.php', 'Result/ValidationResult.php'],
+        'KaririCode\\Contract\\Result' => ['Core/Result/ValidationError.php', 'Core/Result/ValidationResult.php'],
     ];
 
     // ── Files ────────────────────────────────────────────────────────────
@@ -483,7 +483,7 @@ final class ArfaConformanceTest extends TestCase
         $rules = 0;
 
         foreach (self::sourceFiles() as $relative => $code) {
-            if (str_starts_with($relative, 'Rule/')) {
+            if (str_starts_with($relative, 'Core/Rule/')) {
                 ++$rules;
                 $type = self::reflect($relative);
                 self::assertTrue($type->isFinal() && $type->isReadOnly(), $relative);

@@ -9,7 +9,7 @@ use KaririCode\Contract\Validator\Validator;
 use KaririCode\Validator\Core\ValidatorEngine;
 use KaririCode\Validator\Exception\UnsupportedInputException;
 use KaririCode\Validator\Exception\ValidationException;
-use KaririCode\Validator\Result\ValidationResult;
+use KaririCode\Validator\Core\Result\ValidationResult;
 
 // ── Integration: ValidationProcessor ─────────────────────────────────
 // A validation step for kariricode/processor-pipeline and other contract consumers.

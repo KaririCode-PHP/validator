@@ -139,7 +139,7 @@ $engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' =>
 Register your own rules under an alias:
 
 ```php
-use KaririCode\Validator\Rule\Logic\CallbackRule;
+use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
 
 $engine->registry->register('even', new CallbackRule(
     static fn (mixed $value): bool => is_int($value) && $value % 2 === 0,
@@ -222,7 +222,7 @@ Cross-field rules see the properties that carry `#[Validate]`.
 parameters) in the order the rules ran: `$isValid` (and `isValid()`),
 `errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`,
 `merge()`, `with()`. Both implement the kariricode/contract result
-contracts (`Result\ValidationResult`, `Result\ValidationError`, contract
+contracts (`Core\Result\ValidationResult`, `Core\Result\ValidationError`, contract
 2.13), so a consumer reads `$isValid`, `$errors` and each error's `$field`,
 `$code` and `$message` without depending on this package; `$code` holds
 the same value as `$errorCode`.
@@ -317,7 +317,7 @@ The gates run through KaririCode Devkit (`kcode`); see
 
 ## Compatibility
 
-The 42 public types tagged `@api` are covered: within 3.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 47 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 42 public types tagged `@api` are covered: within 4.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 47 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 

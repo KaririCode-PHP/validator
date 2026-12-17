@@ -19,13 +19,13 @@ src/
 ├── Configuration/  ValidatorConfiguration
 ├── Contract/       ValidationRule, DeclaresParameters, ValidationContext, RuleRegistry, MessageResolver
 ├── Core/           ValidatorEngine, RuleContext, InMemoryRuleRegistry, DefaultMessageResolver, MessageCatalog,
-│                   AttributeValidator, AttributeRules; DataPath, NumericValue, DateValue, Blank (shared by rules)
+│   │               AttributeValidator, AttributeRules; DataPath, NumericValue, DateValue, Blank (shared by rules)
+│   ├── Result/     ValidationResult, ValidationError, Violation
+│   └── Rule/       57 rules in Brazilian, Collection, Comparison, CrossField, Date, Financial, Logic, Numeric, String, Type
 ├── Event/          ValidationStartedEvent, ValidationCompletedEvent
 ├── Exception/      ValidatorCode, the marker ValidatorException and four final exceptions
 ├── Integration/    ValidationProcessor (kariricode/contract Processor and Validator)
-├── Provider/       ValidatorServiceProvider (kariricode/contract ServiceProvider)
-├── Result/         ValidationResult, ValidationError, Violation
-└── Rule/           57 rules in Brazilian, Collection, Comparison, CrossField, Date, Financial, Logic, Numeric, String, Type
+└── Provider/       ValidatorServiceProvider (kariricode/contract ServiceProvider)
 ```
 
 ```
@@ -100,8 +100,8 @@ its alias, or by its class when the definition holds an instance
 | Type | Content |
 |---|---|
 | `Violation` | `code`, `message` (English, with placeholders), `parameters` (computed by the rule) |
-| `ValidationError` | `field`, `errorCode`, `message` (resolved), `parameters` (rule parameters and violation parameters); `code`, the same value as `errorCode`; implements kariricode/contract `Result\ValidationError` |
-| `ValidationResult` | `errors` in rule order; `isValid`, true exactly when there is no error, and `isValid()`; `errorCount()`, `errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()`; implements kariricode/contract `Result\ValidationResult` |
+| `ValidationError` | `field`, `errorCode`, `message` (resolved), `parameters` (rule parameters and violation parameters); `code`, the same value as `errorCode`; implements kariricode/contract `Core\Result\ValidationError` |
+| `ValidationResult` | `errors` in rule order; `isValid`, true exactly when there is no error, and `isValid()`; `errorCount()`, `errorsFor()`, `firstErrorFor()`, `failedFields()`, `messages()`, `merge()`, `with()`; implements kariricode/contract `Core\Result\ValidationResult` |
 
 Invariants:
 
@@ -195,8 +195,8 @@ Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
 | src/Exception | 6 |
 | src/Integration | 1 |
 | src/Provider | 1 |
-| src/Result | 3 |
-| src/Rule | 57 |
+| src/Core/Result | 3 |
+| src/Core/Rule | 57 |
 | tests/Unit | 14 |
 | tests/Integration | 1 |
 | tests/Conformance | 2 |

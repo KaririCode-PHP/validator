@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Contract;
 
-use KaririCode\Validator\Result\Violation;
+use KaririCode\Validator\Core\Result\Violation;
 
 // ── Contract: ValidationRule ─────────────────────────────────────────
 // One check a value passes or fails.

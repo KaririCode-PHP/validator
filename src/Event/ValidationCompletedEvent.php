@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Event;
 
-use KaririCode\Validator\Result\ValidationResult;
+use KaririCode\Validator\Core\Result\ValidationResult;
 
 // ── Event: ValidationCompletedEvent ──────────────────────────────────
 // Reports a finished validation and how long it took.
