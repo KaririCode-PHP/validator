@@ -94,7 +94,10 @@
                 "level": 2
             },
             "spec": "4.8.1",
-            "error-code-range": "VAL 3200–3299"
+            "error-code-range": "VAL 3200–3299",
+            "providers": [
+                "KaririCode\\Validator\\Provider\\ValidatorServiceProvider"
+            ]
         },
         "branch-alias": {
             "dev-main": "4.x-dev"
