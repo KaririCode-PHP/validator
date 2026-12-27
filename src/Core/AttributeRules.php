@@ -27,10 +27,17 @@ use KaririCode\Validator\Attribute\ValidationGroup;
  * Side effects: handleAttribute() records what it receives.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\AttributeRules;
+ * use KaririCode\Validator\Attribute\Validate;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $rules = new AttributeRules();
- *     $inspector->inspect(object: $dto, attributeClass: Validate::class, handler: $rules);
- *     $engine->validate($rules->values(null), $rules->fieldRules(null));
+ * $rules = new AttributeRules();
+ * $rules->handleAttribute(propertyName: 'email', attribute: new Validate('required', 'email'), value: 'invalid');
+ * assert($rules->values(null) === ['email' => 'invalid']);
+ * $result = (new ValidatorEngine())->validate($rules->values(null), $rules->fieldRules(null));
+ * assert(!$result->isValid());
+ * ```
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
  *

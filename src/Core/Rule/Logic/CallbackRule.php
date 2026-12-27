@@ -26,12 +26,14 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $registry->register('even', new CallbackRule(
- *         static fn (mixed $value): bool => is_int($value) && $value % 2 === 0,
- *         errorCode: 'custom.even',
- *         message: 'The {field} must be even.',
- *     ));
+ * $rule = new CallbackRule(static fn(mixed $value): bool => is_int($value) && $value % 2 === 0);
+ * assert($rule->validate(4, new RuleContext()));
+ * assert(!$rule->validate(3, new RuleContext()));
+ * ```
  *
  * References: SPEC-002 §1.
  *

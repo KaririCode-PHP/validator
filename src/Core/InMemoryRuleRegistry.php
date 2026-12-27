@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleAliasException;
+use KaririCode\Validator\Exception\DuplicateRuleAliasException;
 use KaririCode\Validator\Contract\RuleRegistry;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -78,9 +80,16 @@ use KaririCode\Validator\Core\Rule\Type\TypeRule;
  * Side effects: register() adds to the registry.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\InMemoryRuleRegistry;
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $registry = InMemoryRuleRegistry::withDefaults();
- *     $registry->register('cpf_or_cnpj', new AtLeastOneOfRule(new CpfRule(), new CnpjRule()));
+ * $registry = InMemoryRuleRegistry::withDefaults();
+ * $registry->register('even', new CallbackRule(static fn(mixed $v): bool => is_int($v) && $v % 2 === 0));
+ * assert($registry->has('email'));
+ * assert($registry->resolve('even')->validate(4, new RuleContext()));
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *
@@ -110,7 +119,7 @@ final class InMemoryRuleRegistry implements RuleRegistry
         }
 
         if (isset($this->rules[$alias])) {
-            throw InvalidRuleException::duplicateAlias($alias);
+            throw DuplicateRuleAliasException::duplicateAlias($alias);
         }
 
         $this->rules[$alias] = $rule;
@@ -119,7 +128,7 @@ final class InMemoryRuleRegistry implements RuleRegistry
     #[\Override]
     public function resolve(string $alias): ValidationRule
     {
-        return $this->rules[$alias] ?? throw InvalidRuleException::unknownAlias($alias);
+        return $this->rules[$alias] ?? throw UnknownRuleAliasException::unknownAlias($alias);
     }
 
     #[\Override]

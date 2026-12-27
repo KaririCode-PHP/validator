@@ -4,30 +4,23 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Exception;
 
-use KaririCode\Exception\ErrorCode;
 use KaririCode\Exception\ValidationException as ValidationBase;
 
-// ── Exception: UnsupportedInputException ─────────────────────────────
-// The processor received something other than an array (code 3240).
-// ─────────────────────────────────────────────────────────────────────
-
 /**
- * Reports input the ValidationProcessor cannot validate: its rules name
- * fields, so the input must be an array of them. The message names the
- * type received, never the value.
+ * Reports processor input that is not an array of fields.
  *
- * Preconditions: built only through the named constructor.
- *
- * Thread-safety: an exception, created per failure.
- *
+ * Preconditions: built only through the named constructors.
+ * Thread-safety: created per failure.
  * Side effects: none.
- *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Exception\UnsupportedInputException;
  *
- *     throw UnsupportedInputException::notAnArray(get_debug_type($input));
+ * $failure = UnsupportedInputException::notAnArray('string');
+ * assert($failure->getCode() === 3240);
+ * ```
  *
- * References: ADR-004; kariricode/contract Processor.
- *
+ * References: ADR-004, ADR-010; SPEC-001 §5.
  * @api
  */
 final class UnsupportedInputException extends ValidationBase implements ValidatorException
@@ -35,17 +28,14 @@ final class UnsupportedInputException extends ValidationBase implements Validato
     /** The debug type of the input the processor cannot take. */
     public private(set) string $givenType = '';
 
-    /**
-     * @deprecated 4.1.0 Private in 5.0.0: build it through its named constructors (Specification 4.8.1 §8.4; ADR-010).
-     */
-    public function __construct(ErrorCode $errorCode, string $message, ?\Throwable $previous = null)
+    private function __construct(string $message)
     {
-        parent::__construct(errorCode: $errorCode, message: $message, previous: $previous);
+        parent::__construct(errorCode: ValidatorCode::UnsupportedInput, message: $message);
     }
 
     public static function notAnArray(string $type): self
     {
-        $unsupported = new self(ValidatorCode::UnsupportedInput, "The validation processor expects an array of fields, {$type} given.");
+        $unsupported = new self("The validation processor expects an array of fields, {$type} given.");
         $unsupported->givenType = $type;
 
         return $unsupported;

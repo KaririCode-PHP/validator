@@ -22,8 +22,13 @@ namespace KaririCode\Validator\Core;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\DataPath;
  *
- *     DataPath::value(['address' => ['city' => 'Crato']], 'address.city'); // 'Crato'
+ * $data = ['address' => ['city' => 'Crato']];
+ * assert(DataPath::value($data, 'address.city') === 'Crato');
+ * assert(!DataPath::exists($data, 'address.postcode'));
+ * ```
  *
  * References: SPEC-001 §4 (INV-005).
  *

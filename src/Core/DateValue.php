@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use DateTimeImmutable;
 use DateTimeInterface;
 use KaririCode\Validator\Contract\ValidationContext;
-use KaririCode\Validator\Exception\InvalidRuleException;
 
 // ── Core: DateValue ──────────────────────────────────────────────────
 // Parses a date in a format, without rolling invalid dates over.
@@ -29,9 +30,12 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\DateValue;
  *
- *     DateValue::parse('2026-02-30', 'Y-m-d'); // null
- *     DateValue::parse('2026-02-28', 'Y-m-d'); // 2026-02-28 00:00:00
+ * assert(DateValue::parse('2026-02-30', 'Y-m-d') === null);
+ * assert(DateValue::parse('2026-02-28', 'Y-m-d')?->format('Y-m-d') === '2026-02-28');
+ * ```
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat() ("!"
  * resets unparsed fields); SPEC-002 §4.
@@ -67,8 +71,8 @@ final class DateValue
     public static function bound(ValidationContext $context, string $name, string $format): DateTimeImmutable
     {
         /** @var mixed $bound Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
-        $bound = $context->hasParameter($name) ? $context->parameter($name) : throw InvalidRuleException::missingParameter(field: $context->field, parameter: $name);
+        $bound = $context->hasParameter($name) ? $context->parameter($name) : throw MissingRuleParameterException::missingParameter(field: $context->field, parameter: $name);
 
-        return self::of($bound, $format) ?? throw InvalidRuleException::dateBoundInvalid(field: $context->field, parameter: $name, format: $format);
+        return self::of($bound, $format) ?? throw InvalidRuleParameterException::dateBoundInvalid(field: $context->field, parameter: $name, format: $format);
     }
 }

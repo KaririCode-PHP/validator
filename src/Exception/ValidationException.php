@@ -25,12 +25,19 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Integration\ValidationProcessor;
+ * use KaririCode\Validator\Core\ValidatorEngine;
+ * use KaririCode\Validator\Exception\ValidationException;
  *
- *     try {
- *         $pipeline->process($input);
- *     } catch (ValidationException $e) {
- *         $errors = $e->result->messages();
- *     }
+ * $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['required', 'email']]);
+ * try {
+ *     $processor->process(['email' => 'invalid']);
+ *     throw new LogicException('Expected validation failure.');
+ * } catch (ValidationException $failure) {
+ *     assert($failure->result->failedFields() === ['email']);
+ * }
+ * ```
  *
  * References: ADR-002; ADR-004.
  *

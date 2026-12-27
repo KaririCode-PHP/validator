@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Collection;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: KeyExistsRule ──────────────────────────────────────────────
@@ -37,10 +38,10 @@ final readonly class KeyExistsRule implements ValidationRule, DeclaresParameters
     #[\Override]
     public function validate(mixed $value, ValidationContext $context): bool
     {
-        $key = $context->hasParameter('key') ? $context->parameter('key') : throw InvalidRuleException::missingParameter(field: $context->field, parameter: 'key');
+        $key = $context->hasParameter('key') ? $context->parameter('key') : throw MissingRuleParameterException::missingParameter(field: $context->field, parameter: 'key');
 
         if (!is_int($key) && !is_string($key)) {
-            throw InvalidRuleException::keyInvalid(field: $context->field, givenType: get_debug_type($key));
+            throw InvalidRuleParameterException::keyInvalid(field: $context->field, givenType: get_debug_type($key));
         }
 
         return is_array($value) && array_key_exists($key, $value);

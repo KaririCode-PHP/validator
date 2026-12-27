@@ -182,7 +182,7 @@ final class NumericRulesTest extends RuleTestCase
         try {
             (new DecimalRule())->validate('1.5', self::context(['places' => -1]));
             self::fail('Negative places were accepted.');
-        } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
+        } catch (\KaririCode\Validator\Exception\InvalidRuleParameterException $exception) {
             self::assertSame(0, $exception->minimum);
             self::assertStringEndsWith('The parameter "places" of a rule on field "field" must be an integer of 0 or more.', $exception->getMessage());
         }

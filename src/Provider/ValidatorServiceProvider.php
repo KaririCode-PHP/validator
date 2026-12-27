@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Provider;
 
+use KaririCode\Validator\Exception\InvalidBindingException;
 use Closure;
 use KaririCode\Contract\DI\BindableContainer;
 use KaririCode\Contract\DI\ServiceProvider;
@@ -36,10 +37,20 @@ use KaririCode\Validator\Exception\ConfigurationException;
  * Side effects: register() adds bindings to the container.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Provider\ValidatorServiceProvider;
+ * use KaririCode\Validator\Configuration\ValidatorConfiguration;
+ * use KaririCode\Validator\Tests\Support\MemoryContainer;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $provider = new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR'));
- *     $provider->register($container);
- *     $engine = $container->get(ValidatorEngine::class);
+ * // The repository fixture implements the BindableContainer contract.
+ * $container = new MemoryContainer();
+ * $provider = new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR'));
+ * $provider->register($container);
+ * $engine = $container->get(ValidatorEngine::class);
+ * assert($engine instanceof ValidatorEngine);
+ * assert($engine->validate(['email' => 'ana@example.com'], ['email' => ['email']])->isValid());
+ * ```
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
  *
@@ -89,6 +100,6 @@ final readonly class ValidatorServiceProvider implements ServiceProvider
         /** @var mixed $service Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $service = $container->get($id);
 
-        return $service instanceof $id ? $service : throw ConfigurationException::invalidBinding(id: $id, type: get_debug_type($service));
+        return $service instanceof $id ? $service : throw InvalidBindingException::invalidBinding(id: $id, type: get_debug_type($service));
     }
 }

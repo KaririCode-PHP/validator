@@ -33,20 +33,8 @@ final class ExceptionShapeTest extends TestCase
 {
     private const string SOURCE = __DIR__ . '/../../src';
 
-    /** Exceptions whose public constructor stays, deprecated, until the next major release. */
-    private const array PUBLIC_CONSTRUCTORS = [
-        // ADR-010: inherited from their kariricode/exception base in 4.0; private in 5.0.0.
-        \KaririCode\Validator\Exception\ConfigurationException::class,
-        \KaririCode\Validator\Exception\InvalidRuleException::class,
-        \KaririCode\Validator\Exception\UnsupportedInputException::class,
-    ];
-
     /** Exceptions that carry several codes until the next major release gives each its own class: class => codes. */
-    private const array SEVERAL_CODES = [
-        // ADR-010: 5.0.0 gives each failure its own class.
-        \KaririCode\Validator\Exception\ConfigurationException::class => [3220, 3221],
-        \KaririCode\Validator\Exception\InvalidRuleException::class => [3201, 3202, 3203, 3204, 3205, 3206, 3207],
-    ];
+    private const array SEVERAL_CODES = [];
 
     /** Methods outside an exception that return one: adapters that map a caught failure at a boundary (§8.4). */
     private const array ADAPTERS = [];
@@ -81,24 +69,14 @@ final class ExceptionShapeTest extends TestCase
     }
 
     #[Test]
-    public function aConstructorIsPrivateUnlessItIsDeprecatedUntilTheNextMajor(): void
+    public function everyConstructorIsPrivate(): void
     {
-        $public = [];
-
         foreach (self::exceptions() as $type) {
             $constructor = $type->getConstructor();
-            $own = $constructor !== null && $constructor->getDeclaringClass()->getName() === $type->getName();
-
-            if ($own && $constructor->isPrivate()) {
-                continue;
-            }
-
-            // A constructor inherited from the package's own base is deprecated there until the next major release.
-            $public[] = $type->getName();
-            self::assertTrue(str_contains((string) $constructor?->getDocComment(), '@deprecated'), $type->getName() . ': a private constructor, or one deprecated until the next major release');
+            self::assertNotNull($constructor, $type->getName());
+            self::assertSame($type->getName(), $constructor->getDeclaringClass()->getName());
+            self::assertTrue($constructor->isPrivate(), $type->getName());
         }
-
-        self::assertSame(self::sorted(self::PUBLIC_CONSTRUCTORS), self::sorted($public));
     }
 
     #[Test]
@@ -139,10 +117,6 @@ final class ExceptionShapeTest extends TestCase
 
         foreach (self::exceptions() as $type) {
             foreach (self::namedConstructors($type) as $method) {
-                if (str_contains((string) $method->getDocComment(), '@deprecated')) {
-                    continue; // removed in the next major release, with the text it takes
-                }
-
                 foreach ($method->getParameters() as $parameter) {
                     if (preg_match(self::TEXT, $parameter->getName()) === 1) {
                         $found[] = $type->getName() . '::' . $method->getName() . '($' . $parameter->getName() . ')';

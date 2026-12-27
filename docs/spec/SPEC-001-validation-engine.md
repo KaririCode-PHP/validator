@@ -87,7 +87,7 @@ is a list of definitions:
 | `[alias or rule]` | the same |
 | `[alias or rule, parameters]` | with parameters, a map of names to values |
 
-Anything else throws `InvalidRuleException::invalidDefinition`
+Anything else throws the named constructor of `InvalidRuleException`
 (VAL_3203); an unknown alias throws VAL_3202. When the rule implements
 `DeclaresParameters`, each parameter name is checked against
 `parameterNames()` while the field's definitions are resolved, before
@@ -142,21 +142,21 @@ group is in every group). Cross-field rules see the properties with
 | `maxErrorsPerField` | 0 (no limit) | ≥ 0 |
 | `customMessages` | `[]` | locale ⇒ (error code ⇒ message), strings |
 
-Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
+Violations throw a named constructor of `ConfigurationException` (VAL_3220).
 
 ## 9. Exceptions
 
 | Code | Class | Family | Named constructors |
 |---|---|---|---|
-| 3201 | InvalidRuleException | Configuration | duplicateAlias |
-| 3202 | InvalidRuleException | Configuration | unknownAlias |
+| 3201 | DuplicateRuleAliasException | Configuration | duplicateAlias |
+| 3202 | UnknownRuleAliasException | Configuration | unknownAlias |
 | 3203 | InvalidRuleException | Configuration | rulesNotAList, ruleMalformed, ruleNameMissing, ruleParametersNotAMap, emptyAlias, compositeWithoutRules |
-| 3204 | InvalidRuleException | Configuration | missingParameter, missingBounds |
-| 3205 | InvalidRuleException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotAnArray, parameterBelowMinimum, schemesInvalid, keyInvalid, choicesEmpty, ipVersionInvalid, typeNameUnknown, patternEmpty, patternInvalid, affixEmpty, classUnknown, dateBoundInvalid |
-| 3206 | InvalidRuleException | Configuration | namedArguments |
-| 3207 | InvalidRuleException | Configuration | parameterNotTaken |
+| 3204 | MissingRuleParameterException | Configuration | missingParameter, missingBounds |
+| 3205 | InvalidRuleParameterException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotAnArray, parameterBelowMinimum, schemesInvalid, keyInvalid, choicesEmpty, ipVersionInvalid, typeNameUnknown, patternEmpty, patternInvalid, affixEmpty, classUnknown, dateBoundInvalid |
+| 3206 | NamedAttributeArgumentsException | Configuration | namedArguments |
+| 3207 | UnknownRuleParameterException | Configuration | parameterNotTaken |
 | 3220 | ConfigurationException | Configuration | defaultLocaleEmpty, maxErrorsPerFieldNegative, customMessagesMalformed |
-| 3221 | ConfigurationException | Configuration | invalidBinding |
+| 3221 | InvalidBindingException | Configuration | invalidBinding |
 | 3230 | ValidationException | Validation | failed (carries the result) |
 | 3240 | UnsupportedInputException | Validation | notAnArray |
 

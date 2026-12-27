@@ -22,8 +22,12 @@ namespace KaririCode\Validator\Core;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\MessageCatalog;
  *
- *     MessageCatalog::MESSAGES['pt_BR']['logic.required']; // 'O campo {field} é obrigatório.'
+ * assert(MessageCatalog::MESSAGES['pt_BR']['logic.required'] === 'O campo {field} é obrigatório.');
+ * assert(isset(MessageCatalog::MESSAGES['en']['logic.required']));
+ * ```
  *
  * References: ADR-005; SPEC-002.
  *

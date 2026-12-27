@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use Closure;
 use KaririCode\Validator\Core\DataPath;
 use KaririCode\Validator\Core\NumericValue;
 use KaririCode\Validator\Core\RuleContext;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -88,7 +89,7 @@ final class RuleContextTest extends TestCase
         try {
             $read($context);
             self::fail('The parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (MissingRuleParameterException|InvalidRuleParameterException $exception) {
             self::assertSame($code, $exception->errorCode);
             self::assertStringContainsString('field "age"', $exception->getMessage());
             self::assertStringEndsWith($ending, $exception->getMessage());

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
+use KaririCode\Validator\Exception\UnknownRuleAliasException;
+use KaririCode\Validator\Exception\DuplicateRuleAliasException;
 use ArrayObject;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
 use KaririCode\Validator\Contract\DeclaresParameters;
@@ -114,7 +117,7 @@ final class ValidatorEngineTest extends TestCase
     #[Group('fail-closed')]
     public function anUnknownAliasIsRefused(): void
     {
-        $this->expectExceptionObject(InvalidRuleException::unknownAlias('emial'));
+        $this->expectExceptionObject(UnknownRuleAliasException::unknownAlias('emial'));
 
         (new ValidatorEngine())->validate(['email' => 'x'], ['email' => [['emial', []]]]);
     }
@@ -128,7 +131,7 @@ final class ValidatorEngineTest extends TestCase
         try {
             $engine->validate([], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
             self::fail('A misspelled parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame(ValidatorCode::UnknownRuleParameter, $exception->errorCode);
             self::assertSame('[VAL_3207] The rule "length" on field "password" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
@@ -136,18 +139,18 @@ final class ValidatorEngineTest extends TestCase
         try {
             $engine->validate(['feed' => 'ftp://example.com/feed.xml'], ['feed' => [['url', ['scheme' => ['ftp']]]]]);
             self::fail('A misspelled parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame('[VAL_3207] The rule "url" on field "feed" was given a parameter it does not take; it takes "schemes".', $exception->getMessage());
         }
 
         try {
             $engine->validate(['code' => 'x'], ['code' => [[new LengthRule(), ['min' => 1, 'maxx' => 3]]]]);
             self::fail('A misspelled parameter of a rule instance was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Core\\\\Rule\\\\String\\\\LengthRule" on field "code" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
 
-        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'email', ruleName: 'email', known: []));
+        $this->expectExceptionObject(UnknownRuleParameterException::parameterNotTaken(field: 'email', ruleName: 'email', known: []));
         $engine->validate(['email' => 'ana@example.com'], ['email' => [['email', ['strict' => true]]]]);
     }
 
@@ -174,7 +177,7 @@ final class ValidatorEngineTest extends TestCase
 
         self::assertSame(['qty' => ['The qty must be a multiple of 5.']], $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['of' => 5]]]])->messages());
 
-        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'qty', ruleName: get_debug_type($multiple), known: ['of']));
+        $this->expectExceptionObject(UnknownRuleParameterException::parameterNotTaken(field: 'qty', ruleName: get_debug_type($multiple), known: ['of']));
         $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['factor' => 5]]]]);
     }
 
@@ -297,7 +300,7 @@ final class ValidatorEngineTest extends TestCase
             try {
                 $call();
                 self::fail($message);
-            } catch (InvalidRuleException $exception) {
+            } catch (DuplicateRuleAliasException|UnknownRuleAliasException|InvalidRuleException $exception) {
                 self::assertSame($code, $exception->errorCode);
                 self::assertStringEndsWith($message, $exception->getMessage());
             }

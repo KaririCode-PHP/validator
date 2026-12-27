@@ -21,8 +21,14 @@ namespace KaririCode\Validator\Contract;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Contract\MessageResolver;
+ * use KaririCode\Validator\Core\DefaultMessageResolver;
  *
- *     $message = $resolver->resolve(errorCode: 'string.email', fallback: 'The {field} must be a valid email address.', parameters: ['field' => 'email']);
+ * $resolver = new DefaultMessageResolver();
+ * assert($resolver instanceof MessageResolver);
+ * assert($resolver->resolve('string.email', 'Invalid {field}.', ['field' => 'email']) === 'The email must be a valid email address.');
+ * ```
  *
  * References: ADR-005.
  *

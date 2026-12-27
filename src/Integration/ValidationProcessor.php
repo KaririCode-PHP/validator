@@ -30,8 +30,20 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  * Side effects: none beyond the engine's observer.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\ValidatorEngine;
+ * use KaririCode\Validator\Integration\ValidationProcessor;
+ * use KaririCode\Validator\Exception\ValidationException;
  *
- *     $pipeline->addProcessor(new ValidationProcessor($engine, ['email' => ['required', 'email']]));
+ * $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['required', 'email']]);
+ * assert($processor->process(['email' => 'ana@example.com']) === ['email' => 'ana@example.com']);
+ * try {
+ *     $processor->process(['email' => 'invalid']);
+ *     throw new LogicException('Expected validation failure.');
+ * } catch (ValidationException $failure) {
+ *     assert(!$failure->result->isValid());
+ * }
+ * ```
  *
  * References: kariricode/contract Processor and Validator; ADR-002.
  *

@@ -24,8 +24,13 @@ use KaririCode\Validator\Exception\ConfigurationException;
  * Side effects: none; invalid settings throw ConfigurationException.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Configuration\ValidatorConfiguration;
  *
- *     new ValidatorConfiguration(defaultLocale: 'pt_BR', maxErrorsPerField: 1, customMessages: ['pt_BR' => ['custom.even' => 'O campo {field} deve ser par.']]);
+ * $config = new ValidatorConfiguration(defaultLocale: 'pt_BR', maxErrorsPerField: 1, customMessages: ['pt_BR' => ['custom.even' => 'O campo {field} deve ser par.']]);
+ * assert($config->defaultLocale === 'pt_BR');
+ * assert($config->maxErrorsPerField === 1);
+ * ```
  *
  * References: SPEC-001 §8 (INV-006, INV-007).
  *

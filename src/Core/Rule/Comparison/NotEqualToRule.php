@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Comparison;
 
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: NotEqualToRule ─────────────────────────────────────────────
@@ -48,7 +48,7 @@ final readonly class NotEqualToRule implements ValidationRule, DeclaresParameter
 
     private function expected(ValidationContext $context): mixed
     {
-        return $context->hasParameter('expected') ? $context->parameter('expected') : throw InvalidRuleException::missingParameter(field: $context->field, parameter: 'expected');
+        return $context->hasParameter('expected') ? $context->parameter('expected') : throw MissingRuleParameterException::missingParameter(field: $context->field, parameter: 'expected');
     }
 
     #[\Override]

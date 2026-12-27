@@ -25,9 +25,20 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Logic\CompositeRule;
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\Rule\String\LengthRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $strong = new CompositeRule('custom.strong_password', 'The {field} is too weak.', new LengthRule(), new PatternRule());
- *     $engine->validate($data, ['password' => [[$strong, ['min' => 12, 'pattern' => '/\d/']]]]);
+ * $rule = new CompositeRule(
+ *     'custom.required_digit', 'The {field} must contain a digit.',
+ *     new LengthRule(), new CallbackRule(static fn(mixed $v): bool => is_string($v) && preg_match('/\d/', $v) === 1),
+ * );
+ * $context = new RuleContext(parameters: ['min' => 4]);
+ * assert($rule->validate('abc1', $context));
+ * assert(!$rule->validate('abcd', $context));
+ * ```
  *
  * References: SPEC-002 §1.
  *

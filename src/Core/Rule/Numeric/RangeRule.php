@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Numeric;
 
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\NumericValue;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: RangeRule ──────────────────────────────────────────────────
@@ -68,7 +68,7 @@ final readonly class RangeRule implements ValidationRule, DeclaresParameters
         $max = $context->hasParameter('max') ? $context->numberParameter('max') : null;
 
         if ($min === null && $max === null) {
-            throw InvalidRuleException::missingBounds($context->field);
+            throw MissingRuleParameterException::missingBounds($context->field);
         }
 
         return [$min, $max];

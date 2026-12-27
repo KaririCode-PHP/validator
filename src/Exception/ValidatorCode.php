@@ -28,8 +28,14 @@ use KaririCode\Exception\ErrorCode;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Exception\ValidatorCode;
+ * use KaririCode\Validator\Exception\UnknownRuleAliasException;
  *
- *     $error->errorCode === ValidatorCode::UnknownRuleAlias; // [VAL_3202]
+ * $failure = UnknownRuleAliasException::unknownAlias('emial');
+ * assert($failure->errorCode === ValidatorCode::UnknownRuleAlias);
+ * assert($failure->getCode() === 3202);
+ * ```
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
  *

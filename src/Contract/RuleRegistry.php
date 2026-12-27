@@ -20,9 +20,18 @@ namespace KaririCode\Validator\Contract;
  * Side effects: register() changes the registry.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Contract\RuleRegistry;
+ * use KaririCode\Validator\Core\InMemoryRuleRegistry;
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $registry->register('even', new CallbackRule(static fn (mixed $v): bool => is_int($v) && $v % 2 === 0));
- *     $rule = $registry->resolve('even');
+ * $registry = new InMemoryRuleRegistry();
+ * assert($registry instanceof RuleRegistry);
+ * $registry->register('even', new CallbackRule(static fn (mixed $v): bool => is_int($v) && $v % 2 === 0));
+ * assert($registry->resolve('even')->validate(4, new RuleContext()));
+ * assert(!$registry->resolve('even')->validate(3, new RuleContext()));
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

@@ -13,7 +13,7 @@ namespace KaririCode\Validator\Contract;
  * (for cross-field rules), the validation group, and the parameters of
  * this use of the rule, with readers that check a parameter's type. A
  * parameter that is missing or of the wrong type is the application's
- * mistake: the typed readers throw InvalidRuleException instead of
+ * mistake: the typed readers throw the corresponding parameter exception instead of
  * letting a rule cast it.
  *
  * Preconditions: field paths use dots for nesting ("address.city"); a
@@ -24,9 +24,15 @@ namespace KaririCode\Validator\Contract;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Contract\ValidationContext;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $min = $context->intParameter('min', 0);
- *     $other = $context->fieldValue($context->stringParameter('other'));
+ * $context = new RuleContext(data: ['age' => 20], parameters: ['min' => 18, 'other' => 'age']);
+ * assert($context instanceof ValidationContext);
+ * assert($context->intParameter('min') === 18);
+ * assert($context->fieldValue($context->stringParameter('other')) === 20);
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *

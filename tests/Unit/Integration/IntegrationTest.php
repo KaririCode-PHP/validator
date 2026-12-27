@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Integration;
 
+use KaririCode\Validator\Exception\InvalidBindingException;
 use ArrayObject;
 use KaririCode\Contract\Inspection\PropertyInspector;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
@@ -12,7 +13,6 @@ use KaririCode\Validator\Contract\RuleRegistry;
 use KaririCode\Validator\Core\AttributeValidator;
 use KaririCode\Validator\Core\InMemoryRuleRegistry;
 use KaririCode\Validator\Core\ValidatorEngine;
-use KaririCode\Validator\Exception\ConfigurationException;
 use KaririCode\Validator\Exception\UnsupportedInputException;
 use KaririCode\Validator\Exception\ValidationException;
 use KaririCode\Validator\Exception\ValidatorCode;
@@ -124,7 +124,7 @@ final class IntegrationTest extends TestCase
         (new ValidatorServiceProvider())->register($container);
         $container->instance(RuleRegistry::class, new stdClass());
 
-        $this->expectExceptionObject(ConfigurationException::invalidBinding(id: RuleRegistry::class, type: 'stdClass'));
+        $this->expectExceptionObject(InvalidBindingException::invalidBinding(id: RuleRegistry::class, type: 'stdClass'));
         $this->expectExceptionCode(ValidatorCode::InvalidBinding->value);
 
         $container->get(ValidatorEngine::class);

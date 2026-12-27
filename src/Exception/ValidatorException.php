@@ -23,12 +23,17 @@ use Throwable;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Exception\ValidatorException;
+ * use KaririCode\Validator\Exception\UnknownRuleAliasException;
+ * use KaririCode\Validator\Exception\ValidatorCode;
  *
- *     try {
- *         $processor->process($input);
- *     } catch (ValidatorException $e) {
- *         $code = $e->errorCode; // a ValidatorCode case
- *     }
+ * try {
+ *     throw UnknownRuleAliasException::unknownAlias('emial');
+ * } catch (ValidatorException $failure) {
+ *     assert($failure->errorCode === ValidatorCode::UnknownRuleAlias);
+ * }
+ * ```
  *
  * References: ADR-004.
  *

@@ -26,11 +26,19 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Logic\ConditionalRule;
+ * use KaririCode\Validator\Core\Rule\String\EmailRule;
+ * use KaririCode\Validator\Contract\ValidationContext;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $cnpjForCompanies = new ConditionalRule(
- *         static fn (mixed $value, ValidationContext $context): bool => $context->fieldValue('type') === 'company',
- *         new CnpjRule(),
- *     );
+ * $rule = new ConditionalRule(
+ *     static fn(mixed $value, ValidationContext $context): bool => $context->fieldValue('required') === true,
+ *     new EmailRule(),
+ * );
+ * assert($rule->validate('invalid', new RuleContext(data: ['required' => false])));
+ * assert(!$rule->validate('invalid', new RuleContext(data: ['required' => true])));
+ * ```
  *
  * References: SPEC-002 §1.
  *

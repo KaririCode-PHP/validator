@@ -11,7 +11,7 @@ namespace KaririCode\Validator\Contract;
 /**
  * Lists every parameter name a rule reads. While the engine resolves a
  * field's rules, before it reads the field, it refuses a definition that
- * passes any other name with an InvalidRuleException (VAL_3207), so
+ * passes any other name with an UnknownRuleParameterException (VAL_3207), so
  * ['length', ['minimum' => 12, 'max' => 64]] fails at once instead of
  * validating without its lower bound. Every rule registered by alias
  * implements it. A custom rule opts in by implementing it too; a rule
@@ -27,16 +27,14 @@ namespace KaririCode\Validator\Contract;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Contract\DeclaresParameters;
+ * use KaririCode\Validator\Core\Rule\String\LengthRule;
  *
- *     final readonly class EvenRule implements ValidationRule, DeclaresParameters
- *     {
- *         // validate() reads $context->intParameter('offset', 0)
- *
- *         public function parameterNames(): array
- *         {
- *             return ['offset'];
- *         }
- *     }
+ * $rule = new LengthRule();
+ * assert($rule instanceof DeclaresParameters);
+ * assert($rule->parameterNames() === ['min', 'max']);
+ * ```
  *
  * References: ADR-009; SPEC-001 §3, §5, §9.
  *

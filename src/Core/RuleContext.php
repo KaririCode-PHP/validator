@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\ValidationContext;
-use KaririCode\Validator\Exception\InvalidRuleException;
 
 // ── Core: RuleContext ────────────────────────────────────────────────
 // The ValidationContext the engine hands to each rule.
@@ -22,13 +23,17 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  *
  * Thread-safety: immutable.
  *
- * Side effects: none; the typed readers throw InvalidRuleException for a
+ * Side effects: none; the typed readers throw a specific parameter exception for a
  * parameter that is missing or of the wrong type.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $context = (new RuleContext(data: ['age' => 20]))->withField('age')->withParameters(['min' => 18]);
- *     $context->intParameter('min'); // 18
+ * $context = (new RuleContext(data: ['age' => 20]))->withField('age')->withParameters(['min' => 18]);
+ * assert($context->intParameter('min') === 18);
+ * assert($context->fieldValue('age') === 20);
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *
@@ -77,7 +82,7 @@ final readonly class RuleContext implements ValidationContext
         /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_int($value) ? $value : throw InvalidRuleException::parameterNotAnInteger(field: $this->field, parameter: $name, givenType: get_debug_type($value));
+        return is_int($value) ? $value : throw InvalidRuleParameterException::parameterNotAnInteger(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
@@ -86,7 +91,7 @@ final readonly class RuleContext implements ValidationContext
         /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_int($value) || (is_float($value) && is_finite($value)) ? $value : throw InvalidRuleException::parameterNotANumber(field: $this->field, parameter: $name, givenType: get_debug_type($value));
+        return is_int($value) || (is_float($value) && is_finite($value)) ? $value : throw InvalidRuleParameterException::parameterNotANumber(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
@@ -95,7 +100,7 @@ final readonly class RuleContext implements ValidationContext
         /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_string($value) ? $value : throw InvalidRuleException::parameterNotAString(field: $this->field, parameter: $name, givenType: get_debug_type($value));
+        return is_string($value) ? $value : throw InvalidRuleParameterException::parameterNotAString(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
@@ -104,7 +109,7 @@ final readonly class RuleContext implements ValidationContext
         /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, null);
 
-        return is_array($value) ? $value : throw InvalidRuleException::parameterNotAnArray(field: $this->field, parameter: $name, givenType: get_debug_type($value));
+        return is_array($value) ? $value : throw InvalidRuleParameterException::parameterNotAnArray(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
@@ -125,7 +130,7 @@ final readonly class RuleContext implements ValidationContext
             return $this->parameters[$name];
         }
 
-        return $default ?? throw InvalidRuleException::missingParameter(field: $this->field, parameter: $name);
+        return $default ?? throw MissingRuleParameterException::missingParameter(field: $this->field, parameter: $name);
     }
 
 }

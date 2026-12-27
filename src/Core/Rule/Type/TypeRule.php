@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Type;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: TypeRule ───────────────────────────────────────────────────
@@ -52,7 +52,7 @@ final readonly class TypeRule implements ValidationRule, DeclaresParameters
             'numeric' => is_numeric($value),
             'scalar' => is_scalar($value),
             'callable' => is_callable($value),
-            default => throw InvalidRuleException::typeNameUnknown($context->field),
+            default => throw InvalidRuleParameterException::typeNameUnknown($context->field),
         };
     }
 

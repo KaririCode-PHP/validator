@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\String;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: IpRule ─────────────────────────────────────────────────────
@@ -43,7 +43,7 @@ final readonly class IpRule implements ValidationRule, DeclaresParameters
             null => FILTER_FLAG_NONE,
             4, '4' => FILTER_FLAG_IPV4,
             6, '6' => FILTER_FLAG_IPV6,
-            default => throw InvalidRuleException::ipVersionInvalid($context->field),
+            default => throw InvalidRuleParameterException::ipVersionInvalid($context->field),
         };
 
         return is_string($value) && filter_var(value: $value, filter: FILTER_VALIDATE_IP, options: $flags) !== false;

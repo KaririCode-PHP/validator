@@ -20,8 +20,20 @@ namespace KaririCode\Validator\Event;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Event\ValidationStartedEvent;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $engine = new ValidatorEngine(observer: static fn (object $event) => $dispatcher->dispatch($event));
+ * $started = null;
+ * $engine = new ValidatorEngine(observer: static function (object $event) use (&$started): void {
+ *     if ($event instanceof ValidationStartedEvent) {
+ *         $started = $event;
+ *     }
+ * });
+ * $engine->validate(['email' => 'ana@example.com'], ['email' => ['email']]);
+ * assert($started instanceof ValidationStartedEvent);
+ * assert($started->fields === ['email']);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

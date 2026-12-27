@@ -26,8 +26,14 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\String\EmailRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     ['email' => ['required', 'email']]
+ * $rule = new EmailRule();
+ * assert($rule->validate('ana@example.com', new RuleContext()));
+ * assert(!$rule->validate('invalid', new RuleContext()));
+ * ```
  *
  * References: RFC 5321 §4.1.2 and §4.5.3.1.3; PHP FILTER_VALIDATE_EMAIL; SPEC-002 §2.
  *

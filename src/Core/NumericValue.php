@@ -22,10 +22,13 @@ namespace KaririCode\Validator\Core;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\NumericValue;
  *
- *     NumericValue::of('42');  // 42
- *     NumericValue::of(true);  // null
- *     NumericValue::of(INF);   // null
+ * assert(NumericValue::of('42') === 42);
+ * assert(NumericValue::of(true) === null);
+ * assert(NumericValue::of(INF) === null);
+ * ```
  *
  * References: PHP manual, numeric strings; SPEC-002 §3.
  *

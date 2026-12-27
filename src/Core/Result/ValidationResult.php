@@ -25,10 +25,14 @@ use KaririCode\Contract\Result\ValidationResult as ValidationResultContract;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Result\ValidationResult;
+ * use KaririCode\Validator\Core\Result\ValidationError;
  *
- *     if (!$result->isValid()) {
- *         return new JsonResponse(['errors' => $result->messages()], 422);
- *     }
+ * $result = new ValidationResult(new ValidationError(field: 'email', errorCode: 'string.email', message: 'Invalid email.'));
+ * assert(!$result->isValid());
+ * assert($result->messages() === ['email' => ['Invalid email.']]);
+ * ```
  *
  * References: ADR-002 (collect-all); SPEC-001 §6;
  * kariricode/contract ADR-010.

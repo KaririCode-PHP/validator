@@ -27,8 +27,12 @@ use KaririCode\Validator\Contract\MessageResolver;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\DefaultMessageResolver;
  *
- *     $resolver = (new DefaultMessageResolver('pt_BR'))->withMessages('pt_BR', ['custom.even' => 'O campo {field} deve ser par.']);
+ * $resolver = (new DefaultMessageResolver('pt_BR'))->withMessages('pt_BR', ['custom.even' => 'O campo {field} deve ser par.']);
+ * assert($resolver->resolve('custom.even', '', ['field' => 'n']) === 'O campo n deve ser par.');
+ * ```
  *
  * References: ADR-005.
  *

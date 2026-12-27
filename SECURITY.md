@@ -68,7 +68,7 @@ message that leaks the input or internal detail.
 
 ```
 client ─► data ─► ValidatorEngine ─► rules (pure functions of value, parameters, data)
-                      │                 └── misconfiguration ─► InvalidRuleException (the application's)
+                      │                 └── misconfiguration ─► rule-specific ValidatorException (the application's)
                       └── ValidationResult: codes and messages (field names, never values)
 ```
 

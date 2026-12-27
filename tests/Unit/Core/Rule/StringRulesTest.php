@@ -260,7 +260,7 @@ final class StringRulesTest extends RuleTestCase
             try {
                 $rule->validate('value', self::context($parameters));
                 self::fail('A misconfiguration was accepted.');
-            } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
+            } catch (\KaririCode\Validator\Exception\InvalidRuleParameterException $exception) {
                 self::assertStringEndsWith($ending, $exception->getMessage());
             }
         }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
 use Closure;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
 use KaririCode\Validator\Contract\DeclaresParameters;
@@ -35,7 +36,7 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  *
  * Preconditions: a rule definition is an alias, a ValidationRule, or a
  * list [alias or rule, parameters]; anything else is an
- * InvalidRuleException, as is an unknown alias, a missing parameter, or a
+ * InvalidRuleException; an unknown alias, a missing parameter, or a
  * parameter name a rule that implements DeclaresParameters does not read.
  *
  * Thread-safety: immutable; the registry is read, never written.
@@ -43,12 +44,16 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  * Side effects: the observer is called twice per validation.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $result = (new ValidatorEngine())->validate(
- *         ['email' => 'ana@example.com', 'age' => 17],
- *         ['email' => ['required', 'email'], 'age' => ['integer', ['range', ['min' => 18]]]],
- *     );
- *     $result->messages(); // ['age' => ['The age must be at least 18.']]
+ * $result = (new ValidatorEngine())->validate(
+ *     ['email' => 'ana@example.com', 'age' => 17],
+ *     ['email' => ['required', 'email'], 'age' => ['integer', ['range', ['min' => 18]]]],
+ * );
+ * assert(!$result->isValid());
+ * assert($result->failedFields() === ['age']);
+ * ```
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
  *
@@ -205,7 +210,7 @@ final readonly class ValidatorEngine
 
         foreach (array_keys($parameters) as $name) {
             if (!in_array(needle: $name, haystack: $known, strict: true)) {
-                throw InvalidRuleException::parameterNotTaken(field: $field, ruleName: $ruleName, known: $known);
+                throw UnknownRuleParameterException::parameterNotTaken(field: $field, ruleName: $ruleName, known: $known);
             }
         }
     }

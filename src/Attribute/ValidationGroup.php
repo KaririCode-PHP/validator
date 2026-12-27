@@ -23,10 +23,20 @@ use Attribute;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Attribute\ValidationGroup;
+ * use KaririCode\Validator\Attribute\Validate;
  *
+ * final class Account
+ * {
  *     #[Validate('required', 'uuid')]
  *     #[ValidationGroup('update')]
  *     public ?string $id = null;
+ * }
+ * $property = new ReflectionProperty(Account::class, 'id');
+ * $group = $property->getAttributes(ValidationGroup::class)[0]->newInstance();
+ * assert($group->groups === ['update']);
+ * ```
  *
  * References: SPEC-001 §7.
  *

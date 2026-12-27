@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\String;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: UrlRule ────────────────────────────────────────────────────
@@ -65,7 +65,7 @@ final readonly class UrlRule implements ValidationRule, DeclaresParameters
         $schemes = $context->arrayParameter('schemes');
 
         if ($schemes === [] || !array_is_list($schemes) || !array_all($schemes, static fn(mixed $scheme): bool => is_string($scheme))) {
-            throw InvalidRuleException::schemesInvalid(field: $context->field, givenType: get_debug_type($schemes));
+            throw InvalidRuleParameterException::schemesInvalid(field: $context->field, givenType: get_debug_type($schemes));
         }
 
         /** @var list<string> $schemes the analysers do not narrow a list from array_all() over its items (E-077) */

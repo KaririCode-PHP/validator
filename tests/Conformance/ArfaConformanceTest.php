@@ -40,7 +40,7 @@ final class ArfaConformanceTest extends TestCase
     private const array FAMILIES = [Validation::class, NotFound::class, Configuration::class, Protocol::class, ContainerFailure::class, Runtime::class];
 
     /** The concrete exceptions of the package, each built by named constructors only. */
-    private const array EXCEPTIONS = ['ConfigurationException', 'InvalidRuleException', 'UnsupportedInputException', 'ValidationException'];
+    private const array EXCEPTIONS = ['ConfigurationException', 'DuplicateRuleAliasException', 'InvalidBindingException', 'InvalidRuleException', 'InvalidRuleParameterException', 'MissingRuleParameterException', 'NamedAttributeArgumentsException', 'UnknownRuleAliasException', 'UnknownRuleParameterException', 'UnsupportedInputException', 'ValidationException'];
 
     /**
      * Accepted deviation: the objects kariricode/contract's Inspection
@@ -119,6 +119,9 @@ final class ArfaConformanceTest extends TestCase
             }
 
             self::assertDoesNotMatchRegularExpression('/@(package|author|license)\b/', $code, $relative);
+            if (str_contains($doc, '@api')) {
+                self::assertStringContainsString('```php', $doc, $relative . ': executable API example');
+            }
         }
     }
 

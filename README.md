@@ -57,7 +57,7 @@ a coded exception instead of passing or failing silently.
   default still appears in the message (ADR-005).
 - **Strict parameters** — a missing bound, a misspelled type or
   parameter name, a pattern that does not compile throw
-  `InvalidRuleException` with a VAL code (ADR-004, ADR-009).
+  a `ValidatorException` with a VAL code (ADR-004, ADR-009).
 - **Integrations** — a kariricode/contract `Processor` and `Validator`
   for pipelines, a `ServiceProvider` for containers, an observer that
   receives start and completion events (ADR-006).
@@ -133,7 +133,7 @@ parameter name the rule does not read throws instead of being ignored:
 ```php
 // illustrative — shows the exception a misspelled parameter throws
 $engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
-// InvalidRuleException: [VAL_3207] The rule "length" on field "password"
+// UnknownRuleParameterException: [VAL_3207] The rule "length" on field "password"
 // was given a parameter it does not take; it takes "min", "max".
 ```
 
@@ -294,8 +294,8 @@ implements `ValidatorException` and carries a code from VAL 3200–3299:
 
 | Code | Exception | Family | Meaning |
 |---|---|---|---|
-| 3201–3207 | InvalidRuleException | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments, a parameter the rule does not take |
-| 3220–3221 | ConfigurationException | Configuration | a setting out of range, a container binding of the wrong type |
+| 3201–3207 | Rule-specific exceptions (see SPEC-001) | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments, a parameter the rule does not take |
+| 3220–3221 | ConfigurationException / InvalidBindingException | Configuration | a setting out of range, a container binding of the wrong type |
 | 3230 | ValidationException | Validation | input failed where an exception was asked for (it carries the result) |
 | 3240 | UnsupportedInputException | Validation | the processor received something other than an array |
 
@@ -388,3 +388,32 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 [MIT](https://github.com/KaririCode-PHP/devkit/blob/main/LICENSE) © Walmir Silva / KaririCode Framework
+
+
+### Migration to the next major version
+
+Two public exception classes previously grouped several error codes. ADR-010
+scheduled a strict one-code-per-concrete-exception contract for 5.0.0. The
+numeric codes and the package-wide `ValidatorException` contract remain
+unchanged; precise catches now use the corresponding concrete exception in
+[SPEC-001](docs/spec/SPEC-001-validation-engine.md).
+
+| Prior code | Concrete exception in 5.0 |
+|---|---|
+| VAL_3201 | `DuplicateRuleAliasException` |
+| VAL_3202 | `UnknownRuleAliasException` |
+| VAL_3203 | `InvalidRuleException` |
+| VAL_3204 | `MissingRuleParameterException` |
+| VAL_3205 | `InvalidRuleParameterException` |
+| VAL_3206 | `NamedAttributeArgumentsException` |
+| VAL_3207 | `UnknownRuleParameterException` |
+| VAL_3220 | `ConfigurationException` |
+| VAL_3221 | `InvalidBindingException` |
+
+A handler that used `catch (InvalidRuleException)` across all rule configuration
+errors must switch to the precise class(es), or catch `ValidatorException`
+and inspect `errorCode`. The deprecated arbitrary-message factories
+`invalidDefinition`, `invalidParameter`, `unknownParameter`, `noRules`,
+and `invalidSetting` are removed. Use the specific named factories
+and their typed contextual arguments. All concrete exception constructors
+are private. Do not instantiate an exception by supplying a code and text.

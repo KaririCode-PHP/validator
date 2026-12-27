@@ -27,19 +27,29 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none; a rule never changes the value.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Contract\ValidationRule;
+ * use KaririCode\Validator\Contract\ValidationContext;
+ * use KaririCode\Validator\Core\Result\Violation;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     final readonly class EvenRule implements ValidationRule
+ * final readonly class EvenRule implements ValidationRule
+ * {
+ *     public function validate(mixed $value, ValidationContext $context): bool
  *     {
- *         public function validate(mixed $value, ValidationContext $context): bool
- *         {
- *             return is_int($value) && $value % 2 === 0;
- *         }
- *
- *         public function violation(ValidationContext $context): Violation
- *         {
- *             return new Violation(code: 'custom.even', message: 'The {field} must be even.');
- *         }
+ *         return is_int($value) && $value % 2 === 0;
  *     }
+ *
+ *     public function violation(ValidationContext $context): Violation
+ *     {
+ *         return new Violation('custom.even', 'The {field} must be even.');
+ *     }
+ * }
+ *
+ * $rule = new EvenRule();
+ * assert($rule->validate(4, new RuleContext()));
+ * assert(!$rule->validate(3, new RuleContext()));
+ * ```
  *
  * References: ADR-001; SPEC-001 §3.
  *
