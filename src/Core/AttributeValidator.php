@@ -31,18 +31,18 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  *
  * Example:
  * ```php
+ * // illustrative — install the suggested kariricode/property-inspector ^4.0 package.
  * use KaririCode\Validator\Core\AttributeValidator;
  * use KaririCode\Validator\Core\ValidatorEngine;
- * use KaririCode\Validator\Tests\Support\ReflectionInspector;
+ * use KaririCode\PropertyInspector\Core\ReflectionPropertyInspector;
  * use KaririCode\Validator\Attribute\Validate;
  *
- * // This repository fixture implements the inspection contract for the example.
  * final readonly class Registration
  * {
  *     public function __construct(#[Validate('required', 'email')] public string $email) {}
  * }
  *
- * $validator = new AttributeValidator(new ValidatorEngine(), new ReflectionInspector());
+ * $validator = new AttributeValidator(new ValidatorEngine(), new ReflectionPropertyInspector());
  * assert($validator->validate(new Registration('ana@example.com'))->isValid());
  * assert(!$validator->validate(new Registration('invalid'))->isValid());
  * ```

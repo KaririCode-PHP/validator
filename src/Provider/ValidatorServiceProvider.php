@@ -38,13 +38,13 @@ use KaririCode\Validator\Exception\ConfigurationException;
  *
  * Example:
  * ```php
+ * // illustrative — install kariricode/dependency-injection ^5.0 in the application.
  * use KaririCode\Validator\Provider\ValidatorServiceProvider;
  * use KaririCode\Validator\Configuration\ValidatorConfiguration;
- * use KaririCode\Validator\Tests\Support\MemoryContainer;
+ * use KaririCode\DependencyInjection\Core\Container;
  * use KaririCode\Validator\Core\ValidatorEngine;
  *
- * // The repository fixture implements the BindableContainer contract.
- * $container = new MemoryContainer();
+ * $container = new Container();
  * $provider = new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR'));
  * $provider->register($container);
  * $engine = $container->get(ValidatorEngine::class);

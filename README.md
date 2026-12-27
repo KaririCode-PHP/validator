@@ -131,10 +131,17 @@ dots itself is matched first. A missing field reads as null. A
 parameter name the rule does not read throws instead of being ignored:
 
 ```php
-// illustrative — shows the exception a misspelled parameter throws
-$engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
-// UnknownRuleParameterException: [VAL_3207] The rule "length" on field "password"
-// was given a parameter it does not take; it takes "min", "max".
+use KaririCode\Validator\Core\ValidatorEngine;
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
+
+$engine = new ValidatorEngine();
+$refused = false;
+try {
+    $engine->validate(['password' => 'ab'], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
+} catch (UnknownRuleParameterException $error) {
+    $refused = $error->getCode() === 3207;
+}
+assert($refused);
 ```
 
 Register your own rules under an alias:
@@ -193,6 +200,7 @@ use KaririCode\PropertyInspector\Core\ReflectionPropertyInspector;
 use KaririCode\Validator\Attribute\Validate;
 use KaririCode\Validator\Attribute\ValidationGroup;
 use KaririCode\Validator\Core\AttributeValidator;
+use KaririCode\Validator\Core\ValidatorEngine;
 
 final readonly class SignUp
 {
@@ -209,8 +217,10 @@ final readonly class SignUp
     ) {}
 }
 
-$validator = new AttributeValidator($engine, new ReflectionPropertyInspector());
+$validator = new AttributeValidator(new ValidatorEngine(), new ReflectionPropertyInspector());
+$signUp = new SignUp('ana@example.com', 'long-password', 'long-password');
 $result = $validator->validate($signUp, 'create');   // skips $id
+assert($result->isValid());
 ```
 
 `#[Validate]` takes positional definitions only; named arguments throw.
@@ -247,20 +257,24 @@ is filled in too.
 ## Integrations
 
 ```php
-// illustrative — needs kariricode/processor-pipeline and the other processors of the pipeline
+// illustrative — install kariricode/processor-pipeline ^4.0 and kariricode/dependency-injection ^5.0.
 use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
+use KaririCode\DependencyInjection\Core\Container;
+use KaririCode\Validator\Configuration\ValidatorConfiguration;
+use KaririCode\Validator\Core\ValidatorEngine;
+use KaririCode\Validator\Integration\ValidationProcessor;
+use KaririCode\Validator\Provider\ValidatorServiceProvider;
 
-// kariricode/processor-pipeline 2, or anything that takes a contract Processor
+$engine = new ValidatorEngine();
 $pipeline = new Pipeline([
     new ValidationProcessor($engine, ['email' => ['required', 'email']]),
 ]);
 $valid = $pipeline->process(['email' => 'ana@example.com']);
+assert($valid === ['email' => 'ana@example.com']);
 
-// a kariricode/contract container
+$container = new Container();
 (new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR')))->register($container);
-
-// events, for logs and metrics
-$engine = new ValidatorEngine(observer: static fn (object $event) => $dispatcher->dispatch($event));
+assert($container->get(ValidatorEngine::class) instanceof ValidatorEngine);
 ```
 
 The processor returns valid input unchanged and throws
