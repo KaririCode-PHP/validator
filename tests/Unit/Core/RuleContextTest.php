@@ -12,6 +12,7 @@ use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -79,6 +80,7 @@ final class RuleContextTest extends TestCase
      */
     #[Test]
     #[DataProvider('refusals')]
+    #[Group('fail-closed')]
     public function wrongParametersAreTheApplicationsMistake(Closure $read, ValidatorCode $code, string $ending): void
     {
         $context = new RuleContext(field: 'age', parameters: ['int' => 3, 'float' => 1.5, 'text' => 'x', 'null' => null, 'nan' => NAN]);

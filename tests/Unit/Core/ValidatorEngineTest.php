@@ -23,6 +23,7 @@ use KaririCode\Validator\Core\Rule\String\EmailRule;
 use KaririCode\Validator\Core\Rule\String\LengthRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -85,6 +86,7 @@ final class ValidatorEngineTest extends TestCase
 
     #[Test]
     #[DataProvider('invalidDefinitions')]
+    #[Group('fail-closed')]
     public function malformedDefinitionsAreRefused(mixed $rules, string $reason): void
     {
         try {
@@ -109,6 +111,7 @@ final class ValidatorEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function anUnknownAliasIsRefused(): void
     {
         $this->expectExceptionObject(InvalidRuleException::unknownAlias('emial'));
@@ -117,6 +120,7 @@ final class ValidatorEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aParameterTheRuleDoesNotReadIsRefusedBeforeTheFieldIsRead(): void
     {
         $engine = new ValidatorEngine();

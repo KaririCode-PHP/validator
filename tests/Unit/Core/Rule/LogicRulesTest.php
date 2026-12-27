@@ -22,6 +22,7 @@ use KaririCode\Validator\Core\Rule\String\LengthRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: LogicRulesTest ─────────────────────────────────────────────
@@ -96,6 +97,7 @@ final class LogicRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function choiceNeedsANonEmptyList(): void
     {
         self::assertRefused(ValidatorCode::MissingRuleParameter, new ChoiceRule(), []);
@@ -104,6 +106,7 @@ final class LogicRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aCallbackPassesOnlyWhenItReturnsTrue(): void
     {
         $seen = new \ArrayObject();
@@ -164,6 +167,7 @@ final class LogicRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function compositesNeedAtLeastOneRule(): void
     {
         foreach ([static fn(): CompositeRule => new CompositeRule('c', 'm'), static fn(): AtLeastOneOfRule => new AtLeastOneOfRule()] as $build) {

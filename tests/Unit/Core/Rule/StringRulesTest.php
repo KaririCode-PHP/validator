@@ -24,6 +24,7 @@ use KaririCode\Validator\Core\Rule\String\UuidRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: StringRulesTest ────────────────────────────────────────────
@@ -177,6 +178,7 @@ final class StringRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('cases')]
+    #[Group('fail-closed')]
     public function rulesAcceptAndRejectValues(bool $expected, ValidationRule $rule, mixed $value, array $parameters = []): void
     {
         self::assertRule($expected, $rule, $value, $parameters);
@@ -240,6 +242,7 @@ final class StringRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(ValidatorCode $code, ValidationRule $rule, array $parameters): void
     {
         self::assertRefused($code, $rule, $parameters);

@@ -73,6 +73,13 @@ Level 2 is the target. The controls above map to these tests:
 | No static state | the conformance rule on static properties and variables |
 | No secrets committed | `kcode secret:scan` and its self-test |
 
+## Fail-closed verification
+
+Run `kcode test --group=fail-closed` to execute the existing controls for
+malformed definitions, unknown aliases and parameters, invalid configuration,
+refused callback values, and accepted/rejected string inputs (including invalid
+UTF-8, forbidden schemes and malformed patterns).
+
 ## Supply Chain
 
 - Runtime dependencies are `kariricode/contract` and
