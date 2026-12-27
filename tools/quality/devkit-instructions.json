@@ -3,11 +3,11 @@
     "php_version": "8.4.28",
     "lanes": {
         "validator-validate/jit": {
-            "instructions": 112615424,
+            "instructions": 113306308,
             "ratio": null
         },
         "validator-validate/opcache": {
-            "instructions": 145965092,
+            "instructions": 148009066,
             "ratio": null
         }
     }
