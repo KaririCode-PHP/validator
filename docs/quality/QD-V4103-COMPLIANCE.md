@@ -5,8 +5,10 @@
 `a3cb8b40512326de61b909f64100090768fa368b` (tree
 `6094f90d57e470bc2a7ac1d90347087cd5744890`) before this quality record was
 written. [CI run 52121915283](https://github.com/KaririCode-PHP/validator/actions/runs/52121915283)
-passed all three jobs. A later documentation revision requires its own
-applicable verification; this record does not claim its own commit hash.
+passed all three jobs. A later documentation revision `e42150c0f09c9df18fd42238cfa07cf21b781b6c`
+passed [CI run 52122602024](https://github.com/KaririCode-PHP/validator/actions/runs/52122602024),
+formal performance and full Xdebug coverage again. This record does not claim
+its own commit hash; subsequent revisions require applicable verification.
 
 **Standards:** engineering target Specification 4.10.3
 (`f59288c5ddefe818ded1db41fed4fe1a9058468b`), ARFA 1.3 level 1 and ASVS 5.0 level 2
@@ -28,7 +30,7 @@ independently checked the target 4.10.3 manifest and complexity rules.
 | Algorithmic cost | `kcode perf:audit` | zero findings outside baseline | local audit exit 0; CI pass | PASS |
 | Instruction counts | `kcode --no-docker perf:cachegrind` | PHP 8.4.28; 1% tolerance | OPcache 148,005,092 vs 148,009,066 (−0.0027%); JIT 113,311,798 vs 113,306,308 (+0.0048%); GC [0,0] on both lanes | PASS |
 | All suites | `kcode test` | strict failure flags; no failures | PHP 8.4: 690 tests/8,586 assertions; PHP 8.5 lowest dependencies: 690 tests/8,539 assertions | PASS |
-| Coverage | `kcode test --coverage --coverage-xml build/coverage/branch --path-coverage --coverage-text` | §19.5 line and branch floors | Xdebug 3.4.5/PHP 8.4.29: 770/770 lines (100%), 863/894 branches (96.53%); 690 tests/8,586 assertions | PASS |
+| Coverage | `kcode test --coverage --coverage-xml build/coverage/branch --path-coverage --coverage-text` | §19.5 line and branch floors | Xdebug 3.4.5/PHP 8.4.29: 770/770 lines (100%), 863/894 branches (96.53%); 690 tests/8,586 assertions. The e42150c rerun returned the same coverage, 690 tests/8,588 assertions | PASS |
 | Mutation | `kcode run infection` | MSI and covered MSI ≥80% | 1,263 generated, 1,259 direct kills, 3 escaped, 1 error; MSI/covered MSI 99.76%, mutation coverage 100% | PASS numerical threshold; residual dispositions below |
 | Conformance | `kcode test --testsuite=conformance` | all rules pass | full suite and CI pass | PASS |
 | Type coverage | `kcode run psalm` | errorLevel 1; no errors | CI quality pass | PASS |

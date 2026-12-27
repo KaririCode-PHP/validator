@@ -2,7 +2,7 @@
 
 ## Architecture
 
-```
+```text
 array data + rule map ────────────────► ValidatorEngine::validate(data, fieldRules, group)
                                            │  ValidationStartedEvent ─► observer
 object + #[Validate] ─► AttributeValidator │
@@ -31,8 +31,10 @@ kariricode/contract container ─► ValidatorServiceProvider: registry, resolve
 | [ADR-008](adr/ADR-008-alphanumeric-cnpj.md) | The alphanumeric CNPJ |
 | [ADR-009](adr/ADR-009-declared-parameter-names.md) | Rules declare the parameter names they read; the engine refuses any other |
 | [ADR-010](adr/ADR-010-specification-4.8.1-failures-and-a-validate-lane.md) | Specification 4.8.1: one rule per named constructor, typed failure data, a validate lane |
+| [ADR-011](adr/ADR-011-strict-exception-contract-5.md) | Strict one-code-per-concrete-exception contract for 5.0.0 |
+| [QD-V4103-COMPLIANCE](quality/QD-V4103-COMPLIANCE.md) | Measured candidate gates and remaining admission work for 5.0.0 |
 | [SPEC-001](spec/SPEC-001-validation-engine.md) | The engine: context, definitions, results, attributes, configuration |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 57 rules |
-| [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.1.0 against Specification 4.8.1 |
+| [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.2.0 against Specification 4.8.1 |
 | [QD-V460-COMPLIANCE](quality/QD-V460-COMPLIANCE.md) | Measured gate results of 4.0.0 against Specification 4.6 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

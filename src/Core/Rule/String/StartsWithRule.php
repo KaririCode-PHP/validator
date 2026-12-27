@@ -15,6 +15,7 @@ use KaririCode\Validator\Core\Result\Violation;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
+ * Checks whether a string starts with the configured prefix.
  * Compares bytes, so the check is case-sensitive.
  *
  * Preconditions: 'prefix' is a non-empty string.

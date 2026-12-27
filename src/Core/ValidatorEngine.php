@@ -32,16 +32,19 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  * maxErrorsPerField caps the errors per field. A field whose rules
  * include 'nullable' and whose value is null passes without running the
  * others. The observer receives a ValidationStartedEvent and a
- * ValidationCompletedEvent per call.
+ * ValidationCompletedEvent when a call returns a result.
  *
  * Preconditions: a rule definition is an alias, a ValidationRule, or a
  * list [alias or rule, parameters]; anything else is an
  * InvalidRuleException; an unknown alias, a missing parameter, or a
  * parameter name a rule that implements DeclaresParameters does not read.
  *
- * Thread-safety: immutable; the registry is read, never written.
+ * Thread-safety: the engine reads the registry during validation; configure
+ * its mutable registry before sharing, and use stateless rules and observer.
  *
- * Side effects: the observer is called twice per validation.
+ * Side effects: the optional observer receives a start event and, if
+ * validation completes normally, a completion event. Configuration or
+ * observer exceptions can prevent the completion event.
  *
  * Example:
  * ```php

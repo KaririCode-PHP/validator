@@ -10,6 +10,8 @@
 
 Validates data with 57 rules, collect-all results and localized messages, per field or through attributes.
 
+**Version scope:** this development branch prepares 5.0.0; 4.2.1 remains the published release until admission and signed publication. The candidate is not an admission verdict.
+
 Rule-based data validation for PHP 8.4: 57 built-in rules, from strings and
 numbers to IBANs and Brazilian documents (the alphanumeric CNPJ included),
 applied to arrays by a rule map or to objects by `#[Validate]` attributes. Every
@@ -51,7 +53,7 @@ a coded exception instead of passing or failing silently.
   (`'address.city'`).
 - **Attributes** — `#[Validate]` and `#[ValidationGroup]` on a DTO,
   read through the kariricode/contract `PropertyInspector`, which
-  kariricode/property-inspector 3 implements (ADR-003).
+  kariricode/property-inspector 4 implements (ADR-003).
 - **Messages** — a catalog in en, pt_BR and es, custom messages per
   locale, a pluggable `MessageResolver`; a bound the rule applied by
   default still appears in the message (ADR-005).
@@ -72,10 +74,13 @@ PHP 8.4 or later.
 
 ```bash
 composer require kariricode/validator
-composer require kariricode/property-inspector   # only for #[Validate] on objects
+composer require kariricode/property-inspector:^4.0   # only for #[Validate] on objects
 ```
 
 ## Usage
+
+After installing the package, save the following as `example.php` in the Composer project root and run
+`php example.php`. It needs no optional integration package.
 
 ```php
 <?php
@@ -98,7 +103,11 @@ $result = $engine->validate(
     ],
 );
 
-echo json_encode($result->messages(), JSON_PRETTY_PRINT), PHP_EOL;
+assert($result->messages() === [
+    'email' => ['The email must be a valid email address.'],
+    'password' => ['The password must be at least 12 characters.'],
+]);
+echo json_encode($result->messages(), JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), PHP_EOL;
 ```
 
 ```json
@@ -349,60 +358,7 @@ The gates run through KaririCode Devkit (`kcode`); see
 
 ## Compatibility
 
-The 42 public types tagged `@api` are covered: within 4.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.8.1 §32.3). The 47 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
-
-## Development
-
-The tools come from
-[KaririCode Devkit 1.14.0](https://github.com/KaririCode-PHP/devkit/releases/tag/v1.14.0) (`kcode`); nothing
-is in `require-dev`.
-
-```bash
-composer install   # the runtime dependencies
-kcode init         # the toolchain pinned in devkit.php, into .kcode/
-composer check     # every gate: style, static analysis, complexity, tests, mutation
-composer test      # the test suites
-composer mutation  # mutation testing
-composer security  # Composer audit and the secret scan
-composer perf-cachegrind  # the instructions of a validation, where Valgrind is installed (ADR-010)
-composer sbom      # CycloneDX SBOM
-```
-
-## Documentation
-
-- [SPEC-001: KaririCode\Validator 3.1 — The Engine](docs/spec/SPEC-001-validation-engine.md)
-- [SPEC-002: KaririCode\Validator 3.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
-- [Architecture decision records](docs/adr) (10)
-- [QD-V480-COMPLIANCE: kariricode/validator](docs/quality/QD-V480-COMPLIANCE.md)
-- [QD-V460-COMPLIANCE: kariricode/validator](docs/quality/QD-V460-COMPLIANCE.md)
-- [QD-V433-COMPLIANCE: kariricode/validator 3.1.0](docs/quality/QD-V433-COMPLIANCE.md)
-- [KaririCode\Validator — Documentation](docs/README.md)
-
-## Security
-
-Validation is an input control: run it before the data reaches anything
-that trusts it, and validate on the server. Messages are plain text;
-escape them where you render HTML. See [SECURITY.md](SECURITY.md) for
-the threat model and the ASVS 5.0 mapping.
-
-Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes;
-please do not open a public issue.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the code rules.
-Questions and bug reports go to
-[GitHub issues](https://github.com/KaririCode-PHP/validator/issues); pull
-requests must pass `composer check`.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
-
-## License
-
-[MIT](https://github.com/KaririCode-PHP/devkit/blob/main/LICENSE) © Walmir Silva / KaririCode Framework
-
+The 5.0.0 candidate has 49 public types tagged `@api` and 47 implementation types tagged `@internal`. Once admitted and published, releases within 5.x must preserve public names, signatures, properties, constants and enum cases (KaririCode Specification §32.3); internal types are not a compatibility commitment. Message texts, performance and serialized formats are not part of the promise. For the breaking exception changes, see [the migration guide](#migration-to-the-next-major-version) and [ADR-011](docs/adr/ADR-011-strict-exception-contract-5.md).
 
 ### Migration to the next major version
 
@@ -431,3 +387,56 @@ and inspect `errorCode`. The deprecated arbitrary-message factories
 and `invalidSetting` are removed. Use the specific named factories
 and their typed contextual arguments. All concrete exception constructors
 are private. Do not instantiate an exception by supplying a code and text.
+
+## Development
+
+The tools come from
+[KaririCode Devkit 1.14.0](https://github.com/KaririCode-PHP/devkit/releases/tag/v1.14.0) (`kcode`); nothing
+is in `require-dev`.
+
+```bash
+composer install   # the runtime dependencies
+kcode init         # the toolchain pinned in devkit.php, into .kcode/
+composer check     # every gate: style, static analysis, complexity, tests, mutation
+composer test      # the test suites
+composer mutation  # mutation testing
+composer security  # Composer audit and the secret scan
+composer perf-cachegrind  # the instructions of a validation, where Valgrind is installed (ADR-010)
+composer sbom      # CycloneDX SBOM
+```
+
+## Documentation
+
+- [SPEC-001: KaririCode\Validator 3.1 — The Engine](docs/spec/SPEC-001-validation-engine.md)
+- [SPEC-002: KaririCode\Validator 3.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [Architecture decision records](docs/adr) (11)
+- [QD-V4103-COMPLIANCE: 5.0.0 candidate](docs/quality/QD-V4103-COMPLIANCE.md)
+- [QD-V480-COMPLIANCE: kariricode/validator](docs/quality/QD-V480-COMPLIANCE.md)
+- [QD-V460-COMPLIANCE: kariricode/validator](docs/quality/QD-V460-COMPLIANCE.md)
+- [QD-V433-COMPLIANCE: kariricode/validator 3.1.0](docs/quality/QD-V433-COMPLIANCE.md)
+- [KaririCode\Validator — Documentation](docs/README.md)
+
+## Security
+
+Validation is an input control: run it before the data reaches anything
+that trusts it, and validate on the server. Messages are plain text;
+escape them where you render HTML. See [SECURITY.md](SECURITY.md) for
+the threat model and the [ASVS 5.0 mapping](SECURITY.md#asvs-50).
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes;
+please do not open a public issue.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the code rules.
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/validator/issues); pull
+requests must pass `composer check`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the unreleased 5.0.0 candidate and previous releases.
+
+## License
+
+[MIT](https://github.com/KaririCode-PHP/devkit/blob/main/LICENSE) © Walmir Silva / KaririCode Framework

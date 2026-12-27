@@ -15,6 +15,7 @@ use KaririCode\Validator\Core\Result\Violation;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
+ * Checks whether a string ends with the configured suffix.
  * Compares bytes, so the check is case-sensitive.
  *
  * Preconditions: 'suffix' is a non-empty string.
