@@ -1,0 +1,69 @@
+# QD-V4103-COMPLIANCE: kariricode/validator
+
+**Status: FAIL (admission incomplete; not a release).** Candidate 5.0.0,
+2026-12-27. Ordinary measurements were taken on
+`a3cb8b40512326de61b909f64100090768fa368b` (tree
+`6094f90d57e470bc2a7ac1d90347087cd5744890`) before this quality record was
+written. [CI run 52121915283](https://github.com/KaririCode-PHP/validator/actions/runs/52121915283)
+passed all three jobs. A later documentation revision requires its own
+applicable verification; this record does not claim its own commit hash.
+
+**Standards:** engineering target Specification 4.10.3
+(`f59288c5ddefe818ded1db41fed4fe1a9058468b`), ARFA 1.3 level 1 and ASVS 5.0 level 2
+as declared in composer.json. The existing Specification 4.8.1 declaration
+is retained until the target admission is verified. DevKit 1.14.0 is the
+pinned engineering runner (PHAR SHA-256
+`02abb14ae870e1a0c11c337f031057e48ac8541bba5bc97f5600d2f0f260e86b`).
+The already-published 1.14.1 PHAR (SHA-256
+`1a2d56325b0b4e39a29f942567ea176c87094dc2cbdd945f2d447c1bf269d62b`)
+independently checked the target 4.10.3 manifest and complexity rules.
+
+## Gates (§29.1)
+
+| Check | Command | Budget | Measured | Result |
+|---|---|---|---|---|
+| Static analysis | `kcode run phpstan analyse` | max; zero errors; no baseline | CI quality pass | PASS |
+| Code style | `kcode cs:fix --check` | PER-CS3x0; no files to fix | CI quality pass | PASS |
+| Complexity | `kcode complexity src tools/complexity-baseline.json` | §13; no breaches | 321 methods, zero accepted breaches (both runners); two public-method soft-budget warnings, not suppressed | PASS |
+| Algorithmic cost | `kcode perf:audit` | zero findings outside baseline | local audit exit 0; CI pass | PASS |
+| Instruction counts | `kcode --no-docker perf:cachegrind` | PHP 8.4.28; 1% tolerance | OPcache 148,005,092 vs 148,009,066 (−0.0027%); JIT 113,311,798 vs 113,306,308 (+0.0048%); GC [0,0] on both lanes | PASS |
+| All suites | `kcode test` | strict failure flags; no failures | PHP 8.4: 690 tests/8,586 assertions; PHP 8.5 lowest dependencies: 690 tests/8,539 assertions | PASS |
+| Coverage | `kcode test --coverage --coverage-xml build/coverage/branch --path-coverage --coverage-text` | §19.5 line and branch floors | Xdebug 3.4.5/PHP 8.4.29: 770/770 lines (100%), 863/894 branches (96.53%); 690 tests/8,586 assertions | PASS |
+| Mutation | `kcode run infection` | MSI and covered MSI ≥80% | 1,263 generated, 1,259 direct kills, 3 escaped, 1 error; MSI/covered MSI 99.76%, mutation coverage 100% | PASS numerical threshold; residual dispositions below |
+| Conformance | `kcode test --testsuite=conformance` | all rules pass | full suite and CI pass | PASS |
+| Type coverage | `kcode run psalm` | errorLevel 1; no errors | CI quality pass | PASS |
+| Security | `kcode security:scan`, `kcode secret:scan` | complete owner policy and all mandatory providers | hosted G6 receipts for earlier candidate only; exact final source/policy review still required | BLOCKED |
+| Specification | `kcode spec:check` | zero failed checks | DevKit 1.14.1 reports 4.10.3, pass with historical declaration warning | PASS checks, not target admission |
+| Documentation | `kcode docs:verify`, `docs:lint`, `docs:references`, `docs:examples:run` | intact documents and zero failed examples | 51 standalone examples pass (production-only autoloader), 4 optional examples verified with released Property Inspector 4.1.2, DI 5.3.2 and Processor Pipeline 4.1.1; no failed examples | PASS automated and supplemental |
+
+The instruction lane ran with Debian Security PHP 8.4.28-1~deb13u1 (signed
+archive metadata and package hashes verified), OPcache/JIT enabled in the
+corresponding modes, and Valgrind 3.24.0. The committed performance
+reference and method were not changed for these measurements.
+
+Mutation disposition: negating the Luhn sum leaves its modulo-ten
+zero predicate mathematically unchanged. The two surviving duration
+divisor mutations (999,999 and 1,000,001 rather than 1,000,000) alter the
+observational scale by approximately one part per million and remain
+unclassified as equivalent; they were not suppressed. The locally
+reproduced generated nested ternary mutation in the message resolver
+fails PHP parsing. The raw campaign still records one error; it is not
+a source-code exemption.
+
+## Production-readiness gates (§29.3)
+
+- G1: incomplete until G6 and the final documentary revision's ordinary checks finish.
+- G2: runnable example repair verified, but reviewer content criteria C1–C5 remain open and unscored.
+- G3: strict exception split and production-example changes reviewed in scope; independent no-P0 whole-candidate review remains open and unscored.
+- G4: PASS, ARFA and ASVS levels declared.
+- G5: conformance and complexity pass; final known-antipattern disposition remains to be reviewed.
+- G6: BLOCKED, exact final candidate owner evidence pending.
+
+## Reproduction and provenance
+
+The GitHub run above records the exact source, runtime matrix, quality,
+mutation and dependency review. Execute the commands above from the
+measured candidate with the committed locks. The documented next-major
+API decision is [ADR-011](../adr/ADR-011-strict-exception-contract-5.md).
+The security policy is in [SECURITY.md](../../SECURITY.md). Do not create
+the signed 5.0.0 release tag before the remaining gates are closed.

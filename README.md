@@ -320,7 +320,7 @@ handler reads instead of the message: `$field`, `$parameter`, `$minimum`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). The quality record of the prior released revision is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). The quality record of the prior released revision is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality). The 5.0.0 candidate evidence and remaining gates are recorded in [QD-V4103-COMPLIANCE](docs/quality/QD-V4103-COMPLIANCE.md).
 
 | Standard | Declared in `composer.json` |
 |---|---|
@@ -329,7 +329,7 @@ This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS
 | OWASP ASVS | 5.0, level 2 |
 | Error codes | VAL 3200–3299 |
 
-The current engineering target is Specification 4.10.1 with admitted DevKit 1.14.0; the declared 4.8.1 conformance is unchanged and the new target does not establish admission.
+The current engineering target is Specification 4.10.3. CI pins admitted DevKit 1.14.0; the target specification and complexity rules were checked with 1.14.1. The declared 4.8.1 conformance is unchanged and the new target does not establish admission.
 
 ### Quality gates
 
