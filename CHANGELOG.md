@@ -9,7 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Breaking changes prepared for 5.0
 
 - One concrete exception per ValidatorCode, preserving all numeric codes
-  and the package-wide ValidatorException contract (ADR-010).
+  and the package-wide ValidatorException contract (ADR-010, ADR-011).
 - Three previously deprecated public constructors are private. Remove
   the five legacy factories that accepted arbitrary text or repeated the
   rejected parameter. See the next-major migration guide in README.
