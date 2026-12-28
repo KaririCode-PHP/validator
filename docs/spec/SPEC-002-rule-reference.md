@@ -67,9 +67,10 @@ integers.
 
 The value is a string in `format` (default `Y-m-d`) or a
 `DateTimeInterface`. Parsing zeroes the fields the format does not name
-and rejects dates PHP would roll over (`Core\DateValue`). Bounds are
-strings in the same format or `DateTimeInterface` objects; anything else
-throws VAL_3205. Dates compare as instants.
+and rejects dates PHP would roll over and strings with a null byte
+(`Core\DateValue`). Bounds are strings in the same format or
+`DateTimeInterface` objects; anything else throws VAL_3205. Dates compare
+as instants.
 
 | Alias | Parameters | Passes | Code |
 |---|---|---|---|

@@ -18,8 +18,9 @@ use KaririCode\Validator\Contract\ValidationContext;
  * Reads a date written in a DateTime format, strictly: fields the format
  * does not name are zero instead of the current time, so two dates of
  * the same day compare equal, and a date PHP would otherwise move
- * (February 30, hour 25) is not a date. The date rules read their values
- * and their bounds through it; a DateTimeInterface is taken as it is.
+ * (February 30, hour 25) is not a date, nor is a string with a null
+ * byte. The date rules read their values and their bounds through it; a
+ * DateTimeInterface is taken as it is.
  *
  * Preconditions: the format uses DateTimeImmutable::createFromFormat()
  * letters.
@@ -34,6 +35,7 @@ use KaririCode\Validator\Contract\ValidationContext;
  * use KaririCode\Validator\Core\DateValue;
  *
  * assert(DateValue::parse('2026-02-30', 'Y-m-d') === null);
+ * assert(DateValue::parse("2026-02-28\0", 'Y-m-d') === null);
  * assert(DateValue::parse('2026-02-28', 'Y-m-d')?->format('Y-m-d') === '2026-02-28');
  * ```
  *
@@ -46,6 +48,11 @@ final class DateValue
 {
     public static function parse(string $value, string $format): ?DateTimeImmutable
     {
+        // PHP throws a ValueError for a null byte instead of a parse error.
+        if (str_contains($value, "\0")) {
+            return null;
+        }
+
         $date = DateTimeImmutable::createFromFormat('!' . $format, $value);
 
         return $date !== false && DateTimeImmutable::getLastErrors() === false ? $date : null;

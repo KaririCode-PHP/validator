@@ -31,6 +31,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security assurance
 
+- A date field whose value holds a null byte fails its date rule. Before, PHP's
+  `ValueError` escaped from the validator and ended the request.
 - Expose the existing rejection and fault-injection controls through the
   required `fail-closed` PHPUnit group (Specification §24.2). No test
   assertion or runtime behavior is changed.

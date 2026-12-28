@@ -101,6 +101,30 @@ final class DateAndTypeRulesTest extends RuleTestCase
         self::assertRule($expected, $rule, $value, $parameters);
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function datesWithNullBytes(): iterable
+    {
+        yield 'a null byte alone' => ["\0"];
+        yield 'a null byte before a date' => ["\0" . '2024-01-01'];
+        yield 'a null byte inside a date' => ['2024-' . "\0" . '01-01'];
+        yield 'a null byte after a date' => ['2024-01-01' . "\0"];
+    }
+
+    #[Test]
+    #[DataProvider('datesWithNullBytes')]
+    #[Group('fail-closed')]
+    public function aDateWithANullByteIsRejected(string $value): void
+    {
+        self::assertNull(DateValue::parse($value, 'Y-m-d'));
+        self::assertNull(DateValue::of($value, 'Y-m-d'));
+        self::assertRule(false, new DateFormatRule(), $value);
+        self::assertRule(false, new DateBeforeRule(), $value, ['before' => '2025-01-01']);
+        self::assertRule(false, new DateAfterRule(), $value, ['after' => '2023-01-01']);
+        self::assertRule(false, new DateBetweenRule(), $value, ['after' => '2023-01-01', 'before' => '2025-01-01']);
+    }
+
     #[Test]
     public function datesCompareAsInstants(): void
     {
@@ -133,6 +157,7 @@ final class DateAndTypeRulesTest extends RuleTestCase
     {
         yield 'date_before without before' => [ValidatorCode::MissingRuleParameter, new DateBeforeRule(), []];
         yield 'date_before with a word' => [ValidatorCode::InvalidRuleParameter, new DateBeforeRule(), ['before' => 'tomorrow']];
+        yield 'date_before with a null byte' => [ValidatorCode::InvalidRuleParameter, new DateBeforeRule(), ['before' => '2024-01-01' . "\0"]];
         yield 'date_after with a timestamp' => [ValidatorCode::InvalidRuleParameter, new DateAfterRule(), ['after' => 1704067200]];
         yield 'date_between without after' => [ValidatorCode::MissingRuleParameter, new DateBetweenRule(), ['before' => '2024-01-01']];
         yield 'date_between without before' => [ValidatorCode::MissingRuleParameter, new DateBetweenRule(), ['after' => '2024-01-01']];
