@@ -441,7 +441,8 @@ performance and serialized formats are not part of the promise.
   `MissingRuleParameterException::missingParameter()`.
 - The factories `invalidDefinition`, `invalidParameter`, `unknownParameter`,
   `noRules` and `invalidSetting` are gone, and every exception constructor is
-  private.
+  private. Use the named constructors listed in
+  [SPEC-001 §9](docs/spec/SPEC-001-validation-engine.md).
 - `InMemoryRuleRegistry::aliases()` and `ValidationResult::failedFields()`
   return a numeric name as a string: `'7'`, no longer `7`.
 - A date with a null byte fails its rule; before, PHP's `ValueError` reached
@@ -449,8 +450,6 @@ performance and serialized formats are not part of the promise.
 - Composer now requires `ext-mbstring`, and may install `kariricode/exception`
   3.0. If your code uses the concrete exceptions of that package, read its
   upgrade guide first, or require `^2.0.3` in your project.
- Use the named constructors listed in
-  [SPEC-001 §9](docs/spec/SPEC-001-validation-engine.md).
 
 ## Development
 
