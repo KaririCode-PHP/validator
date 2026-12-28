@@ -25,6 +25,7 @@ use KaririCode\Validator\Core\Result\ValidationError;
 use KaririCode\Validator\Core\Result\ValidationResult;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Throwable;
@@ -225,6 +226,7 @@ final class ExceptionsTest extends TestCase
      * @param non-empty-string                  $ending
      */
     #[Test]
+    #[Group('fail-closed')]
     #[DataProvider('badSettings')]
     public function invalidSettingsAreRefused(Closure $build, string $ending): void
     {

@@ -434,9 +434,22 @@ performance and serialized formats are not part of the promise.
   `ValidatorException` and read `errorCode`.
 - `ConfigurationException` now means 3220 only; 3221 is
   `InvalidBindingException`.
+- The named constructors and the typed properties of the other codes moved to
+  the new classes. `InvalidRuleException` keeps only `$field` and `$ruleClass`,
+  and `ConfigurationException` only `$setting`. A rule of your own that calls
+  `InvalidRuleException::missingParameter()` now calls
+  `MissingRuleParameterException::missingParameter()`.
 - The factories `invalidDefinition`, `invalidParameter`, `unknownParameter`,
   `noRules` and `invalidSetting` are gone, and every exception constructor is
-  private. Use the named constructors listed in
+  private.
+- `InMemoryRuleRegistry::aliases()` and `ValidationResult::failedFields()`
+  return a numeric name as a string: `'7'`, no longer `7`.
+- A date with a null byte fails its rule; before, PHP's `ValueError` reached
+  the caller.
+- Composer now requires `ext-mbstring`, and may install `kariricode/exception`
+  3.0. If your code uses the concrete exceptions of that package, read its
+  upgrade guide first, or require `^2.0.3` in your project.
+ Use the named constructors listed in
   [SPEC-001 §9](docs/spec/SPEC-001-validation-engine.md).
 
 ## Development
@@ -454,15 +467,15 @@ kcode init         # the toolchain pinned in devkit.php, into .kcode/
 composer check     # every gate: style, static analysis, complexity, tests, mutation
 composer test      # the test suites
 composer mutation  # mutation testing
-composer security  # Composer audit and the secret scan
+composer security  # Composer audit, the secret scan and the fail-closed tests
 composer perf-cachegrind  # the instructions of a validation, where Valgrind is installed (ADR-010)
 composer sbom      # CycloneDX SBOM
 ```
 
 ## Documentation
 
-- [SPEC-001: KaririCode\Validator 3.1 — The Engine](docs/spec/SPEC-001-validation-engine.md)
-- [SPEC-002: KaririCode\Validator 3.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [SPEC-001: KaririCode\Validator 5.0 — The Engine](docs/spec/SPEC-001-validation-engine.md)
+- [SPEC-002: KaririCode\Validator 5.0 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
 - [Architecture decision records](docs/adr) (11)
 - [QD-V4103-COMPLIANCE: kariricode/validator](docs/quality/QD-V4103-COMPLIANCE.md)
 - [QD-V480-COMPLIANCE: kariricode/validator](docs/quality/QD-V480-COMPLIANCE.md)

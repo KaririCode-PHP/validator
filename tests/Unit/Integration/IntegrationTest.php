@@ -121,6 +121,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aBindingOfTheWrongTypeIsReported(): void
     {
         $container = new MemoryContainer();

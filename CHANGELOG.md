@@ -10,13 +10,17 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Breaking changes
 
-- One concrete exception per ValidatorCode, preserving all numeric codes
-  and the package-wide ValidatorException contract (ADR-010, ADR-011).
-- Three previously deprecated public constructors are private. Remove
-  the five legacy factories that accepted arbitrary text or repeated the
-  rejected parameter. See *Upgrading* in the README.
-- All public API types have executable examples, including actual rejection,
-  validation, result, observer and integration behavior.
+- Each error code has its own exception class. `InvalidRuleException` now means
+  code 3203 only and `ConfigurationException` code 3220 only; seven new classes
+  carry the other codes. The codes and `ValidatorException` stay the same
+  (ADR-011).
+- The named constructors and typed properties of those codes moved to the new
+  classes: `InvalidRuleException::missingParameter()` is now
+  `MissingRuleParameterException::missingParameter()`, for example.
+- The deprecated factories `invalidDefinition`, `invalidParameter`,
+  `unknownParameter`, `noRules` and `invalidSetting` are removed, and the three
+  exception constructors that were still public are private.
+- See *Upgrading* in the README for each step.
 
 ### Security
 
@@ -31,9 +35,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   cognitive complexity checks, preserving existing analysis scope and limits.
 - Verify DevKit tag and artifact provenance in CI. Remove the abandoned
   cognitive complexity engineering dependency.
-- Support both Exception 2.x and 3.x and lock Exception 3.0.0.
-  The dual-major dependency matrix preserves the strict Validator failure
-  contract and the unchanged instruction gate.
+- `kariricode/exception` 3.x is accepted as well as 2.x (^2.0.3), so Composer
+  may install 3.0 when you update.
 - The `fail-closed` test group also covers `ValidationProcessor` and the Brazilian
   and financial documents, and `composer security` runs it.
 
@@ -41,9 +44,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Composer requires `ext-mbstring`: the length rule calls it, so an installation without
   it failed at run time.
-- Preserve the string contract of registry aliases and failed field names,
-  including numeric names. The message map retains PHP's normal array-key
-  behavior and is documented accordingly.
+- `InMemoryRuleRegistry::aliases()` and `ValidationResult::failedFields()` return
+  strings for numeric names too; before, `'7'` came back as the integer 7. The
+  keys of `messages()` still follow PHP and become integers.
 
 ### Documentation
 
@@ -51,6 +54,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
   the rule map are not reported, and *Errors* names the class of each code.
 - SPEC-001 and SPEC-002 describe version 5.0.
+- Every public type has an example that runs.
 
 ## [4.2.1] - 2026-12-20
 

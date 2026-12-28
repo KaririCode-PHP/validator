@@ -15,6 +15,7 @@ use KaririCode\Validator\Exception\ValidatorCode;
 use KaririCode\Validator\Tests\Support\ReflectionInspector;
 use KaririCode\Validator\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -92,6 +93,7 @@ final class AttributeValidatorTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function validateTakesPositionalRulesOnly(): void
     {
         self::assertSame(['required', ['length', ['min' => 1]]], (new Validate('required', ['length', ['min' => 1]]))->rules);
