@@ -68,7 +68,10 @@ a coded exception instead of passing or failing silently.
 
 ## Requirements
 
-PHP 8.4 or later.
+PHP 8.4 or later, `kariricode/contract` ^2.13, and either
+`kariricode/exception` ^2.0.3 or ^3.0. The development candidate locks
+Exception 3.0.0 while preserving compatibility with 2.x. The quality record
+links the independently measured dependency matrix.
 
 ## Installation
 

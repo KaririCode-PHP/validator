@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5373e18bf1f6fce1c6856d0a60159eb2",
+    "content-hash": "84671f4aee25df0f305961d2344c4ed1",
     "packages": [
         {
             "name": "kariricode/contract",
@@ -75,16 +75,16 @@
         },
         {
             "name": "kariricode/exception",
-            "version": "v2.1.10",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/KaririCode-PHP/exception.git",
-                "reference": "4d40c74aa09a96153727cdff9a5e262dbd50807a"
+                "reference": "23537b11467fea7427a03f821bc7e99fbe394862"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/KaririCode-PHP/exception/zipball/4d40c74aa09a96153727cdff9a5e262dbd50807a",
-                "reference": "4d40c74aa09a96153727cdff9a5e262dbd50807a",
+                "url": "https://api.github.com/repos/KaririCode-PHP/exception/zipball/23537b11467fea7427a03f821bc7e99fbe394862",
+                "reference": "23537b11467fea7427a03f821bc7e99fbe394862",
                 "shasum": ""
             },
             "require": {
@@ -105,11 +105,11 @@
                         "level": 1,
                         "version": "5.0"
                     },
-                    "spec": "4.6.0",
+                    "spec": "4.8.1",
                     "error-code-range": "EX 1500–1599"
                 },
                 "branch-alias": {
-                    "dev-main": "2.x-dev"
+                    "dev-main": "3.x-dev"
                 }
             },
             "autoload": {
@@ -141,7 +141,8 @@
                 "issues": "https://github.com/KaririCode-PHP/exception/issues",
                 "source": "https://github.com/KaririCode-PHP/exception"
             },
-            "time": "2026-12-17T01:39:50+00:00"
+            "time": "2026-12-28T03:17:31+00:00",
+            "published-time": "2026-12-28T03:20:20+00:00"
         }
     ],
     "packages-dev": [],
@@ -154,5 +155,5 @@
         "php": "^8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

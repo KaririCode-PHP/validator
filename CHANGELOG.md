@@ -28,6 +28,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   cognitive complexity checks, preserving existing analysis scope and limits.
 - Verify DevKit tag and artifact provenance in CI. Remove the abandoned
   cognitive complexity engineering dependency.
+- Support both Exception 2.x and 3.x and lock the admitted Exception 3.0.0.
+  The dual-major dependency matrix preserves the strict Validator failure
+  contract and the unchanged instruction gate.
 
 ## [4.2.0] - 2026-12-18
 

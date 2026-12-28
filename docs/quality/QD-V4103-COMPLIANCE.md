@@ -86,6 +86,54 @@ The successor still requires fresh revision-bound CI and G6. This
 record does not transfer a predecessor's admission decision or claim an
 admitted release.
 
+## Exception dependency matrix
+
+Validator 5.0 accepts `kariricode/exception` ^2.0.3 or ^3.0. The final
+development lock resolves signed Exception 3.0.0 at
+`23537b11467fea7427a03f821bc7e99fbe394862`, verified against its GitHub
+annotated tag (signature valid). Contract remains v2.16.0 at
+`b6bd6005790a77a810baa8f2f5fef16e311803ea`. The Composer lock SHA-256 is
+`9153b680623d406a8c393f329d0e573f2c1bee2c17f51240195ea9d2944cbc52`.
+The 2.x comparison normally resolved the original v2.1.10 package at
+`4d40c74aa09a96153727cdff9a5e262dbd50807a` with the dual constraint;
+its lock SHA-256 is
+`a2fed5aa921abb9e41a5e9bcda7dcc1cfb253121f315cfd8c7775e23374a0c80`.
+
+With PHP 8.4.29, admitted DevKit 1.14.0 and the committed tool lock,
+Composer validation, maximum PHPStan, serial Psalm and the 51 standalone
+examples passed for both installed majors. The locked v2 campaign ran
+691 tests / 8,592 assertions; the published v3 campaign ran 691 tests /
+8,610 assertions. The exact dependency-manifest conformance assertion
+tracks both admitted major ranges; no other assertion or production code
+changes for this compatibility matrix. The full v3 mutation campaign
+reproduced 1,261 direct kills, one equivalent escape and one generated
+ternary error from the observer follow-up.
+
+The unchanged formal `perf:cachegrind --json` lanes were measured at the
+same absolute source path for both locks, using PHP 8.4.28 CLI and OPcache
+from the official Docker Library image `php:8.4.28-cli-trixie` (not an
+assertion of an identical binary build to the historical Debian Security
+measurement). Its OCI manifest and source layer SHA-256 digests are
+`87a911012bbab838509cab230518a83504289868f75d39c855f38030033fa5f3` and
+`c558b4229e0d1fb50d526c6552e76810c9b42e326f0005be539149a496e6fdd7`.
+Both extracted PHP and OPcache bytes matched the previously verified
+digests. Valgrind 3.24.0, file update protection disabled, zero GC runs
+and the original 1% tolerance were retained.
+
+| Lane | Locked reference | Exception 2.1.10 | Exception 3.0.0 | A/B | Result |
+|---|---:|---:|---:|---:|---|
+| validator-validate/opcache | 148,009,066 | 142,784,085 | 142,784,085 | 0.00000% | PASS |
+| validator-validate/jit | 113,306,308 | 110,453,416 | 110,449,416 | -0.00362% | PASS |
+
+The DevKit evidence SHA-256 values were
+`d78f72bccd7e9c8bd68617c94b5d4d023d4f89bde54c4de68c5c0dcb62d1aaa3`
+for v2 and
+`6160e6e572b6d960688b8d22ce3e60c7a6b56055b43eec8640d75bf368b5db15`
+for v3. Both instruction gates passed without rebaselining. The measured
+source was the unchanged observer-test successor; the matrix changed only
+the manifest, runtime lock and exact metadata assertion. Fresh final
+CI, revision-bound G6 and final admission review remain required.
+
 ## Production-readiness gates (§29.3)
 
 - G1: incomplete until G6 and the final documentary revision's ordinary checks finish.
