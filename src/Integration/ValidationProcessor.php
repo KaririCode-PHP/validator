@@ -23,7 +23,8 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  * ValidationResult.
  *
  * Preconditions: the input is an array of fields; anything else throws
- * UnsupportedInputException.
+ * UnsupportedInputException. Fields outside the rule map are not checked and
+ * stay in the output: copy the validated fields before writing them anywhere.
  *
  * Thread-safety: immutable.
  *

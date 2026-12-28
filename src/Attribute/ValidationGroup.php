@@ -16,7 +16,9 @@ use Attribute;
  * properties marked only 'update'. A property without this attribute is
  * validated in every group.
  *
- * Preconditions: none.
+ * Preconditions: names compare exactly. The group given to
+ * AttributeValidator::validate() is not checked against the declared ones, so
+ * a misspelled one skips, without an error, the properties that name a group.
  *
  * Thread-safety: immutable.
  *

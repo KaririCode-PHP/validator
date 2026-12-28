@@ -48,8 +48,9 @@ It works in any PHP 8.4 project, without a framework or a running service.
 You write which rules each field must pass, as a map for an array or as
 attributes on the properties of an object. The engine applies them all and
 returns a result: valid, or a list of errors with a field, a code and a message.
-Invalid input is never an exception, unless you ask for one. A rule written
-wrongly is, so a typing mistake cannot turn a check off.
+Invalid input is never an exception, unless you ask for one. An unknown rule
+name is, and so is a parameter that a built-in rule does not read; other typing
+mistakes are in [Limits](#limits).
 
 | You want to | Use | See |
 |---|---|---|
@@ -97,7 +98,7 @@ convert it use
 - **Your own rules.** A closure, a combination of existing rules with one message,
   or a class, registered under an alias. [Rule maps](#rule-maps)
 - **Strict definitions.** An unknown alias, a missing bound or a misspelled
-  parameter throws an exception with a code. [Errors](#errors)
+  parameter of a built-in rule throws an exception with a code. [Errors](#errors)
 
 **Results**
 
@@ -361,6 +362,7 @@ declared one.
 ## Limits
 
 - Only the fields in the rule map are checked. An extra field, such as a `role` nobody expected, is not reported, and `ValidationProcessor` returns the input with it: copy the fields you validated ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
+- Some typing mistakes turn a check off without an error: a misspelled field name whose rules include `nullable`, a misspelled group, which skips the properties of the group you meant, and a misspelled parameter of a combined rule such as `CompositeRule` ([ADR-009](docs/adr/ADR-009-declared-parameter-names.md)). Test each rule map with an input that must fail.
 - A field that is absent or null fails most rules unless it is `nullable`, and `nullable` does not cover the empty string that an empty form field sends ([SPEC-002 §1](docs/spec/SPEC-002-rule-reference.md)).
 - Values compare by type: `'3'` from a form is not the integer `3` for `choice`, `equal_to` or `same_as` ([SPEC-002](docs/spec/SPEC-002-rule-reference.md)).
 - `EachRule` reports one error for the whole list, without the position of the item, and a path has no wildcard (`items.*.sku`). Paths and attributes do not go into nested objects ([SPEC-002 §7](docs/spec/SPEC-002-rule-reference.md), [ADR-003](docs/adr/ADR-003-attributes-through-the-inspection-ports.md)).

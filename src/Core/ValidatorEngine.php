@@ -38,7 +38,8 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  * list [alias or rule, parameters]; anything else is an
  * InvalidRuleException. Unknown aliases, missing parameters and parameter
  * names a DeclaresParameters rule does not read also raise their specific
- * configuration failures.
+ * configuration failures. Only the fields of the map are checked; any other
+ * field of the data is not reported.
  *
  * Thread-safety: the engine reads the registry during validation; configure
  * its mutable registry before sharing, and use stateless rules and observer.
