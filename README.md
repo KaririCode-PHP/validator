@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%202-blue)](SECURITY.md)
-[![Spec](https://img.shields.io/badge/Spec-4.8.1-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.8.1)
+[![Spec](https://img.shields.io/badge/Spec-4.11.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.11.0)
 
 Validates data with 57 rules, collect-all results and localized messages, per field or through attributes.
 
@@ -398,13 +398,13 @@ handler reads instead of the message: `$field`, `$parameter`, `$minimum`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V4103-COMPLIANCE](docs/quality/QD-V4103-COMPLIANCE.md).
+This revision declares KaririCode Specification 4.11.0, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md).
 
 The records of earlier versions stay in [docs/quality](docs/quality).
 
 | Standard | Declared in `composer.json` |
 |---|---|
-| KaririCode Specification | 4.8.1 |
+| KaririCode Specification | 4.11.0 |
 | ARFA | 1.3, level 1 |
 | OWASP ASVS | 5.0, level 2 |
 | Error codes | VAL 3200–3299 |

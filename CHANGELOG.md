@@ -6,7 +6,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [5.0.0] — Unreleased
+## [5.0.0] - 2026-12-28
 
 ### Breaking changes
 
@@ -31,7 +31,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Adopt DevKit 1.14.0 and first-party E-099
+- Adopt DevKit 1.15.0 and first-party E-099
   cognitive complexity checks, preserving existing analysis scope and limits.
 - Verify DevKit tag and artifact provenance in CI. Remove the abandoned
   cognitive complexity engineering dependency.
@@ -39,6 +39,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   may install 3.0 when you update.
 - The `fail-closed` test group also covers `ValidationProcessor` and the Brazilian
   and financial documents, and `composer security` runs it.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
 
 ### Fixed
 

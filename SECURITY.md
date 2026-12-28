@@ -2,7 +2,7 @@
 
 Part of the KaririCode Framework. Security baseline: OWASP ASVS 5.0, target
 level 2 (`extra.kariricode.asvs` in `composer.json`), KaririCode
-Specification 4.10.3 §20–§24 and §32.
+Specification 4.11.0 §20–§24 and §32.
 
 ## Policy boundaries
 
@@ -124,7 +124,7 @@ documents, and invalid input to `ValidationProcessor`.
 - The toolchain is pinned in `devkit.php`; CI installs kcode with a
   verified checksum, pins every action by its full commit SHA and runs
   the dependency review on pull requests.
-- Release tags are created by the maintainer (Specification 4.10.3 §32).
+- Release tags are created by the maintainer (Specification 4.11.0 §32).
 
 ## Hardening checklist for applications
 

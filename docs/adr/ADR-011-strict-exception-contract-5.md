@@ -3,7 +3,7 @@
 ## Status
 
 Accepted by the maintainer on 2026-12-27 for the 5.0.0 candidate;
-release admission remains pending. Completes the migration in ADR-010.
+released in 5.0.0. Completes the migration in ADR-010.
 
 ## Date
 

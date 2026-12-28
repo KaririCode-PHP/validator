@@ -1,7 +1,7 @@
 # SPEC-001: KaririCode\Validator 5.0 — The Engine
 
 - **Version:** 5.0.0
-- **Standards:** KaririCode Specification V4.3.3; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
+- **Standards:** KaririCode Specification 4.11.0; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Error code block:** VAL 3200–3299 (ADR-004)
 
 ## 1. Purpose

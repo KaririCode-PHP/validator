@@ -1,7 +1,7 @@
 # Contributing to KaririCode Validator
 
 Part of the KaririCode Framework. Contributions follow **ARFA 1.3 (Level 1)**
-and the **KaririCode Specification V4.10.1**. A pull request is mergeable only
+and the **KaririCode Specification V4.11.0**. A pull request is mergeable only
 when every gate below passes; `composer check` runs part of them.
 
 ## Requirements
@@ -54,14 +54,14 @@ in the QD-V433 record.
 6. Patterns anchor with `\A` and `\z`; comparisons are strict.
 7. Every exception carries a code from block 3200–3299 and implements
    `Exception\ValidatorException` (ADR-004); `src` throws no SPL exception.
-8. Calls with three or more arguments name them (Spec V4.3.3 §30).
+8. Calls with three or more arguments name them (Spec V4.11.0 §30).
 9. A new built-in rule gets its message in en, pt_BR and es in
    `Core\MessageCatalog`, an entry in SPEC-002 and cases in its suite.
 
 ### Documentation
 
 - Every type has a docblock with its role, preconditions, thread safety,
-  side effects, an example and references (Spec V4.3.3 §17).
+  side effects, an example and references (Spec V4.11.0 §17).
 - No tautological docs ("Gets the…", "Validates the…", "Represents a…")
   and no `{@inheritDoc}`.
 
