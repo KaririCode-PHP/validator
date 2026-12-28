@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [5.0.0] — Unreleased
+
 ### Breaking changes prepared for 5.0
 
 - One concrete exception per ValidatorCode, preserving all numeric codes

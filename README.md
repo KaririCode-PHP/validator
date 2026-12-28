@@ -438,7 +438,7 @@ requests must pass `composer check`.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the unreleased 5.0.0 candidate and previous releases.
+See [CHANGELOG.md](CHANGELOG.md) for the 5.0.0 changes and previous releases.
 
 ## License
 
