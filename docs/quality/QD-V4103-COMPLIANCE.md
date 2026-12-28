@@ -52,6 +52,40 @@ reproduced generated nested ternary mutation in the message resolver
 fails PHP parsing. The raw campaign still records one error; it is not
 a source-code exemption.
 
+## Observer-duration mutation follow-up
+
+The documentation candidate's hosted
+[CI run 52125318956](https://github.com/KaririCode-PHP/validator/actions/runs/52125318956)
+at `4e6d63fefdffc4c837869a48b023c9f1333968d0` passed both runtime
+versions and dependency review; the mutation counts reproduced the earlier
+campaign. All 51 standalone examples ran with no failures, four optional
+examples were marked illustrative, and the SBOM had 214 dependency edges
+with no unresolved requirements.
+
+A test-only successor now injects deterministic monotonic timestamps at the
+isolated observer clock boundary and asserts the exact elapsed milliseconds
+of the completion event. The original runtime, benchmark and dependency
+locks are untouched. Local DevKit 1.14.0 on PHP 8.4.29 passed style, maximum
+PHPStan, serial Psalm (no errors) and 691 tests / 8,592 assertions.
+The complete unchanged Infection campaign generated 1,263 mutants,
+of which 1,261 were directly killed, one equivalent mutant escaped,
+and one tool-generated mutant errored. MSI and covered MSI are 99.92%,
+mutation code coverage 100%; both duration-divisor mutations are now
+directly killed. No mutator, source scope or quality threshold was changed.
+
+The sole surviving mutation is the sign change of the Luhn accumulated
+sum, which does not change whether the modulo-ten remainder is zero.
+The sole generated error was independently reproduced in a focused
+diagnostic without replacing the full campaign evidence: Infection's
+`Ternary` mutation in `DefaultMessageResolver.php:122`, ID
+`1da4a0844b1449015ccd3abff64c4770`, reverses the outer arms and emits
+an unparenthesized nested ternary that PHP refuses to parse. It therefore
+remains an error, not a direct kill or a source exemption.
+
+The successor still requires fresh revision-bound CI and G6. This
+record does not transfer a predecessor's admission decision or claim an
+admitted release.
+
 ## Production-readiness gates (§29.3)
 
 - G1: incomplete until G6 and the final documentary revision's ordinary checks finish.

@@ -27,6 +27,8 @@ use KaririCode\Validator\Core\Rule\String\LengthRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -278,6 +280,27 @@ final class ValidatorEngineTest extends TestCase
         self::assertSame($result, $completed->result);
         self::assertGreaterThan(0.0, $completed->durationMs);
         self::assertLessThan(5000.0, $completed->durationMs);
+    }
+
+    #[Test]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function theCompletionEventConvertsElapsedNanosecondsToMilliseconds(): void
+    {
+        require __DIR__ . '/../../Support/hrtime-probe.php';
+
+        /** @var ArrayObject<int, object> $events */
+        $events = new ArrayObject();
+        $engine = new ValidatorEngine(observer: static function (object $event) use ($events): void {
+            $events->append($event);
+        });
+
+        $result = $engine->validate(['email' => 'invalid'], ['email' => ['email']]);
+        self::assertCount(2, $events);
+        $completed = $events[1];
+        self::assertInstanceOf(ValidationCompletedEvent::class, $completed);
+        self::assertSame($result, $completed->result);
+        self::assertSame(123.456789, $completed->durationMs);
     }
 
     #[Test]
