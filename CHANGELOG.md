@@ -12,6 +12,11 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
   the rule map are not reported, and *Errors* names the class of each code.
 
+### Fixed
+
+- Composer requires `ext-mbstring`: the length rule calls it, so an installation without
+  it failed at run time.
+
 ## [5.0.0] — Unreleased
 
 ### Breaking changes prepared for 5.0
