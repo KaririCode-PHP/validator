@@ -15,6 +15,7 @@ use KaririCode\Validator\Core\Rule\Financial\LuhnRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: DocumentRulesTest ──────────────────────────────────────────
@@ -31,104 +32,136 @@ use PHPUnit\Framework\Attributes\Test;
 final class DocumentRulesTest extends RuleTestCase
 {
     /**
-     * @return iterable<string, array{bool, ValidationRule, mixed}>
+     * @return iterable<string, array{ValidationRule, mixed}>
      */
-    public static function cases(): iterable
+    public static function acceptedDocuments(): iterable
     {
-        yield 'luhn: card with spaces' => [true, new LuhnRule(), '4111 1111 1111 1111'];
-        yield 'luhn: card with hyphens' => [true, new LuhnRule(), '4111-1111-1111-1111'];
-        yield 'luhn: integer' => [true, new LuhnRule(), 4111111111111111];
-        yield 'luhn: odd length' => [true, new LuhnRule(), '79927398713'];
-        yield 'luhn: odd length, wrong digit' => [false, new LuhnRule(), '79927398710'];
-        yield 'luhn: wrong digit' => [false, new LuhnRule(), '4111111111111112'];
-        yield 'luhn: eight digits' => [true, new LuhnRule(), '00000000'];
-        yield 'luhn: seven digits' => [false, new LuhnRule(), '0000000'];
-        yield 'luhn: letters' => [false, new LuhnRule(), '4111x11111111111'];
-        yield 'luhn: tab' => [false, new LuhnRule(), "4111\t1111 1111 1111"];
-        yield 'luhn: array' => [false, new LuhnRule(), [4111111111111111]];
-        yield 'luhn: float' => [false, new LuhnRule(), 4111.0];
+        yield 'luhn: card with spaces' => [new LuhnRule(), '4111 1111 1111 1111'];
+        yield 'luhn: card with hyphens' => [new LuhnRule(), '4111-1111-1111-1111'];
+        yield 'luhn: integer' => [new LuhnRule(), 4111111111111111];
+        yield 'luhn: odd length' => [new LuhnRule(), '79927398713'];
+        yield 'luhn: eight digits' => [new LuhnRule(), '00000000'];
 
-        yield 'iban: grouped' => [true, new IbanRule(), 'DE89 3704 0044 0532 0130 00'];
-        yield 'iban: compact' => [true, new IbanRule(), 'GB82WEST12345698765432'];
-        yield 'iban: lower case' => [true, new IbanRule(), 'gb82west12345698765432'];
-        yield 'iban: shortest country (15)' => [true, new IbanRule(), 'NO9386011117947'];
-        yield 'iban: 15 characters, computed' => [true, new IbanRule(), self::iban('XX', str_repeat('7', 11))];
-        yield 'iban: 34 characters, computed' => [true, new IbanRule(), self::iban('XX', str_repeat('A1', 15))];
-        yield 'iban: 14 characters, computed' => [false, new IbanRule(), self::iban('XX', str_repeat('7', 10))];
-        yield 'iban: 35 characters, computed' => [false, new IbanRule(), self::iban('XX', str_repeat('A1', 15) . '1')];
-        yield 'iban: wrong check' => [false, new IbanRule(), 'DE89370400440532013001'];
-        yield 'iban: digit in country' => [false, new IbanRule(), 'D189370400440532013000'];
-        yield 'iban: integer' => [false, new IbanRule(), 89370400440532013000];
+        yield 'iban: grouped' => [new IbanRule(), 'DE89 3704 0044 0532 0130 00'];
+        yield 'iban: compact' => [new IbanRule(), 'GB82WEST12345698765432'];
+        yield 'iban: lower case' => [new IbanRule(), 'gb82west12345698765432'];
+        yield 'iban: shortest country (15)' => [new IbanRule(), 'NO9386011117947'];
+        yield 'iban: 15 characters, computed' => [new IbanRule(), self::iban('XX', str_repeat('7', 11))];
+        yield 'iban: 34 characters, computed' => [new IbanRule(), self::iban('XX', str_repeat('A1', 15))];
 
-        yield 'bic: 8 characters' => [true, new BicRule(), 'DEUTDEFF'];
-        yield 'bic: with branch' => [true, new BicRule(), 'DEUTDEFF500'];
-        yield 'bic: lower case, padded' => [true, new BicRule(), ' deutdeff '];
-        yield 'bic: 7 characters' => [false, new BicRule(), 'DEUTDEF'];
-        yield 'bic: 9 characters' => [false, new BicRule(), 'DEUTDEFF5'];
-        yield 'bic: digit in party prefix' => [false, new BicRule(), 'DEU1DEFF'];
-        yield 'bic: digit in country' => [false, new BicRule(), 'DEUTD1FF'];
-        yield 'bic: integer' => [false, new BicRule(), 12345678];
+        yield 'bic: 8 characters' => [new BicRule(), 'DEUTDEFF'];
+        yield 'bic: with branch' => [new BicRule(), 'DEUTDEFF500'];
+        yield 'bic: lower case, padded' => [new BicRule(), ' deutdeff '];
 
-        yield 'cpf: formatted' => [true, new CpfRule(), '529.982.247-25'];
-        yield 'cpf: bare' => [true, new CpfRule(), '52998224725'];
-        yield 'cpf: partly formatted' => [true, new CpfRule(), '529982247-25'];
-        yield 'cpf: another' => [true, new CpfRule(), '111.444.777-35'];
-        yield 'cpf: first check digit zero (remainder 10)' => [true, new CpfRule(), '10000000108'];
-        yield 'cpf: wrong second digit' => [false, new CpfRule(), '529.982.247-26'];
-        yield 'cpf: wrong first digit' => [false, new CpfRule(), '529.982.247-35'];
-        yield 'cpf: repeated digit' => [false, new CpfRule(), '111.111.111-11'];
-        yield 'cpf: zeros' => [false, new CpfRule(), '00000000000'];
-        yield 'cpf: leading letter' => [false, new CpfRule(), 'a529.982.247-25'];
-        yield 'cpf: trailing space' => [false, new CpfRule(), '529.982.247-25 '];
-        yield 'cpf: ten digits' => [false, new CpfRule(), '5299822472'];
-        yield 'cpf: integer' => [false, new CpfRule(), 52998224725];
+        yield 'cpf: formatted' => [new CpfRule(), '529.982.247-25'];
+        yield 'cpf: bare' => [new CpfRule(), '52998224725'];
+        yield 'cpf: partly formatted' => [new CpfRule(), '529982247-25'];
+        yield 'cpf: another' => [new CpfRule(), '111.444.777-35'];
+        yield 'cpf: first check digit zero (remainder 10)' => [new CpfRule(), '10000000108'];
 
-        yield 'cnpj: numeric, formatted' => [true, new CnpjRule(), '11.222.333/0001-81'];
-        yield 'cnpj: numeric, bare' => [true, new CnpjRule(), '11222333000181'];
-        yield 'cnpj: alphanumeric, RFB example' => [true, new CnpjRule(), '12.ABC.345/01DE-35'];
-        yield 'cnpj: alphanumeric, bare' => [true, new CnpjRule(), '12ABC34501DE35'];
-        yield 'cnpj: letter in the order' => [true, new CnpjRule(), '12.345.678/000A-08'];
-        yield 'cnpj: letters I, O and Q' => [true, new CnpjRule(), self::cnpj('IOQ123456789')];
-        yield 'cnpj: first check digit zero' => [true, new CnpjRule(), '11000000000108'];
-        yield 'cnpj: second check digit zero' => [true, new CnpjRule(), '00011000000430'];
-        yield 'cnpj: check digit 9 (remainder 2)' => [true, new CnpjRule(), self::cnpjWithRemainderTwo()];
-        yield 'cnpj: wrong second digit' => [false, new CnpjRule(), '11.222.333/0001-82'];
-        yield 'cnpj: wrong first digit' => [false, new CnpjRule(), '11.222.333/0001-91'];
-        yield 'cnpj: alphanumeric, wrong digit' => [false, new CnpjRule(), '12.ABC.345/01DE-36'];
-        yield 'cnpj: lower-case letters' => [false, new CnpjRule(), '12.abc.345/01de-35'];
-        yield 'cnpj: letter as check digit' => [false, new CnpjRule(), '11.222.333/0001-8A'];
-        yield 'cnpj: zeros' => [false, new CnpjRule(), '00000000000000'];
-        yield 'cnpj: trailing space' => [false, new CnpjRule(), '11.222.333/0001-81 '];
-        yield 'cnpj: thirteen characters' => [false, new CnpjRule(), '1122233300018'];
-        yield 'cnpj: integer' => [false, new CnpjRule(), 11222333000181];
+        yield 'cnpj: numeric, formatted' => [new CnpjRule(), '11.222.333/0001-81'];
+        yield 'cnpj: numeric, bare' => [new CnpjRule(), '11222333000181'];
+        yield 'cnpj: alphanumeric, RFB example' => [new CnpjRule(), '12.ABC.345/01DE-35'];
+        yield 'cnpj: alphanumeric, bare' => [new CnpjRule(), '12ABC34501DE35'];
+        yield 'cnpj: letter in the order' => [new CnpjRule(), '12.345.678/000A-08'];
+        yield 'cnpj: letters I, O and Q' => [new CnpjRule(), self::cnpj('IOQ123456789')];
+        yield 'cnpj: first check digit zero' => [new CnpjRule(), '11000000000108'];
+        yield 'cnpj: second check digit zero' => [new CnpjRule(), '00011000000430'];
+        yield 'cnpj: check digit 9 (remainder 2)' => [new CnpjRule(), self::cnpjWithRemainderTwo()];
 
-        yield 'cep: formatted' => [true, new CepRule(), '63100-000'];
-        yield 'cep: bare' => [true, new CepRule(), '01001000'];
-        yield 'cep: zeros, formatted' => [false, new CepRule(), '00000-000'];
-        yield 'cep: zeros, bare' => [false, new CepRule(), '00000000'];
-        yield 'cep: hyphen misplaced' => [false, new CepRule(), '6310-0000'];
-        yield 'cep: nine digits' => [false, new CepRule(), '63100-0000'];
-        yield 'cep: leading space' => [false, new CepRule(), ' 63100-000'];
-        yield 'cep: integer' => [false, new CepRule(), 63100000];
+        yield 'cep: formatted' => [new CepRule(), '63100-000'];
+        yield 'cep: bare' => [new CepRule(), '01001000'];
 
-        yield 'pis: formatted' => [true, new PisRule(), '123.45678.90-0'];
-        yield 'pis: bare' => [true, new PisRule(), '12345678900'];
-        yield 'pis: check digit zero (remainder 0)' => [true, new PisRule(), '10000000040'];
-        yield 'pis: check digit zero (remainder 1)' => [true, new PisRule(), self::pisWithRemainder(1)];
-        yield 'pis: check digit 9 (remainder 2)' => [true, new PisRule(), self::pisWithRemainder(2)];
-        yield 'pis: zeros' => [false, new PisRule(), '00000000000'];
-        yield 'pis: check digit from 11 minus the remainder' => [true, new PisRule(), '12056412545'];
-        yield 'pis: wrong digit' => [false, new PisRule(), '12345678906'];
-        yield 'pis: repeated digit' => [false, new PisRule(), '11111111111'];
-        yield 'pis: ten digits' => [false, new PisRule(), '1234567890'];
-        yield 'pis: integer' => [false, new PisRule(), 12345678900];
+        yield 'pis: formatted' => [new PisRule(), '123.45678.90-0'];
+        yield 'pis: bare' => [new PisRule(), '12345678900'];
+        yield 'pis: check digit zero (remainder 0)' => [new PisRule(), '10000000040'];
+        yield 'pis: check digit zero (remainder 1)' => [new PisRule(), self::pisWithRemainder(1)];
+        yield 'pis: check digit 9 (remainder 2)' => [new PisRule(), self::pisWithRemainder(2)];
+        yield 'pis: check digit from 11 minus the remainder' => [new PisRule(), '12056412545'];
+    }
+
+    /**
+     * @return iterable<string, array{ValidationRule, mixed}>
+     */
+    public static function rejectedDocuments(): iterable
+    {
+        yield 'luhn: odd length, wrong digit' => [new LuhnRule(), '79927398710'];
+        yield 'luhn: wrong digit' => [new LuhnRule(), '4111111111111112'];
+        yield 'luhn: seven digits' => [new LuhnRule(), '0000000'];
+        yield 'luhn: letters' => [new LuhnRule(), '4111x11111111111'];
+        yield 'luhn: tab' => [new LuhnRule(), "4111\t1111 1111 1111"];
+        yield 'luhn: array' => [new LuhnRule(), [4111111111111111]];
+        yield 'luhn: float' => [new LuhnRule(), 4111.0];
+        yield 'luhn: trailing newline' => [new LuhnRule(), '4111111111111111' . "\n"];
+        yield 'luhn: trailing null byte' => [new LuhnRule(), '4111111111111111' . "\0"];
+
+        yield 'iban: 14 characters, computed' => [new IbanRule(), self::iban('XX', str_repeat('7', 10))];
+        yield 'iban: 35 characters, computed' => [new IbanRule(), self::iban('XX', str_repeat('A1', 15) . '1')];
+        yield 'iban: wrong check' => [new IbanRule(), 'DE89370400440532013001'];
+        yield 'iban: digit in country' => [new IbanRule(), 'D189370400440532013000'];
+        yield 'iban: integer' => [new IbanRule(), 89370400440532013000];
+        yield 'iban: trailing null byte' => [new IbanRule(), 'DE89370400440532013000' . "\0"];
+
+        yield 'bic: 7 characters' => [new BicRule(), 'DEUTDEF'];
+        yield 'bic: 9 characters' => [new BicRule(), 'DEUTDEFF5'];
+        yield 'bic: digit in party prefix' => [new BicRule(), 'DEU1DEFF'];
+        yield 'bic: digit in country' => [new BicRule(), 'DEUTD1FF'];
+        yield 'bic: integer' => [new BicRule(), 12345678];
+
+        yield 'cpf: wrong second digit' => [new CpfRule(), '529.982.247-26'];
+        yield 'cpf: wrong first digit' => [new CpfRule(), '529.982.247-35'];
+        yield 'cpf: repeated digit' => [new CpfRule(), '111.111.111-11'];
+        yield 'cpf: zeros' => [new CpfRule(), '00000000000'];
+        yield 'cpf: leading letter' => [new CpfRule(), 'a529.982.247-25'];
+        yield 'cpf: trailing space' => [new CpfRule(), '529.982.247-25 '];
+        yield 'cpf: ten digits' => [new CpfRule(), '5299822472'];
+        yield 'cpf: integer' => [new CpfRule(), 52998224725];
+        yield 'cpf: trailing newline' => [new CpfRule(), '529.982.247-25' . "\n"];
+        yield 'cpf: trailing null byte' => [new CpfRule(), '529.982.247-25' . "\0"];
+
+        yield 'cnpj: wrong second digit' => [new CnpjRule(), '11.222.333/0001-82'];
+        yield 'cnpj: wrong first digit' => [new CnpjRule(), '11.222.333/0001-91'];
+        yield 'cnpj: alphanumeric, wrong digit' => [new CnpjRule(), '12.ABC.345/01DE-36'];
+        yield 'cnpj: lower-case letters' => [new CnpjRule(), '12.abc.345/01de-35'];
+        yield 'cnpj: letter as check digit' => [new CnpjRule(), '11.222.333/0001-8A'];
+        yield 'cnpj: zeros' => [new CnpjRule(), '00000000000000'];
+        yield 'cnpj: trailing space' => [new CnpjRule(), '11.222.333/0001-81 '];
+        yield 'cnpj: thirteen characters' => [new CnpjRule(), '1122233300018'];
+        yield 'cnpj: integer' => [new CnpjRule(), 11222333000181];
+        yield 'cnpj: trailing newline' => [new CnpjRule(), '11.222.333/0001-81' . "\n"];
+        yield 'cnpj: trailing null byte' => [new CnpjRule(), '11.222.333/0001-81' . "\0"];
+
+        yield 'cep: zeros, formatted' => [new CepRule(), '00000-000'];
+        yield 'cep: zeros, bare' => [new CepRule(), '00000000'];
+        yield 'cep: hyphen misplaced' => [new CepRule(), '6310-0000'];
+        yield 'cep: nine digits' => [new CepRule(), '63100-0000'];
+        yield 'cep: leading space' => [new CepRule(), ' 63100-000'];
+        yield 'cep: integer' => [new CepRule(), 63100000];
+        yield 'cep: trailing newline' => [new CepRule(), '63100-000' . "\n"];
+        yield 'cep: trailing null byte' => [new CepRule(), '63100-000' . "\0"];
+
+        yield 'pis: zeros' => [new PisRule(), '00000000000'];
+        yield 'pis: wrong digit' => [new PisRule(), '12345678906'];
+        yield 'pis: repeated digit' => [new PisRule(), '11111111111'];
+        yield 'pis: ten digits' => [new PisRule(), '1234567890'];
+        yield 'pis: integer' => [new PisRule(), 12345678900];
+        yield 'pis: trailing newline' => [new PisRule(), '123.45678.90-0' . "\n"];
+        yield 'pis: trailing null byte' => [new PisRule(), '123.45678.90-0' . "\0"];
     }
 
     #[Test]
-    #[DataProvider('cases')]
-    public function rulesAcceptAndRejectValues(bool $expected, ValidationRule $rule, mixed $value): void
+    #[DataProvider('acceptedDocuments')]
+    public function aValidDocumentIsAccepted(ValidationRule $rule, mixed $value): void
     {
-        self::assertRule($expected, $rule, $value);
+        self::assertRule(true, $rule, $value);
+    }
+
+    #[Test]
+    #[DataProvider('rejectedDocuments')]
+    #[Group('fail-closed')]
+    public function anInvalidDocumentIsRejected(ValidationRule $rule, mixed $value): void
+    {
+        self::assertRule(false, $rule, $value);
     }
 
     #[Test]

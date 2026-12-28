@@ -22,6 +22,7 @@ use KaririCode\Validator\Tests\Support\MemoryContainer;
 use KaririCode\Validator\Tests\Support\ReflectionInspector;
 use KaririCode\Validator\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -45,6 +46,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theProcessorStopsAtInvalidInput(): void
     {
         $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['required', 'email']]);
@@ -76,6 +78,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theProcessorValidatesArraysOnly(): void
     {
         $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['email']]);

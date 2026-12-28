@@ -2,7 +2,7 @@
 
 Part of the KaririCode Framework. Security baseline: OWASP ASVS 5.0, target
 level 2 (`extra.kariricode.asvs` in `composer.json`), KaririCode
-Specification 4.10.3 §20–§24 and §32 (engineering target; admission pending).
+Specification 4.10.3 §20–§24 and §32.
 
 ## Policy boundaries
 
@@ -51,8 +51,8 @@ quality and security gates and coordinate disclosure under §24.6.
 
 | Version | Status |
 |---|---|
-| 4.x | Supported |
-| < 4.0 | Not supported |
+| 5.x | Supported |
+| < 5.0 | Not supported |
 | 2.0.0 and earlier | Not supported; the 2024 line |
 
 ## Threat Model
@@ -66,7 +66,7 @@ link, a document), a rule that silently stops checking because it was
 written down wrongly, input that makes a rule do unbounded work, and a
 message that leaks the input or internal detail.
 
-```
+```text
 client ─► data ─► ValidatorEngine ─► rules (pure functions of value, parameters, data)
                       │                 └── misconfiguration ─► rule-specific ValidatorException (the application's)
                       └── ValidationResult: codes and messages (field names, never values)
@@ -89,10 +89,11 @@ Level 2 is the target. The controls above map to these tests:
 
 | Control | Test |
 |---|---|
-| Anchored patterns, exact document formats | `StringRulesTest` (trailing newline cases), `DocumentRulesTest` |
+| Anchored patterns, exact document formats | `StringRulesTest` (trailing newline cases), `DocumentRulesTest::anInvalidDocumentIsRejected` |
 | URL schemes | `StringRulesTest` (`url:` cases) |
 | Misconfiguration throws | `misconfiguredRulesThrow` in every rule suite, `ValidatorEngineTest::malformedDefinitionsAreRefused`, `RuleContextTest` |
-| Pathological input fails closed | `StringRulesTest` (`pattern: invalid UTF-8 under /u`) |
+| Pathological input fails closed | `StringRulesTest` (`pattern: invalid UTF-8 under /u`), `DateAndTypeRulesTest::aDateWithANullByteIsRejected` |
+| A pipeline stops at invalid input | `IntegrationTest::theProcessorStopsAtInvalidInput`, `theProcessorValidatesArraysOnly` |
 | Messages without values | `MessagesTest`, `ExceptionsTest` |
 | Strict comparisons | `LogicRulesTest` (choice), `NumericRulesTest`, `CollectionAndCrossFieldRulesTest` |
 | No static state | the conformance rule on static properties and variables |
@@ -102,8 +103,10 @@ Level 2 is the target. The controls above map to these tests:
 
 Run `kcode test --group=fail-closed` to execute the existing controls for
 malformed definitions, unknown aliases and parameters, invalid configuration,
-refused callback values, and accepted/rejected string inputs (including invalid
-UTF-8, forbidden schemes and malformed patterns).
+refused callback values, accepted/rejected string inputs (including invalid
+UTF-8, forbidden schemes and malformed patterns), dates with null bytes, invalid
+Brazilian and financial documents, and invalid input to `ValidationProcessor`.
+`composer security` runs the same group.
 
 ## Supply Chain
 
@@ -114,7 +117,7 @@ UTF-8, forbidden schemes and malformed patterns).
   Composer home, with no path repository.
 - `composer security` validates the manifest and the lock, audits the
   runtime lock and the toolchain lock (`.kcode/composer.lock`) for
-  advisories, and scans the tree for secrets.
+  advisories, scans the tree for secrets and runs the fail-closed tests.
 - `composer sbom` writes a CycloneDX 1.5 document; CI keeps it as a build
   artifact.
 - The toolchain is pinned in `devkit.php`; CI installs kcode with a

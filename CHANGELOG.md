@@ -6,20 +6,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Documentation
-
-- The README opens with what the library is for, its use cases and its feature
-  families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
-  the rule map are not reported, and *Errors* names the class of each code.
-
-### Fixed
-
-- Composer requires `ext-mbstring`: the length rule calls it, so an installation without
-  it failed at run time.
-
 ## [5.0.0] — Unreleased
 
-### Breaking changes prepared for 5.0
+### Breaking changes
 
 - One concrete exception per ValidatorCode, preserving all numeric codes
   and the package-wide ValidatorException contract (ADR-010, ADR-011).
@@ -29,29 +18,39 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - All public API types have executable examples, including actual rejection,
   validation, result, observer and integration behavior.
 
-### Security assurance
+### Security
 
 - A date field whose value holds a null byte fails its date rule. Before, PHP's
   `ValueError` escaped from the validator and ended the request.
 - Expose the existing rejection and fault-injection controls through the
-  required `fail-closed` PHPUnit group (Specification §24.2). No test
-  assertion or runtime behavior is changed.
+  required `fail-closed` PHPUnit group (Specification §24.2).
 
 ### Changed
 
-- Adopt the signed and admitted DevKit 1.14.0 and first-party E-099
+- Adopt DevKit 1.14.0 and first-party E-099
   cognitive complexity checks, preserving existing analysis scope and limits.
 - Verify DevKit tag and artifact provenance in CI. Remove the abandoned
   cognitive complexity engineering dependency.
-- Support both Exception 2.x and 3.x and lock the admitted Exception 3.0.0.
+- Support both Exception 2.x and 3.x and lock Exception 3.0.0.
   The dual-major dependency matrix preserves the strict Validator failure
   contract and the unchanged instruction gate.
+- The `fail-closed` test group also covers `ValidationProcessor` and the Brazilian
+  and financial documents, and `composer security` runs it.
 
 ### Fixed
 
+- Composer requires `ext-mbstring`: the length rule calls it, so an installation without
+  it failed at run time.
 - Preserve the string contract of registry aliases and failed field names,
   including numeric names. The message map retains PHP's normal array-key
   behavior and is documented accordingly.
+
+### Documentation
+
+- The README opens with what the library is for, its use cases and its feature
+  families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
+  the rule map are not reported, and *Errors* names the class of each code.
+- SPEC-001 and SPEC-002 describe version 5.0.
 
 ## [4.2.1] - 2026-12-20
 
