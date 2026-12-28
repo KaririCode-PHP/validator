@@ -100,6 +100,17 @@ final class InMemoryRuleRegistry implements RuleRegistry
     /** @var array<string, ValidationRule> */
     private array $rules = [];
 
+    /**
+     * Create an independent registry with the built-in named rules.
+     *
+     * Preconditions: none.
+     *
+     * Thread-safety: Each call creates a new registry; register custom rules before sharing.
+     *
+     * Side effects: none outside the new instance.
+     *
+     * References: ADR-001; SPEC-002.
+     */
     public static function withDefaults(): self
     {
         $registry = new self();
@@ -111,6 +122,12 @@ final class InMemoryRuleRegistry implements RuleRegistry
         return $registry;
     }
 
+    /**
+     * Reject an empty or duplicate alias with VAL_3203 or VAL_3201 respectively.
+     *
+     * {@inheritDoc}
+     * References: ADR-001; SPEC-001 §9.
+     */
     #[\Override]
     public function register(string $alias, ValidationRule $rule): void
     {
@@ -125,6 +142,12 @@ final class InMemoryRuleRegistry implements RuleRegistry
         $this->rules[$alias] = $rule;
     }
 
+    /**
+     * Return the same registered instance; an absent alias throws VAL_3202.
+     *
+     * {@inheritDoc}
+     * References: ADR-001; SPEC-001 §9.
+     */
     #[\Override]
     public function resolve(string $alias): ValidationRule
     {

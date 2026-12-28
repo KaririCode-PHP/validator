@@ -134,6 +134,33 @@ source was the unchanged observer-test successor; the matrix changed only
 the manifest, runtime lock and exact metadata assertion. Fresh final
 CI, revision-bound G6 and final admission review remain required.
 
+## Independent documentation and API review
+
+The independent reviewer checked the 49 public type references and their
+examples. Domain-semantic member contracts now describe the registry's
+registration and failure rules, the immutability and typed reads of
+validation contexts, rule and message resolution contracts, the engine's
+evaluation and observer boundary, attribute collection, the result queries
+and combination order, the explicit pipeline failure adapter and the
+container setup boundary. Member contracts reuse each public type's
+example, not a redundant copy. Self-evident accessors remain covered by
+their type; implementation members that add no semantics inherit the
+interface contract. Stale InvalidBindingException and inspector version
+references were corrected. Comparison of the 13 affected production
+files ignored whitespace and comments only: all other PHP tokens were
+identical. Style, maximum PHPStan, 691 tests / 8,610 assertions, 51
+standalone examples and the documentation integrity and references
+checks passed. The 4 optional integration examples remain marked as
+illustrative with prior real-package verification.
+
+The scoped independent design review found no P0: malformed rule
+definitions and typed-parameter failures remain fail-closed, results and
+rules remain immutable as specified, and the event boundary and code
+families are preserved. No new forbidden serialization/accessor patterns
+or analyzer overrides were introduced. Existing documented E-077
+limitations remain in ADR-010; the two soft public-method budgets remain
+visible. The G6 verdict is not carried from a predecessor.
+
 ## Production-readiness gates (§29.3)
 
 - G1: incomplete until G6 and the final documentary revision's ordinary checks finish.

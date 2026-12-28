@@ -39,8 +39,30 @@ namespace KaririCode\Validator\Contract;
  */
 interface RuleRegistry
 {
+    /**
+     * Associate a rule with the alias used by validation definitions.
+     *
+     * Preconditions: The alias is nonempty and not already registered; replacement is not implied.
+     *
+     * Thread-safety: Register before sharing the registry.
+     *
+     * Side effects: Writes the new association.
+     *
+     * References: ADR-001; SPEC-001 §3.
+     */
     public function register(string $alias, ValidationRule $rule): void;
 
+    /**
+     * Resolve a rule definition to the registered rule rather than silently skipping it.
+     *
+     * Preconditions: The alias must exist; an unknown alias is a configuration failure.
+     *
+     * Thread-safety: Implementations decide; registration must have finished.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-001; SPEC-001 §3.
+     */
     public function resolve(string $alias): ValidationRule;
 
     public function has(string $alias): bool;

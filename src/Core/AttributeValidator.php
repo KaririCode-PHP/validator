@@ -15,7 +15,7 @@ use KaririCode\Validator\Core\Result\ValidationResult;
 
 /**
  * Reads an object's #[Validate] attributes through a kariricode/contract
- * PropertyInspector (kariricode/property-inspector 3 implements it) and
+ * PropertyInspector (kariricode/property-inspector 4 implements it) and
  * validates the property values with the engine. With a group, only the
  * properties in that group are validated. Cross-field rules see the
  * properties that carry #[Validate].
@@ -58,6 +58,20 @@ final readonly class AttributeValidator
         private PropertyInspector $inspector,
     ) {}
 
+    /**
+     * Read the declared property rules and validate the selected operation group.
+     *
+     * Preconditions: The injected inspector must be able to read the annotated properties. Null
+     * group validates all; a named group also includes ungrouped properties.
+     *
+     * Thread-safety: A fresh AttributeRules instance is used per call; thread safety of the
+     * inspector and engine collaborators remains required.
+     *
+     * Side effects: The inspector reads the object and the engine may emit events; neither changes
+     * its property values.
+     *
+     * References: ADR-003; SPEC-001 §7.
+     */
     public function validate(object $object, ?string $group = null): ValidationResult
     {
         $rules = new AttributeRules();

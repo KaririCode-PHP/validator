@@ -60,6 +60,19 @@ final readonly class ValidationProcessor implements Processor, Validator
         private ?string $group = null,
     ) {}
 
+    /**
+     * Provide the fail-closed Processor boundary for a pipeline.
+     *
+     * Preconditions: Input must be an array of fields. Invalid values throw ValidationException with
+     * the result, and other types throw UnsupportedInputException.
+     *
+     * Thread-safety: Depends on the engine registry and observer; the adapter itself is immutable.
+     *
+     * Side effects: Invokes engine validation and its optional observer; accepted input is returned
+     * unchanged.
+     *
+     * References: ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function process(mixed $input): mixed
     {
@@ -68,6 +81,18 @@ final readonly class ValidationProcessor implements Processor, Validator
         return $result->isValid() ? $input : throw ValidationException::failed($result);
     }
 
+    /**
+     * Return an ordinary validation result for a consumer of the Validator port.
+     *
+     * Preconditions: Input must be an array; an unsupported type throws. Invalid values are returned
+     * as failures, rather than converted into an exception.
+     *
+     * Thread-safety: Depends on the engine collaborators; the adapter itself is immutable.
+     *
+     * Side effects: Invokes engine validation and its optional observer.
+     *
+     * References: ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function validate(mixed $input): ValidationResult
     {

@@ -57,7 +57,30 @@ use KaririCode\Validator\Core\Result\Violation;
  */
 interface ValidationRule
 {
+    /**
+     * Decide whether a field value satisfies the rule given its context.
+     *
+     * Preconditions: All input types including null are permitted. Unsupported value types fail
+     * rather than throw; malformed rule parameters remain configuration errors.
+     *
+     * Thread-safety: Implementations must be stateless.
+     *
+     * Side effects: Does not mutate the value or context.
+     *
+     * References: ADR-001; SPEC-001 §3.
+     */
     public function validate(mixed $value, ValidationContext $context): bool;
 
+    /**
+     * Describe a failed rule for the engine to localize.
+     *
+     * Preconditions: Call only after validate() returned false, using the same context.
+     *
+     * Thread-safety: Implementations must be stateless.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-005; SPEC-001 §6.
+     */
     public function violation(ValidationContext $context): Violation;
 }

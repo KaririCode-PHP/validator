@@ -64,6 +64,17 @@ final readonly class ValidationResult implements ValidationResultContract
     }
 
     /**
+     * Return every typed validation error for exactly the named field, preserving order.
+     *
+     * Preconditions: The field name is matched exactly as recorded; an unknown name yields an empty
+     * list.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-002; SPEC-001 §6.
+     *
      * @return list<ValidationError>
      */
     public function errorsFor(string $field): array
@@ -71,6 +82,17 @@ final readonly class ValidationResult implements ValidationResultContract
         return array_values(array_filter($this->errors, static fn(ValidationError $error): bool => $error->field === $field));
     }
 
+    /**
+     * Return the first recorded failure for a field, or null when that field has none.
+     *
+     * Preconditions: Field names are matched exactly.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-002; SPEC-001 §6.
+     */
     public function firstErrorFor(string $field): ?ValidationError
     {
         return $this->errorsFor($field)[0] ?? null;
@@ -85,6 +107,17 @@ final readonly class ValidationResult implements ValidationResultContract
     }
 
     /**
+     * Project localized messages by failed field for presentation.
+     *
+     * Preconditions: Messages retain their failure order inside each field; fields appear as first
+     * encountered.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-005; SPEC-001 §6.
+     *
      * @return array<string, list<string>> field => messages, fields in the order they failed
      */
     public function messages(): array
@@ -98,6 +131,18 @@ final readonly class ValidationResult implements ValidationResultContract
         return $messages;
     }
 
+    /**
+     * Combine errors from two results without deduplicating them.
+     *
+     * Preconditions: The current result contributes first, followed by the other result in its
+     * original order.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none; neither original result changes.
+     *
+     * References: ADR-002; SPEC-001 §6.
+     */
     public function merge(self $other): self
     {
         return new self(...$this->errors, ...$other->errors);

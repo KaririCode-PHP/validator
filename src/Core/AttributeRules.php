@@ -54,6 +54,17 @@ final class AttributeRules implements PropertyAttributeHandler
     /** @var array<string, list<string>> */
     private array $groups = [];
 
+    /**
+     * Collect group membership and append the repeatable validation rules in inspection order.
+     *
+     * Preconditions: Use one collector per inspected object. Other attribute types are ignored.
+     *
+     * Thread-safety: Mutable during a single inspection; do not share collectors.
+     *
+     * Side effects: Records group membership, rules and the first reported value for a property.
+     *
+     * References: ADR-003; SPEC-001 §7.
+     */
     #[\Override]
     public function handleAttribute(string $propertyName, object $attribute, mixed $value): void
     {

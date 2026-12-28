@@ -30,7 +30,7 @@ use KaririCode\Validator\Exception\ConfigurationException;
  * ReflectionPropertyInspector) before resolving it.
  *
  * Preconditions: services are resolved after register(); a binding that
- * resolves to the wrong type throws ConfigurationException.
+ * resolves to the wrong type throws InvalidBindingException.
  *
  * Thread-safety: immutable; the container owns the instances.
  *
@@ -63,6 +63,21 @@ final readonly class ValidatorServiceProvider implements ServiceProvider
         private ?Closure $observer = null,
     ) {}
 
+    /**
+     * Install the validator services as lazy singleton bindings.
+     *
+     * Preconditions: The container must implement the binding and resolution ports; bind
+     * PropertyInspector before resolving AttributeValidator. A configured service of the wrong type
+     * throws InvalidBindingException when resolved.
+     *
+     * Thread-safety: The container owns synchronization and singleton lifetimes; register during
+     * application setup.
+     *
+     * Side effects: Adds four service bindings to the container; resolving them belongs to the
+     * container.
+     *
+     * References: ADR-003; ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function register(BindableContainer $container): void
     {

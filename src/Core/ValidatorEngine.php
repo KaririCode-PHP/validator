@@ -36,8 +36,9 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  *
  * Preconditions: a rule definition is an alias, a ValidationRule, or a
  * list [alias or rule, parameters]; anything else is an
- * InvalidRuleException; an unknown alias, a missing parameter, or a
- * parameter name a rule that implements DeclaresParameters does not read.
+ * InvalidRuleException. Unknown aliases, missing parameters and parameter
+ * names a DeclaresParameters rule does not read also raise their specific
+ * configuration failures.
  *
  * Thread-safety: the engine reads the registry during validation; configure
  * its mutable registry before sharing, and use stateless rules and observer.
@@ -85,6 +86,22 @@ final readonly class ValidatorEngine
     }
 
     /**
+     * Apply the configured rule map and collect validation errors in evaluation order.
+     *
+     * Preconditions: Rules are resolved before testing each field; the map contains a list of
+     * supported definitions per field. Invalid rule configuration throws a ValidatorException,
+     * rather than returning an ordinary failure. A null value with the nullable rule skips every
+     * rule for that field.
+     *
+     * Thread-safety: The registry must be configured before sharing; rules and observers must be
+     * safe for the intended scope.
+     *
+     * Side effects: The observer receives a start event and a completion event only when execution
+     * reaches those points; a configuration or observer exception can prevent completion. The engine
+     * does not modify input.
+     *
+     * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001 §5.
+     *
      * @param array<array-key, mixed> $data       the fields to validate
      * @param array<array-key, mixed> $fieldRules field path => list of rule definitions
      */
