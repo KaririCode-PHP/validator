@@ -24,8 +24,15 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Collection\EachRule;
+ * use KaririCode\Validator\Core\Rule\String\EmailRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     ['emails' => [new EachRule(new EmailRule())]]
+ * $rule = new EachRule(new EmailRule());
+ * assert($rule->validate(['ana@example.com'], new RuleContext()));
+ * assert(!$rule->validate(['ana@example.com', 'invalid'], new RuleContext()));
+ * ```
  *
  * References: SPEC-002 §7.
  *

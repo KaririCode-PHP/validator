@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Attribute;
 
+use KaririCode\Validator\Exception\NamedAttributeArgumentsException;
 use Attribute;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 
 // ── Attribute: Validate ──────────────────────────────────────────────
 // Declares the rules of a property.
@@ -20,19 +20,24 @@ use KaririCode\Validator\Exception\InvalidRuleException;
  *
  * Preconditions: rules are positional; named arguments would be lost
  * between the attribute and the engine, so they throw
- * InvalidRuleException.
+ * NamedAttributeArgumentsException.
  *
  * Thread-safety: immutable.
  *
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Attribute\Validate;
  *
- *     #[Validate('required', 'email')]
- *     public string $email;
- *
- *     #[Validate(['length', ['min' => 8]])]
- *     public string $password;
+ * final readonly class Registration
+ * {
+ *     public function __construct(#[Validate('required', 'email')] public string $email) {}
+ * }
+ * $property = new ReflectionProperty(Registration::class, 'email');
+ * $attribute = $property->getAttributes(Validate::class)[0]->newInstance();
+ * assert($attribute->rules === ['required', 'email']);
+ * ```
  *
  * References: ADR-003; SPEC-001 §7.
  *
@@ -61,7 +66,7 @@ final readonly class Validate
         }
 
         if ($named !== []) {
-            throw InvalidRuleException::namedArguments(attribute: 'Validate', names: $named);
+            throw NamedAttributeArgumentsException::namedArguments(attribute: 'Validate', names: $named);
         }
 
         $this->rules = $list;

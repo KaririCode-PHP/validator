@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Provider;
 
+use KaririCode\Validator\Exception\InvalidBindingException;
 use Closure;
 use KaririCode\Contract\DI\BindableContainer;
 use KaririCode\Contract\DI\ServiceProvider;
@@ -29,17 +30,27 @@ use KaririCode\Validator\Exception\ConfigurationException;
  * ReflectionPropertyInspector) before resolving it.
  *
  * Preconditions: services are resolved after register(); a binding that
- * resolves to the wrong type throws ConfigurationException.
+ * resolves to the wrong type throws InvalidBindingException.
  *
  * Thread-safety: immutable; the container owns the instances.
  *
  * Side effects: register() adds bindings to the container.
  *
  * Example:
+ * ```php
+ * // illustrative — install kariricode/dependency-injection ^5.0 in the application.
+ * use KaririCode\Validator\Provider\ValidatorServiceProvider;
+ * use KaririCode\Validator\Configuration\ValidatorConfiguration;
+ * use KaririCode\DependencyInjection\Core\Container;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $provider = new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR'));
- *     $provider->register($container);
- *     $engine = $container->get(ValidatorEngine::class);
+ * $container = new Container();
+ * $provider = new ValidatorServiceProvider(new ValidatorConfiguration(defaultLocale: 'pt_BR'));
+ * $provider->register($container);
+ * $engine = $container->get(ValidatorEngine::class);
+ * assert($engine instanceof ValidatorEngine);
+ * assert($engine->validate(['email' => 'ana@example.com'], ['email' => ['email']])->isValid());
+ * ```
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
  *
@@ -52,6 +63,21 @@ final readonly class ValidatorServiceProvider implements ServiceProvider
         private ?Closure $observer = null,
     ) {}
 
+    /**
+     * Install the validator services as lazy singleton bindings.
+     *
+     * Preconditions: The container must implement the binding and resolution ports; bind
+     * PropertyInspector before resolving AttributeValidator. A configured service of the wrong type
+     * throws InvalidBindingException when resolved.
+     *
+     * Thread-safety: The container owns synchronization and singleton lifetimes; register during
+     * application setup.
+     *
+     * Side effects: Adds four service bindings to the container; resolving them belongs to the
+     * container.
+     *
+     * References: ADR-003; ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function register(BindableContainer $container): void
     {
@@ -89,6 +115,6 @@ final readonly class ValidatorServiceProvider implements ServiceProvider
         /** @var mixed $service Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $service = $container->get($id);
 
-        return $service instanceof $id ? $service : throw ConfigurationException::invalidBinding(id: $id, type: get_debug_type($service));
+        return $service instanceof $id ? $service : throw InvalidBindingException::invalidBinding(id: $id, type: get_debug_type($service));
     }
 }

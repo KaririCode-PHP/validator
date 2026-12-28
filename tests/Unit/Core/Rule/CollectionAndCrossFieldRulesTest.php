@@ -19,6 +19,7 @@ use KaririCode\Validator\Core\Rule\String\EmailRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use stdClass;
 
@@ -136,6 +137,7 @@ final class CollectionAndCrossFieldRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(ValidatorCode $code, ValidationRule $rule, array $parameters): void
     {
         self::assertRefused($code, $rule, $parameters, 'a string');

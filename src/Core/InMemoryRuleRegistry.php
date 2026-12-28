@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleAliasException;
+use KaririCode\Validator\Exception\DuplicateRuleAliasException;
 use KaririCode\Validator\Contract\RuleRegistry;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Exception\InvalidRuleException;
@@ -78,9 +80,16 @@ use KaririCode\Validator\Core\Rule\Type\TypeRule;
  * Side effects: register() adds to the registry.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\InMemoryRuleRegistry;
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $registry = InMemoryRuleRegistry::withDefaults();
- *     $registry->register('cpf_or_cnpj', new AtLeastOneOfRule(new CpfRule(), new CnpjRule()));
+ * $registry = InMemoryRuleRegistry::withDefaults();
+ * $registry->register('even', new CallbackRule(static fn(mixed $v): bool => is_int($v) && $v % 2 === 0));
+ * assert($registry->has('email'));
+ * assert($registry->resolve('even')->validate(4, new RuleContext()));
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *
@@ -88,9 +97,20 @@ use KaririCode\Validator\Core\Rule\Type\TypeRule;
  */
 final class InMemoryRuleRegistry implements RuleRegistry
 {
-    /** @var array<string, ValidationRule> */
+    /** @var array<array-key, ValidationRule> PHP canonicalizes numeric string keys. */
     private array $rules = [];
 
+    /**
+     * Create an independent registry with the built-in named rules.
+     *
+     * Preconditions: none.
+     *
+     * Thread-safety: Each call creates a new registry; register custom rules before sharing.
+     *
+     * Side effects: none outside the new instance.
+     *
+     * References: ADR-001; SPEC-002.
+     */
     public static function withDefaults(): self
     {
         $registry = new self();
@@ -102,6 +122,12 @@ final class InMemoryRuleRegistry implements RuleRegistry
         return $registry;
     }
 
+    /**
+     * Reject an empty or duplicate alias with VAL_3203 or VAL_3201 respectively.
+     *
+     * {@inheritDoc}
+     * References: ADR-001; SPEC-001 §9.
+     */
     #[\Override]
     public function register(string $alias, ValidationRule $rule): void
     {
@@ -110,16 +136,22 @@ final class InMemoryRuleRegistry implements RuleRegistry
         }
 
         if (isset($this->rules[$alias])) {
-            throw InvalidRuleException::duplicateAlias($alias);
+            throw DuplicateRuleAliasException::duplicateAlias($alias);
         }
 
         $this->rules[$alias] = $rule;
     }
 
+    /**
+     * Return the same registered instance; an absent alias throws VAL_3202.
+     *
+     * {@inheritDoc}
+     * References: ADR-001; SPEC-001 §9.
+     */
     #[\Override]
     public function resolve(string $alias): ValidationRule
     {
-        return $this->rules[$alias] ?? throw InvalidRuleException::unknownAlias($alias);
+        return $this->rules[$alias] ?? throw UnknownRuleAliasException::unknownAlias($alias);
     }
 
     #[\Override]
@@ -128,10 +160,16 @@ final class InMemoryRuleRegistry implements RuleRegistry
         return isset($this->rules[$alias]);
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * Registration order is preserved; canonical integer array keys are
+     * converted back to strings.
+     */
     #[\Override]
     public function aliases(): array
     {
-        return array_keys($this->rules);
+        return array_map(strval(...), array_keys($this->rules));
     }
 
     /**

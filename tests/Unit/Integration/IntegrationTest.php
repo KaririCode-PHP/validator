@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Integration;
 
+use KaririCode\Validator\Exception\InvalidBindingException;
 use ArrayObject;
 use KaririCode\Contract\Inspection\PropertyInspector;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
@@ -12,7 +13,6 @@ use KaririCode\Validator\Contract\RuleRegistry;
 use KaririCode\Validator\Core\AttributeValidator;
 use KaririCode\Validator\Core\InMemoryRuleRegistry;
 use KaririCode\Validator\Core\ValidatorEngine;
-use KaririCode\Validator\Exception\ConfigurationException;
 use KaririCode\Validator\Exception\UnsupportedInputException;
 use KaririCode\Validator\Exception\ValidationException;
 use KaririCode\Validator\Exception\ValidatorCode;
@@ -22,6 +22,7 @@ use KaririCode\Validator\Tests\Support\MemoryContainer;
 use KaririCode\Validator\Tests\Support\ReflectionInspector;
 use KaririCode\Validator\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -45,6 +46,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theProcessorStopsAtInvalidInput(): void
     {
         $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['required', 'email']]);
@@ -76,6 +78,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theProcessorValidatesArraysOnly(): void
     {
         $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['email']]);
@@ -118,13 +121,14 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aBindingOfTheWrongTypeIsReported(): void
     {
         $container = new MemoryContainer();
         (new ValidatorServiceProvider())->register($container);
         $container->instance(RuleRegistry::class, new stdClass());
 
-        $this->expectExceptionObject(ConfigurationException::invalidBinding(id: RuleRegistry::class, type: 'stdClass'));
+        $this->expectExceptionObject(InvalidBindingException::invalidBinding(id: RuleRegistry::class, type: 'stdClass'));
         $this->expectExceptionCode(ValidatorCode::InvalidBinding->value);
 
         $container->get(ValidatorEngine::class);

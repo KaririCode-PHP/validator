@@ -22,6 +22,7 @@ use KaririCode\Validator\Core\Rule\Numeric\RangeRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: NumericRulesTest ───────────────────────────────────────────
@@ -181,7 +182,7 @@ final class NumericRulesTest extends RuleTestCase
         try {
             (new DecimalRule())->validate('1.5', self::context(['places' => -1]));
             self::fail('Negative places were accepted.');
-        } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
+        } catch (\KaririCode\Validator\Exception\InvalidRuleParameterException $exception) {
             self::assertSame(0, $exception->minimum);
             self::assertStringEndsWith('The parameter "places" of a rule on field "field" must be an integer of 0 or more.', $exception->getMessage());
         }
@@ -210,6 +211,7 @@ final class NumericRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(ValidatorCode $code, ValidationRule $rule, array $parameters): void
     {
         self::assertRefused($code, $rule, $parameters, 'not a number');

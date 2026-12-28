@@ -25,8 +25,15 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Financial\LuhnRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     ['card' => ['luhn']]
+ * $rule = new LuhnRule();
+ * // A synthetic checksum demonstration, not a payment credential.
+ * assert($rule->validate('79927398713', new RuleContext()));
+ * assert(!$rule->validate('79927398714', new RuleContext()));
+ * ```
  *
  * References: ISO/IEC 7812-1:2017 Annex B; SPEC-002 §9.
  *

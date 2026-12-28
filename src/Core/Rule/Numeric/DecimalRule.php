@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Numeric;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\NumericValue;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: DecimalRule ────────────────────────────────────────────────
@@ -64,7 +64,7 @@ final readonly class DecimalRule implements ValidationRule, DeclaresParameters
     {
         $places = $context->intParameter('places', 2);
 
-        return $places >= 0 ? $places : throw InvalidRuleException::parameterBelowMinimum(field: $context->field, parameter: 'places', minimum: 0);
+        return $places >= 0 ? $places : throw InvalidRuleParameterException::parameterBelowMinimum(field: $context->field, parameter: 'places', minimum: 0);
     }
 
     #[\Override]

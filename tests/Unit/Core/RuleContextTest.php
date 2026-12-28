@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use Closure;
 use KaririCode\Validator\Core\DataPath;
 use KaririCode\Validator\Core\NumericValue;
 use KaririCode\Validator\Core\RuleContext;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -79,6 +81,7 @@ final class RuleContextTest extends TestCase
      */
     #[Test]
     #[DataProvider('refusals')]
+    #[Group('fail-closed')]
     public function wrongParametersAreTheApplicationsMistake(Closure $read, ValidatorCode $code, string $ending): void
     {
         $context = new RuleContext(field: 'age', parameters: ['int' => 3, 'float' => 1.5, 'text' => 'x', 'null' => null, 'nan' => NAN]);
@@ -86,7 +89,7 @@ final class RuleContextTest extends TestCase
         try {
             $read($context);
             self::fail('The parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (MissingRuleParameterException|InvalidRuleParameterException $exception) {
             self::assertSame($code, $exception->errorCode);
             self::assertStringContainsString('field "age"', $exception->getMessage());
             self::assertStringEndsWith($ending, $exception->getMessage());

@@ -6,6 +6,66 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-28
+
+### Breaking changes
+
+- Each error code has its own exception class. `InvalidRuleException` now means
+  code 3203 only and `ConfigurationException` code 3220 only; seven new classes
+  carry the other codes. The codes and `ValidatorException` stay the same
+  (ADR-011).
+- The named constructors and typed properties of those codes moved to the new
+  classes: `InvalidRuleException::missingParameter()` is now
+  `MissingRuleParameterException::missingParameter()`, for example.
+- The deprecated factories `invalidDefinition`, `invalidParameter`,
+  `unknownParameter`, `noRules` and `invalidSetting` are removed, and the three
+  exception constructors that were still public are private.
+- See *Upgrading* in the README for each step.
+
+### Security
+
+- A date field whose value holds a null byte fails its date rule. Before, PHP's
+  `ValueError` escaped from the validator and ended the request.
+- Expose the existing rejection and fault-injection controls through the
+  required `fail-closed` PHPUnit group (Specification §24.2).
+
+### Changed
+
+- Adopt DevKit 1.15.0 and first-party E-099
+  cognitive complexity checks, preserving existing analysis scope and limits.
+- Verify DevKit tag and artifact provenance in CI. Remove the abandoned
+  cognitive complexity engineering dependency.
+- `kariricode/exception` 3.x is accepted as well as 2.x (^2.0.3), so Composer
+  may install 3.0 when you update.
+- The `fail-closed` test group also covers `ValidationProcessor` and the Brazilian
+  and financial documents, and `composer security` runs it.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
+
+### Fixed
+
+- Composer requires `ext-mbstring`: the length rule calls it, so an installation without
+  it failed at run time.
+- `InMemoryRuleRegistry::aliases()` and `ValidationResult::failedFields()` return
+  strings for numeric names too; before, `'7'` came back as the integer 7. The
+  keys of `messages()` still follow PHP and become integers.
+
+### Documentation
+
+- The README opens with what the library is for, its use cases and its feature
+  families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
+  the rule map are not reported, and *Errors* names the class of each code.
+- SPEC-001 and SPEC-002 describe version 5.0.
+- Every public type has an example that runs.
+
+## [4.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [4.2.0] - 2026-12-18
 
 ### Added

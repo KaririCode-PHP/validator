@@ -23,15 +23,28 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  * ValidationResult.
  *
  * Preconditions: the input is an array of fields; anything else throws
- * UnsupportedInputException.
+ * UnsupportedInputException. Fields outside the rule map are not checked and
+ * stay in the output: copy the validated fields before writing them anywhere.
  *
  * Thread-safety: immutable.
  *
  * Side effects: none beyond the engine's observer.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\ValidatorEngine;
+ * use KaririCode\Validator\Integration\ValidationProcessor;
+ * use KaririCode\Validator\Exception\ValidationException;
  *
- *     $pipeline->addProcessor(new ValidationProcessor($engine, ['email' => ['required', 'email']]));
+ * $processor = new ValidationProcessor(new ValidatorEngine(), ['email' => ['required', 'email']]);
+ * assert($processor->process(['email' => 'ana@example.com']) === ['email' => 'ana@example.com']);
+ * try {
+ *     $processor->process(['email' => 'invalid']);
+ *     throw new LogicException('Expected validation failure.');
+ * } catch (ValidationException $failure) {
+ *     assert(!$failure->result->isValid());
+ * }
+ * ```
  *
  * References: kariricode/contract Processor and Validator; ADR-002.
  *
@@ -48,6 +61,19 @@ final readonly class ValidationProcessor implements Processor, Validator
         private ?string $group = null,
     ) {}
 
+    /**
+     * Provide the fail-closed Processor boundary for a pipeline.
+     *
+     * Preconditions: Input must be an array of fields. Invalid values throw ValidationException with
+     * the result, and other types throw UnsupportedInputException.
+     *
+     * Thread-safety: Depends on the engine registry and observer; the adapter itself is immutable.
+     *
+     * Side effects: Invokes engine validation and its optional observer; accepted input is returned
+     * unchanged.
+     *
+     * References: ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function process(mixed $input): mixed
     {
@@ -56,6 +82,18 @@ final readonly class ValidationProcessor implements Processor, Validator
         return $result->isValid() ? $input : throw ValidationException::failed($result);
     }
 
+    /**
+     * Return an ordinary validation result for a consumer of the Validator port.
+     *
+     * Preconditions: Input must be an array; an unsupported type throws. Invalid values are returned
+     * as failures, rather than converted into an exception.
+     *
+     * Thread-safety: Depends on the engine collaborators; the adapter itself is immutable.
+     *
+     * Side effects: Invokes engine validation and its optional observer.
+     *
+     * References: ADR-006; SPEC-001 §10.
+     */
     #[\Override]
     public function validate(mixed $input): ValidationResult
     {

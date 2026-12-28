@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
 use Closure;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
 use KaririCode\Validator\Contract\DeclaresParameters;
@@ -31,24 +32,33 @@ use KaririCode\Validator\Core\Rule\Logic\NullableRule;
  * maxErrorsPerField caps the errors per field. A field whose rules
  * include 'nullable' and whose value is null passes without running the
  * others. The observer receives a ValidationStartedEvent and a
- * ValidationCompletedEvent per call.
+ * ValidationCompletedEvent when a call returns a result.
  *
  * Preconditions: a rule definition is an alias, a ValidationRule, or a
  * list [alias or rule, parameters]; anything else is an
- * InvalidRuleException, as is an unknown alias, a missing parameter, or a
- * parameter name a rule that implements DeclaresParameters does not read.
+ * InvalidRuleException. Unknown aliases, missing parameters and parameter
+ * names a DeclaresParameters rule does not read also raise their specific
+ * configuration failures. Only the fields of the map are checked; any other
+ * field of the data is not reported.
  *
- * Thread-safety: immutable; the registry is read, never written.
+ * Thread-safety: the engine reads the registry during validation; configure
+ * its mutable registry before sharing, and use stateless rules and observer.
  *
- * Side effects: the observer is called twice per validation.
+ * Side effects: the optional observer receives a start event and, if
+ * validation completes normally, a completion event. Configuration or
+ * observer exceptions can prevent the completion event.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $result = (new ValidatorEngine())->validate(
- *         ['email' => 'ana@example.com', 'age' => 17],
- *         ['email' => ['required', 'email'], 'age' => ['integer', ['range', ['min' => 18]]]],
- *     );
- *     $result->messages(); // ['age' => ['The age must be at least 18.']]
+ * $result = (new ValidatorEngine())->validate(
+ *     ['email' => 'ana@example.com', 'age' => 17],
+ *     ['email' => ['required', 'email'], 'age' => ['integer', ['range', ['min' => 18]]]],
+ * );
+ * assert(!$result->isValid());
+ * assert($result->failedFields() === ['age']);
+ * ```
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
  *
@@ -77,6 +87,22 @@ final readonly class ValidatorEngine
     }
 
     /**
+     * Apply the configured rule map and collect validation errors in evaluation order.
+     *
+     * Preconditions: Rules are resolved before testing each field; the map contains a list of
+     * supported definitions per field. Invalid rule configuration throws a ValidatorException,
+     * rather than returning an ordinary failure. A null value with the nullable rule skips every
+     * rule for that field.
+     *
+     * Thread-safety: The registry must be configured before sharing; rules and observers must be
+     * safe for the intended scope.
+     *
+     * Side effects: The observer receives a start event and a completion event only when execution
+     * reaches those points; a configuration or observer exception can prevent completion. The engine
+     * does not modify input.
+     *
+     * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001 §5.
+     *
      * @param array<array-key, mixed> $data       the fields to validate
      * @param array<array-key, mixed> $fieldRules field path => list of rule definitions
      */
@@ -205,7 +231,7 @@ final readonly class ValidatorEngine
 
         foreach (array_keys($parameters) as $name) {
             if (!in_array(needle: $name, haystack: $known, strict: true)) {
-                throw InvalidRuleException::parameterNotTaken(field: $field, ruleName: $ruleName, known: $known);
+                throw UnknownRuleParameterException::parameterNotTaken(field: $field, ruleName: $ruleName, known: $known);
             }
         }
     }

@@ -1,7 +1,7 @@
-# SPEC-001: KaririCode\Validator 3.1 — The Engine
+# SPEC-001: KaririCode\Validator 5.0 — The Engine
 
-- **Version:** 3.1.0
-- **Standards:** KaririCode Specification V4.3.3; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
+- **Version:** 5.0.0
+- **Standards:** KaririCode Specification 4.11.0; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Error code block:** VAL 3200–3299 (ADR-004)
 
 ## 1. Purpose
@@ -13,7 +13,7 @@ The rules themselves are specified in SPEC-002.
 
 ## 2. Architecture
 
-```
+```text
 src/
 ├── Attribute/      Validate, ValidationGroup
 ├── Configuration/  ValidatorConfiguration
@@ -23,17 +23,17 @@ src/
 │   ├── Result/     ValidationResult, ValidationError, Violation
 │   └── Rule/       57 rules in Brazilian, Collection, Comparison, CrossField, Date, Financial, Logic, Numeric, String, Type
 ├── Event/          ValidationStartedEvent, ValidationCompletedEvent
-├── Exception/      ValidatorCode, the marker ValidatorException and four final exceptions
+├── Exception/      ValidatorCode, the marker ValidatorException and eleven final exceptions, one per code
 ├── Integration/    ValidationProcessor (kariricode/contract Processor and Validator)
 └── Provider/       ValidatorServiceProvider (kariricode/contract ServiceProvider)
 ```
 
-```
+```text
 validate(data, fieldRules, group)
   ├── ValidationStartedEvent ─► observer
   ├── for each field: RuleContext(data, field, group)
-  │     ├── definitions → [rule, parameters] (InvalidRuleException when malformed
-  │     │     or when a parameter name is not one the rule declares)
+  │     ├── definitions → [rule, parameters] (InvalidRuleException when malformed,
+  │     │     UnknownRuleParameterException for a name the rule does not declare)
   │     ├── value = DataPath(data, field); null and 'nullable' → skip
   │     └── for each rule: validate(value, context + parameters)
   │           └── false → violation() → MessageResolver → ValidationError
@@ -87,7 +87,7 @@ is a list of definitions:
 | `[alias or rule]` | the same |
 | `[alias or rule, parameters]` | with parameters, a map of names to values |
 
-Anything else throws `InvalidRuleException::invalidDefinition`
+Anything else throws the named constructor of `InvalidRuleException`
 (VAL_3203); an unknown alias throws VAL_3202. When the rule implements
 `DeclaresParameters`, each parameter name is checked against
 `parameterNames()` while the field's definitions are resolved, before
@@ -117,6 +117,10 @@ Invariants:
 | INV-008 | A field whose rules include `nullable` and whose value is null runs no rule. |
 | INV-009 | Results are immutable. |
 
+Failure field names and registry alias lists are strings, including
+canonical numeric names. The message map follows PHP array-key coercion
+for canonical numeric string names; `failedFields()` returns string names.
+
 Messages: the resolver receives the violation's code and message and
 the parameters plus `field`. `DefaultMessageResolver` uses the locale
 asked for, else the configured one, then `en`, then the fallback;
@@ -142,29 +146,27 @@ group is in every group). Cross-field rules see the properties with
 | `maxErrorsPerField` | 0 (no limit) | ≥ 0 |
 | `customMessages` | `[]` | locale ⇒ (error code ⇒ message), strings |
 
-Violations throw `ConfigurationException::invalidSetting` (VAL_3220).
+Violations throw a named constructor of `ConfigurationException` (VAL_3220).
 
 ## 9. Exceptions
 
 | Code | Class | Family | Named constructors |
 |---|---|---|---|
-| 3201 | InvalidRuleException | Configuration | duplicateAlias |
-| 3202 | InvalidRuleException | Configuration | unknownAlias |
+| 3201 | DuplicateRuleAliasException | Configuration | duplicateAlias |
+| 3202 | UnknownRuleAliasException | Configuration | unknownAlias |
 | 3203 | InvalidRuleException | Configuration | rulesNotAList, ruleMalformed, ruleNameMissing, ruleParametersNotAMap, emptyAlias, compositeWithoutRules |
-| 3204 | InvalidRuleException | Configuration | missingParameter, missingBounds |
-| 3205 | InvalidRuleException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotAnArray, parameterBelowMinimum, schemesInvalid, keyInvalid, choicesEmpty, ipVersionInvalid, typeNameUnknown, patternEmpty, patternInvalid, affixEmpty, classUnknown, dateBoundInvalid |
-| 3206 | InvalidRuleException | Configuration | namedArguments |
-| 3207 | InvalidRuleException | Configuration | parameterNotTaken |
+| 3204 | MissingRuleParameterException | Configuration | missingParameter, missingBounds |
+| 3205 | InvalidRuleParameterException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotAnArray, parameterBelowMinimum, schemesInvalid, keyInvalid, choicesEmpty, ipVersionInvalid, typeNameUnknown, patternEmpty, patternInvalid, affixEmpty, classUnknown, dateBoundInvalid |
+| 3206 | NamedAttributeArgumentsException | Configuration | namedArguments |
+| 3207 | UnknownRuleParameterException | Configuration | parameterNotTaken |
 | 3220 | ConfigurationException | Configuration | defaultLocaleEmpty, maxErrorsPerFieldNegative, customMessagesMalformed |
-| 3221 | ConfigurationException | Configuration | invalidBinding |
+| 3221 | InvalidBindingException | Configuration | invalidBinding |
 | 3230 | ValidationException | Validation | failed (carries the result) |
 | 3240 | UnsupportedInputException | Validation | notAnArray |
 
 Each named constructor states one rule; messages name fields, rules,
-parameters, settings and types, never values. `invalidDefinition()`,
-`invalidParameter()`, `noRules()`, `unknownParameter()` and
-`invalidSetting()`, which take a text or repeat the name given, are
-deprecated until 5.0.0. A handler reads the typed properties: `$field`,
+parameters, settings and types, never values. The constructors are private
+(ADR-011). A handler reads the typed properties: `$field`,
 `$parameter`, `$minimum`, `$givenType`, `$format`, `$alias`, `$ruleName`,
 `$ruleClass`, `$known`, `$attribute`, `$names`, `$setting`, `$serviceId`,
 `$resolvedType` (ADR-010).
@@ -201,12 +203,12 @@ deprecated until 5.0.0. A handler reads the typed properties: `$field`,
 | src/Contract | 5 |
 | src/Core | 11 |
 | src/Event | 2 |
-| src/Exception | 6 |
+| src/Exception | 13 |
 | src/Integration | 1 |
 | src/Provider | 1 |
 | src/Core/Result | 3 |
 | src/Core/Rule | 57 |
 | tests/Unit | 14 |
 | tests/Integration | 1 |
-| tests/Conformance | 2 |
-| tests/Support | 5 |
+| tests/Conformance | 6 |
+| tests/Support | 7 |

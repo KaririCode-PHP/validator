@@ -1,6 +1,6 @@
-# SPEC-002: KaririCode\Validator 3.1 — Rule Reference
+# SPEC-002: KaririCode\Validator 5.0 — Rule Reference
 
-- **Version:** 3.1.0
+- **Version:** 5.0.0
 - **Rules:** 57; 52 registered by alias in `InMemoryRuleRegistry::withDefaults()`, 5 built in code
 
 Every rule returns false for value types it does not handle and reads
@@ -67,9 +67,10 @@ integers.
 
 The value is a string in `format` (default `Y-m-d`) or a
 `DateTimeInterface`. Parsing zeroes the fields the format does not name
-and rejects dates PHP would roll over (`Core\DateValue`). Bounds are
-strings in the same format or `DateTimeInterface` objects; anything else
-throws VAL_3205. Dates compare as instants.
+and rejects dates PHP would roll over and strings with a null byte
+(`Core\DateValue`). Bounds are strings in the same format or
+`DateTimeInterface` objects; anything else throws VAL_3205. Dates compare
+as instants.
 
 | Alias | Parameters | Passes | Code |
 |---|---|---|---|

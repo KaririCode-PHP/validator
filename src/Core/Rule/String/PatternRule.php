@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\String;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: PatternRule ────────────────────────────────────────────────
@@ -27,8 +27,15 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\String\PatternRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     ['code' => [['pattern', ['pattern' => '/\A[A-Z]{3}-\d{4}\z/']]]]
+ * $rule = new PatternRule();
+ * $context = new RuleContext(parameters: ['pattern' => '/\A[A-Z]{3}-\d{4}\z/']);
+ * assert($rule->validate('ABC-1234', $context));
+ * assert(!$rule->validate('ABC-1234!', $context));
+ * ```
  *
  * References: PHP PCRE; SPEC-002 §2.
  *
@@ -42,7 +49,7 @@ final readonly class PatternRule implements ValidationRule, DeclaresParameters
         $pattern = $context->stringParameter('pattern');
 
         if ($pattern === '') {
-            throw InvalidRuleException::patternEmpty($context->field);
+            throw InvalidRuleParameterException::patternEmpty($context->field);
         }
 
         if (!is_string($value)) {
@@ -52,7 +59,7 @@ final readonly class PatternRule implements ValidationRule, DeclaresParameters
         $matched = @preg_match($pattern, $value);
 
         if ($matched === false && preg_last_error() === PREG_INTERNAL_ERROR) {
-            throw InvalidRuleException::patternInvalid($context->field);
+            throw InvalidRuleParameterException::patternInvalid($context->field);
         }
 
         return $matched === 1;

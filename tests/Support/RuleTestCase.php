@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Support;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\MessageCatalog;
 use KaririCode\Validator\Core\RuleContext;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
 use PHPUnit\Framework\TestCase;
 
@@ -57,7 +58,7 @@ abstract class RuleTestCase extends TestCase
     {
         try {
             $rule->validate($value, self::context($parameters));
-        } catch (InvalidRuleException $exception) {
+        } catch (MissingRuleParameterException|InvalidRuleParameterException $exception) {
             self::assertSame($code, $exception->errorCode);
             self::assertStringContainsString('"field"', $exception->getMessage());
 

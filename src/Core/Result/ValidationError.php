@@ -25,11 +25,13 @@ use KaririCode\Contract\Result\ValidationError as ValidationErrorContract;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Result\ValidationError;
  *
- *     $error->field;     // 'email'
- *     $error->errorCode; // 'string.email'
- *     $error->code;      // 'string.email', the contract's name for it
- *     $error->message;   // 'The email must be a valid email address.'
+ * $error = new ValidationError(field: 'email', errorCode: 'string.email', message: 'The email must be a valid email address.');
+ * assert($error->field === 'email');
+ * assert($error->code === 'string.email');
+ * ```
  *
  * References: ADR-002; SPEC-001 §6; kariricode/contract ADR-010.
  *

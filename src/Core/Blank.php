@@ -21,9 +21,12 @@ namespace KaririCode\Validator\Core;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Blank;
  *
- *     Blank::is('   '); // true
- *     Blank::is(0);     // false
+ * assert(Blank::is('   '));
+ * assert(!Blank::is(0));
+ * ```
  *
  * References: SPEC-002 §1.
  *

@@ -24,8 +24,13 @@ namespace KaririCode\Validator\Core\Result;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Result\Violation;
  *
- *     return new Violation(code: 'string.length_min', message: 'The {field} must be at least {min} characters.');
+ * $violation = new Violation(code: 'string.length_min', message: 'The {field} must be at least {min} characters.');
+ * assert($violation->code === 'string.length_min');
+ * assert(str_contains($violation->message, '{min}'));
+ * ```
  *
  * References: ADR-005; SPEC-001 §6.
  *

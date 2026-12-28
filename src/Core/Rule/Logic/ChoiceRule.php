@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Logic;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: ChoiceRule ─────────────────────────────────────────────────
@@ -40,7 +40,7 @@ final readonly class ChoiceRule implements ValidationRule, DeclaresParameters
         $choices = $context->arrayParameter('choices');
 
         if ($choices === []) {
-            throw InvalidRuleException::choicesEmpty($context->field);
+            throw InvalidRuleParameterException::choicesEmpty($context->field);
         }
 
         return in_array(needle: $value, haystack: $choices, strict: true);

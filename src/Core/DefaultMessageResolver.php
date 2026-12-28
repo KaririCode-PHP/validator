@@ -17,7 +17,7 @@ use KaririCode\Validator\Contract\MessageResolver;
  * the English one, then to the fallback the rule reported, and fills the
  * {placeholders}: strings and numbers as written, booleans as true and
  * false, lists of scalars joined with commas, dates as Y-m-d (with the
- * time when it is not midnight). Values of other types leave their
+ * time when it is not midnight), and null as an empty string. Values of other types leave their
  * placeholder untouched.
  *
  * Preconditions: messages map locales to maps of error codes to strings.
@@ -27,8 +27,12 @@ use KaririCode\Validator\Contract\MessageResolver;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\DefaultMessageResolver;
  *
- *     $resolver = (new DefaultMessageResolver('pt_BR'))->withMessages('pt_BR', ['custom.even' => 'O campo {field} deve ser par.']);
+ * $resolver = (new DefaultMessageResolver('pt_BR'))->withMessages('pt_BR', ['custom.even' => 'O campo {field} deve ser par.']);
+ * assert($resolver->resolve('custom.even', '', ['field' => 'n']) === 'O campo n deve ser par.');
+ * ```
  *
  * References: ADR-005.
  *
@@ -44,6 +48,17 @@ final readonly class DefaultMessageResolver implements MessageResolver
         public array $messages = MessageCatalog::MESSAGES,
     ) {}
 
+    /**
+     * Create a resolver with the configured locale and custom message overrides.
+     *
+     * Preconditions: Configuration has validated its locale and message-map shape.
+     *
+     * Thread-safety: The returned resolver is immutable.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-005; SPEC-001 §8.
+     */
     public static function fromConfiguration(ValidatorConfiguration $configuration): self
     {
         $resolver = new self($configuration->defaultLocale);
@@ -56,6 +71,17 @@ final readonly class DefaultMessageResolver implements MessageResolver
     }
 
     /**
+     * Create an independent resolver with locale-specific error-code overrides.
+     *
+     * Preconditions: Messages map error codes to strings; matching codes for that locale are
+     * replaced, and other locales and codes are retained.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none; the original catalog stays intact.
+     *
+     * References: ADR-005; SPEC-001 §6.
+     *
      * @param array<string, string> $messages error code => message
      */
     public function withMessages(string $locale, array $messages): self
@@ -66,6 +92,12 @@ final readonly class DefaultMessageResolver implements MessageResolver
         return new self($this->locale, $catalog);
     }
 
+    /**
+     * Try the requested or configured locale, then English, then the rule fallback.
+     *
+     * {@inheritDoc}
+     * References: ADR-005; SPEC-001 §6.
+     */
     #[\Override]
     public function resolve(string $errorCode, string $fallback, array $parameters = [], ?string $locale = null): string
     {

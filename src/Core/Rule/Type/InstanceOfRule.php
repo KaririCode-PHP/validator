@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\Type;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: InstanceOfRule ─────────────────────────────────────────────
@@ -41,7 +41,7 @@ final readonly class InstanceOfRule implements ValidationRule, DeclaresParameter
         $class = $context->stringParameter('class');
 
         if (!class_exists($class) && !interface_exists($class) && !enum_exists($class)) {
-            throw InvalidRuleException::classUnknown($context->field);
+            throw InvalidRuleParameterException::classUnknown($context->field);
         }
 
         return $value instanceof $class;

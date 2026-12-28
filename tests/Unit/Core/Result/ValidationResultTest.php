@@ -74,6 +74,20 @@ final class ValidationResultTest extends TestCase
     }
 
     #[Test]
+    public function messageMapPreservesPhpArrayKeysAndFailedFieldsPreserveStrings(): void
+    {
+        $first = new ValidationError('3', 'first', 'First.');
+        $second = new ValidationError('03', 'second', 'Second.');
+        $again = new ValidationError('3', 'again', 'Again.');
+        $negative = new ValidationError('-2', 'negative', 'Negative.');
+        $result = new ValidationResult($first, $second, $again, $negative);
+
+        self::assertSame(['3', '03', '-2'], $result->failedFields());
+        self::assertSame([3 => ['First.', 'Again.'], '03' => ['Second.'], -2 => ['Negative.']], $result->messages());
+        self::assertSame([$first, $again], $result->errorsFor('3'));
+    }
+
+    #[Test]
     public function errorsAreQueriedByField(): void
     {
         $email = new ValidationError('email', 'string.email', 'Bad email.', ['field' => 'email']);

@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
+use KaririCode\Validator\Exception\NamedAttributeArgumentsException;
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
+use KaririCode\Validator\Exception\MissingRuleParameterException;
+use KaririCode\Validator\Exception\UnknownRuleAliasException;
+use KaririCode\Validator\Exception\DuplicateRuleAliasException;
 use DateTimeImmutable;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
 use KaririCode\Validator\Core\DefaultMessageResolver;
@@ -39,7 +45,7 @@ final class MessagesTest extends TestCase
             foreach ($parameterSets as $parameters) {
                 try {
                     $violation = $registry->resolve($alias)->violation(new RuleContext(field: 'f', parameters: $parameters));
-                } catch (InvalidRuleException) {
+                } catch (InvalidRuleException|MissingRuleParameterException|InvalidRuleParameterException|UnknownRuleParameterException|DuplicateRuleAliasException|UnknownRuleAliasException|NamedAttributeArgumentsException) {
                     continue;
                 }
 

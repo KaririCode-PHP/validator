@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\String;
 
+use KaririCode\Validator\Exception\MissingRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: LengthRule ─────────────────────────────────────────────────
@@ -26,8 +26,15 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\String\LengthRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     ['password' => [['length', ['min' => 12]]], 'name' => [['length', ['min' => 2, 'max' => 100]]]]
+ * $rule = new LengthRule();
+ * $context = new RuleContext(parameters: ['min' => 2, 'max' => 4]);
+ * assert($rule->validate('ana', $context));
+ * assert(!$rule->validate('a', $context));
+ * ```
  *
  * References: SPEC-002 §2.
  *
@@ -72,7 +79,7 @@ final readonly class LengthRule implements ValidationRule, DeclaresParameters
         $max = $context->hasParameter('max') ? $context->intParameter('max') : null;
 
         if ($min === null && $max === null) {
-            throw InvalidRuleException::missingBounds($context->field);
+            throw MissingRuleParameterException::missingBounds($context->field);
         }
 
         return [$min, $max];

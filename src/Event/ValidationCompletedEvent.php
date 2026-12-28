@@ -22,12 +22,21 @@ use KaririCode\Validator\Core\Result\ValidationResult;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Event\ValidationCompletedEvent;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $observer = static function (object $event) use ($metrics): void {
- *         if ($event instanceof ValidationCompletedEvent) {
- *             $metrics->observe('validation_ms', $event->durationMs);
- *         }
- *     };
+ * $completed = null;
+ * $engine = new ValidatorEngine(observer: static function (object $event) use (&$completed): void {
+ *     if ($event instanceof ValidationCompletedEvent) {
+ *         $completed = $event;
+ *     }
+ * });
+ * $engine->validate(['email' => 'invalid'], ['email' => ['email']]);
+ * assert($completed instanceof ValidationCompletedEvent);
+ * assert(!$completed->result->isValid());
+ * assert($completed->durationMs >= 0);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

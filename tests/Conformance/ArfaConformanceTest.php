@@ -40,7 +40,7 @@ final class ArfaConformanceTest extends TestCase
     private const array FAMILIES = [Validation::class, NotFound::class, Configuration::class, Protocol::class, ContainerFailure::class, Runtime::class];
 
     /** The concrete exceptions of the package, each built by named constructors only. */
-    private const array EXCEPTIONS = ['ConfigurationException', 'InvalidRuleException', 'UnsupportedInputException', 'ValidationException'];
+    private const array EXCEPTIONS = ['ConfigurationException', 'DuplicateRuleAliasException', 'InvalidBindingException', 'InvalidRuleException', 'InvalidRuleParameterException', 'MissingRuleParameterException', 'NamedAttributeArgumentsException', 'UnknownRuleAliasException', 'UnknownRuleParameterException', 'UnsupportedInputException', 'ValidationException'];
 
     /**
      * Accepted deviation: the objects kariricode/contract's Inspection
@@ -119,6 +119,9 @@ final class ArfaConformanceTest extends TestCase
             }
 
             self::assertDoesNotMatchRegularExpression('/@(package|author|license)\b/', $code, $relative);
+            if (str_contains($doc, '@api')) {
+                self::assertStringContainsString('```php', $doc, $relative . ': executable API example');
+            }
         }
     }
 
@@ -429,15 +432,15 @@ final class ArfaConformanceTest extends TestCase
         $composer = self::composer();
 
         self::assertSame(
-            ['arfa' => ['version' => '1.3', 'level' => 1], 'asvs' => ['version' => '5.0', 'level' => 2], 'spec' => '4.8.1', 'error-code-range' => 'VAL 3200–3299', 'providers' => [\KaririCode\Validator\Provider\ValidatorServiceProvider::class]],
+            ['arfa' => ['version' => '1.3', 'level' => 1], 'asvs' => ['version' => '5.0', 'level' => 2], 'spec' => '4.11.0', 'error-code-range' => 'VAL 3200–3299', 'providers' => [\KaririCode\Validator\Provider\ValidatorServiceProvider::class]],
             self::at($composer, 'extra', 'kariricode'),
             'Spec V4.3.3 E-044 and gate G4',
         );
 
-        // Spec V4.3.3 §31: PHP and the integrator packages only;
+        // Spec V4.3.3 §31: PHP, its extensions and the integrator packages only;
         // kariricode/property-inspector is a suggestion (ADR-003).
         self::assertSame(
-            ['php' => '^8.4', 'kariricode/contract' => '^2.13', 'kariricode/exception' => '^2.0.3'],
+            ['php' => '^8.4', 'ext-mbstring' => '*', 'kariricode/contract' => '^2.13', 'kariricode/exception' => '^2.0.3 || ^3.0'],
             self::at($composer, 'require'),
         );
         self::assertSame(['kariricode/property-inspector'], array_keys((array) self::at($composer, 'suggest')));
@@ -559,7 +562,7 @@ final class ArfaConformanceTest extends TestCase
     public function documentationFollowsTheCanonicalLayout(): void
     {
         $adrs = self::glob('/docs/adr/ADR-*.md');
-        self::assertCount(10, $adrs);
+        self::assertCount(11, $adrs);
 
         foreach ($adrs as $path) {
             $adr = (string) file_get_contents($path);

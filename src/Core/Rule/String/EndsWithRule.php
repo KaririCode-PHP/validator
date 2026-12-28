@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Core\Rule\String;
 
+use KaririCode\Validator\Exception\InvalidRuleParameterException;
 use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Core\Result\Violation;
 
 // ── Rule: EndsWithRule ───────────────────────────────────────────────
@@ -15,6 +15,7 @@ use KaririCode\Validator\Core\Result\Violation;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
+ * Checks whether a string ends with the configured suffix.
  * Compares bytes, so the check is case-sensitive.
  *
  * Preconditions: 'suffix' is a non-empty string.
@@ -51,7 +52,7 @@ final readonly class EndsWithRule implements ValidationRule, DeclaresParameters
     {
         $affix = $context->stringParameter($name);
 
-        return $affix !== '' ? $affix : throw InvalidRuleException::affixEmpty(field: $context->field, parameter: $name);
+        return $affix !== '' ? $affix : throw InvalidRuleParameterException::affixEmpty(field: $context->field, parameter: $name);
     }
 
     #[\Override]

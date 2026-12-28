@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
+use KaririCode\Validator\Exception\NamedAttributeArgumentsException;
 use KaririCode\Validator\Attribute\Validate;
 use KaririCode\Validator\Attribute\ValidationGroup;
 use KaririCode\Validator\Core\AttributeRules;
 use KaririCode\Validator\Core\AttributeValidator;
 use KaririCode\Validator\Core\ValidatorEngine;
-use KaririCode\Validator\Exception\InvalidRuleException;
 use KaririCode\Validator\Exception\ValidatorCode;
 use KaririCode\Validator\Tests\Support\ReflectionInspector;
 use KaririCode\Validator\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -85,12 +87,13 @@ final class AttributeValidatorTest extends TestCase
             public string $password = 'ab';
         };
 
-        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'password', ruleName: 'length', known: ['min', 'max']));
+        $this->expectExceptionObject(UnknownRuleParameterException::parameterNotTaken(field: 'password', ruleName: 'length', known: ['min', 'max']));
 
         (new AttributeValidator(new ValidatorEngine(), new ReflectionInspector()))->validate($account);
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function validateTakesPositionalRulesOnly(): void
     {
         self::assertSame(['required', ['length', ['min' => 1]]], (new Validate('required', ['length', ['min' => 1]]))->rules);
@@ -100,7 +103,7 @@ final class AttributeValidatorTest extends TestCase
         try {
             new Validate('required', mode: 'strict', level: 'high');
             self::fail('Named arguments were accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (NamedAttributeArgumentsException $exception) {
             self::assertSame(ValidatorCode::NamedAttributeArguments, $exception->errorCode);
             self::assertSame("[VAL_3206] #[Validate] takes no named arguments (mode, level); pass parameters as ['alias', ['parameter' => value]].", $exception->getMessage());
         }

@@ -24,8 +24,17 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\Rule\Logic\AtLeastOneOfRule;
+ * use KaririCode\Validator\Core\Rule\Logic\CallbackRule;
+ * use KaririCode\Validator\Core\Rule\String\EmailRule;
+ * use KaririCode\Validator\Core\RuleContext;
  *
- *     $registry->register('cpf_or_cnpj', new AtLeastOneOfRule(new CpfRule(), new CnpjRule()));
+ * $rule = new AtLeastOneOfRule(new EmailRule(), new CallbackRule(static fn(mixed $v): bool => $v === 'anonymous'));
+ * assert($rule->validate('anonymous', new RuleContext()));
+ * assert($rule->validate('ana@example.com', new RuleContext()));
+ * assert(!$rule->validate('invalid', new RuleContext()));
+ * ```
  *
  * References: SPEC-002 §1.
  *

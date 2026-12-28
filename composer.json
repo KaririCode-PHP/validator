@@ -29,8 +29,9 @@
     },
     "require": {
         "php": "^8.4",
+        "ext-mbstring": "*",
         "kariricode/contract": "^2.13",
-        "kariricode/exception": "^2.0.3"
+        "kariricode/exception": "^2.0.3 || ^3.0"
     },
     "suggest": {
         "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector that AttributeValidator reads #[Validate] attributes with (^4.0)"
@@ -63,7 +64,8 @@
             "@composer audit --locked",
             "@composer audit --locked --working-dir=.kcode",
             "kcode secret:scan",
-            "kcode secret:scan --self-test"
+            "kcode secret:scan --self-test",
+            "kcode test --group=fail-closed"
         ],
         "sbom": "kcode sbom sbom.cdx.json",
         "cs-check": "kcode cs:fix --check",
@@ -93,14 +95,14 @@
                 "version": "5.0",
                 "level": 2
             },
-            "spec": "4.8.1",
+            "spec": "4.11.0",
             "error-code-range": "VAL 3200–3299",
             "providers": [
                 "KaririCode\\Validator\\Provider\\ValidatorServiceProvider"
             ]
         },
         "branch-alias": {
-            "dev-main": "4.x-dev"
+            "dev-main": "5.x-dev"
         }
     }
 }

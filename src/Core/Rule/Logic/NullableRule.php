@@ -26,8 +26,14 @@ use KaririCode\Validator\Core\Result\Violation;
  * Side effects: none.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     ['middle_name' => ['nullable', ['length', ['max' => 100]]]]
+ * $engine = new ValidatorEngine();
+ * $rules = ['middle_name' => ['nullable', ['length', ['min' => 2]]]];
+ * assert($engine->validate(['middle_name' => null], $rules)->isValid());
+ * assert(!$engine->validate(['middle_name' => 'a'], $rules)->isValid());
+ * ```
  *
  * References: SPEC-002 §1.
  *

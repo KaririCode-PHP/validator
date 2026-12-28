@@ -27,10 +27,17 @@ use KaririCode\Validator\Attribute\ValidationGroup;
  * Side effects: handleAttribute() records what it receives.
  *
  * Example:
+ * ```php
+ * use KaririCode\Validator\Core\AttributeRules;
+ * use KaririCode\Validator\Attribute\Validate;
+ * use KaririCode\Validator\Core\ValidatorEngine;
  *
- *     $rules = new AttributeRules();
- *     $inspector->inspect(object: $dto, attributeClass: Validate::class, handler: $rules);
- *     $engine->validate($rules->values(null), $rules->fieldRules(null));
+ * $rules = new AttributeRules();
+ * $rules->handleAttribute(propertyName: 'email', attribute: new Validate('required', 'email'), value: 'invalid');
+ * assert($rules->values(null) === ['email' => 'invalid']);
+ * $result = (new ValidatorEngine())->validate($rules->values(null), $rules->fieldRules(null));
+ * assert(!$result->isValid());
+ * ```
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
  *
@@ -47,6 +54,17 @@ final class AttributeRules implements PropertyAttributeHandler
     /** @var array<string, list<string>> */
     private array $groups = [];
 
+    /**
+     * Collect group membership and append the repeatable validation rules in inspection order.
+     *
+     * Preconditions: Use one collector per inspected object. Other attribute types are ignored.
+     *
+     * Thread-safety: Mutable during a single inspection; do not share collectors.
+     *
+     * Side effects: Records group membership, rules and the first reported value for a property.
+     *
+     * References: ADR-003; SPEC-001 §7.
+     */
     #[\Override]
     public function handleAttribute(string $propertyName, object $attribute, mixed $value): void
     {

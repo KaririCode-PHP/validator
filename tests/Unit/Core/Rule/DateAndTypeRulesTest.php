@@ -20,6 +20,7 @@ use KaririCode\Validator\Core\Rule\Type\TypeRule;
 use KaririCode\Validator\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use stdClass;
 
@@ -100,6 +101,30 @@ final class DateAndTypeRulesTest extends RuleTestCase
         self::assertRule($expected, $rule, $value, $parameters);
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function datesWithNullBytes(): iterable
+    {
+        yield 'a null byte alone' => ["\0"];
+        yield 'a null byte before a date' => ["\0" . '2024-01-01'];
+        yield 'a null byte inside a date' => ['2024-' . "\0" . '01-01'];
+        yield 'a null byte after a date' => ['2024-01-01' . "\0"];
+    }
+
+    #[Test]
+    #[DataProvider('datesWithNullBytes')]
+    #[Group('fail-closed')]
+    public function aDateWithANullByteIsRejected(string $value): void
+    {
+        self::assertNull(DateValue::parse($value, 'Y-m-d'));
+        self::assertNull(DateValue::of($value, 'Y-m-d'));
+        self::assertRule(false, new DateFormatRule(), $value);
+        self::assertRule(false, new DateBeforeRule(), $value, ['before' => '2025-01-01']);
+        self::assertRule(false, new DateAfterRule(), $value, ['after' => '2023-01-01']);
+        self::assertRule(false, new DateBetweenRule(), $value, ['after' => '2023-01-01', 'before' => '2025-01-01']);
+    }
+
     #[Test]
     public function datesCompareAsInstants(): void
     {
@@ -132,6 +157,7 @@ final class DateAndTypeRulesTest extends RuleTestCase
     {
         yield 'date_before without before' => [ValidatorCode::MissingRuleParameter, new DateBeforeRule(), []];
         yield 'date_before with a word' => [ValidatorCode::InvalidRuleParameter, new DateBeforeRule(), ['before' => 'tomorrow']];
+        yield 'date_before with a null byte' => [ValidatorCode::InvalidRuleParameter, new DateBeforeRule(), ['before' => '2024-01-01' . "\0"]];
         yield 'date_after with a timestamp' => [ValidatorCode::InvalidRuleParameter, new DateAfterRule(), ['after' => 1704067200]];
         yield 'date_between without after' => [ValidatorCode::MissingRuleParameter, new DateBetweenRule(), ['before' => '2024-01-01']];
         yield 'date_between without before' => [ValidatorCode::MissingRuleParameter, new DateBetweenRule(), ['after' => '2024-01-01']];
@@ -147,6 +173,7 @@ final class DateAndTypeRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(ValidatorCode $code, ValidationRule $rule, array $parameters): void
     {
         self::assertRefused($code, $rule, $parameters, 12);
@@ -158,7 +185,7 @@ final class DateAndTypeRulesTest extends RuleTestCase
         try {
             (new DateAfterRule())->validate('2024-01-02', self::context(['after' => 'tomorrow']));
             self::fail('An invalid bound was accepted.');
-        } catch (\KaririCode\Validator\Exception\InvalidRuleException $exception) {
+        } catch (\KaririCode\Validator\Exception\InvalidRuleParameterException $exception) {
             self::assertStringEndsWith('must be a date in the format "Y-m-d" or a DateTimeInterface.', $exception->getMessage());
         }
     }

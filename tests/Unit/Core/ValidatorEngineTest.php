@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace KaririCode\Validator\Tests\Unit\Core;
 
+use KaririCode\Validator\Exception\UnknownRuleParameterException;
+use KaririCode\Validator\Exception\UnknownRuleAliasException;
+use KaririCode\Validator\Exception\DuplicateRuleAliasException;
 use ArrayObject;
 use KaririCode\Validator\Configuration\ValidatorConfiguration;
 use KaririCode\Validator\Contract\DeclaresParameters;
@@ -23,6 +26,9 @@ use KaririCode\Validator\Core\Rule\String\EmailRule;
 use KaririCode\Validator\Core\Rule\String\LengthRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -85,6 +91,7 @@ final class ValidatorEngineTest extends TestCase
 
     #[Test]
     #[DataProvider('invalidDefinitions')]
+    #[Group('fail-closed')]
     public function malformedDefinitionsAreRefused(mixed $rules, string $reason): void
     {
         try {
@@ -109,14 +116,16 @@ final class ValidatorEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function anUnknownAliasIsRefused(): void
     {
-        $this->expectExceptionObject(InvalidRuleException::unknownAlias('emial'));
+        $this->expectExceptionObject(UnknownRuleAliasException::unknownAlias('emial'));
 
         (new ValidatorEngine())->validate(['email' => 'x'], ['email' => [['emial', []]]]);
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aParameterTheRuleDoesNotReadIsRefusedBeforeTheFieldIsRead(): void
     {
         $engine = new ValidatorEngine();
@@ -124,7 +133,7 @@ final class ValidatorEngineTest extends TestCase
         try {
             $engine->validate([], ['password' => [['length', ['minimum' => 12, 'max' => 64]]]]);
             self::fail('A misspelled parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame(ValidatorCode::UnknownRuleParameter, $exception->errorCode);
             self::assertSame('[VAL_3207] The rule "length" on field "password" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
@@ -132,18 +141,18 @@ final class ValidatorEngineTest extends TestCase
         try {
             $engine->validate(['feed' => 'ftp://example.com/feed.xml'], ['feed' => [['url', ['scheme' => ['ftp']]]]]);
             self::fail('A misspelled parameter was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame('[VAL_3207] The rule "url" on field "feed" was given a parameter it does not take; it takes "schemes".', $exception->getMessage());
         }
 
         try {
             $engine->validate(['code' => 'x'], ['code' => [[new LengthRule(), ['min' => 1, 'maxx' => 3]]]]);
             self::fail('A misspelled parameter of a rule instance was accepted.');
-        } catch (InvalidRuleException $exception) {
+        } catch (UnknownRuleParameterException $exception) {
             self::assertSame('[VAL_3207] The rule "KaririCode\\\\Validator\\\\Core\\\\Rule\\\\String\\\\LengthRule" on field "code" was given a parameter it does not take; it takes "min", "max".', $exception->getMessage());
         }
 
-        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'email', ruleName: 'email', known: []));
+        $this->expectExceptionObject(UnknownRuleParameterException::parameterNotTaken(field: 'email', ruleName: 'email', known: []));
         $engine->validate(['email' => 'ana@example.com'], ['email' => [['email', ['strict' => true]]]]);
     }
 
@@ -170,7 +179,7 @@ final class ValidatorEngineTest extends TestCase
 
         self::assertSame(['qty' => ['The qty must be a multiple of 5.']], $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['of' => 5]]]])->messages());
 
-        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'qty', ruleName: get_debug_type($multiple), known: ['of']));
+        $this->expectExceptionObject(UnknownRuleParameterException::parameterNotTaken(field: 'qty', ruleName: get_debug_type($multiple), known: ['of']));
         $engine->validate(['qty' => 7], ['qty' => [[$multiple, ['factor' => 5]]]]);
     }
 
@@ -274,6 +283,52 @@ final class ValidatorEngineTest extends TestCase
     }
 
     #[Test]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function theCompletionEventConvertsElapsedNanosecondsToMilliseconds(): void
+    {
+        require __DIR__ . '/../../Support/hrtime-probe.php';
+
+        /** @var ArrayObject<int, object> $events */
+        $events = new ArrayObject();
+        $engine = new ValidatorEngine(observer: static function (object $event) use ($events): void {
+            $events->append($event);
+        });
+
+        $result = $engine->validate(['email' => 'invalid'], ['email' => ['email']]);
+        self::assertCount(2, $events);
+        $completed = $events[1];
+        self::assertInstanceOf(ValidationCompletedEvent::class, $completed);
+        self::assertSame($result, $completed->result);
+        self::assertSame(123.456789, $completed->durationMs);
+    }
+
+    #[Test]
+    public function numericAliasesRemainStringsInRegistrationOrder(): void
+    {
+        $registry = new InMemoryRuleRegistry();
+        $rule = new EmailRule();
+        foreach (['123', '001', '-2', '0', 'mail'] as $alias) {
+            $registry->register($alias, $rule);
+            self::assertSame($rule, $registry->resolve($alias));
+            self::assertTrue($registry->has($alias));
+        }
+
+        self::assertSame(['123', '001', '-2', '0', 'mail'], $registry->aliases());
+    }
+
+    #[Test]
+    public function numericFieldNamesRemainStringsInTheFailureList(): void
+    {
+        $result = (new ValidatorEngine())->validate([3 => '', '03' => ''], [3 => ['required'], '03' => ['required']]);
+
+        self::assertSame(['3', '03'], $result->failedFields());
+        self::assertSame('3', $result->errors[0]->field);
+        self::assertSame('03', $result->errors[1]->field);
+        self::assertSame([3, '03'], array_keys($result->messages()));
+    }
+
+    #[Test]
     public function theRegistryKeepsRulesByAlias(): void
     {
         $registry = new InMemoryRuleRegistry();
@@ -293,7 +348,7 @@ final class ValidatorEngineTest extends TestCase
             try {
                 $call();
                 self::fail($message);
-            } catch (InvalidRuleException $exception) {
+            } catch (DuplicateRuleAliasException|UnknownRuleAliasException|InvalidRuleException $exception) {
                 self::assertSame($code, $exception->errorCode);
                 self::assertStringEndsWith($message, $exception->getMessage());
             }
