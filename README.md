@@ -447,9 +447,12 @@ performance and serialized formats are not part of the promise.
   return a numeric name as a string: `'7'`, no longer `7`.
 - A date with a null byte fails its rule; before, PHP's `ValueError` reached
   the caller.
-- Composer now requires `ext-mbstring`, and may install `kariricode/exception`
-  3.0. If your code uses the concrete exceptions of that package, read its
-  upgrade guide first, or require `^2.0.3` in your project.
+- Composer now requires `ext-mbstring` and, from 5.1.0 on,
+  `kariricode/exception` ^3.0. If your code uses the concrete exceptions of that
+  package, read its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30)
+  first. An application that still needs 2.x stays on 5.0.0, the last release
+  that accepts it.
 
 ## Development
 
