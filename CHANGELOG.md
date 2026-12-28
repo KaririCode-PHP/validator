@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Documentation
+
+- The README opens with what the library is for, its use cases and its feature
+  families (Specification 4.11.0 §17.2, E-101). *Limits* says that fields outside
+  the rule map are not reported, and *Errors* names the class of each code.
+
 ## [5.0.0] — Unreleased
 
 ### Breaking changes prepared for 5.0
@@ -14,7 +20,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and the package-wide ValidatorException contract (ADR-010, ADR-011).
 - Three previously deprecated public constructors are private. Remove
   the five legacy factories that accepted arbitrary text or repeated the
-  rejected parameter. See the next-major migration guide in README.
+  rejected parameter. See *Upgrading* in the README.
 - All public API types have executable examples, including actual rejection,
   validation, result, observer and integration behavior.
 
