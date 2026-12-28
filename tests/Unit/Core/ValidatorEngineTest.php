@@ -304,6 +304,31 @@ final class ValidatorEngineTest extends TestCase
     }
 
     #[Test]
+    public function numericAliasesRemainStringsInRegistrationOrder(): void
+    {
+        $registry = new InMemoryRuleRegistry();
+        $rule = new EmailRule();
+        foreach (['123', '001', '-2', '0', 'mail'] as $alias) {
+            $registry->register($alias, $rule);
+            self::assertSame($rule, $registry->resolve($alias));
+            self::assertTrue($registry->has($alias));
+        }
+
+        self::assertSame(['123', '001', '-2', '0', 'mail'], $registry->aliases());
+    }
+
+    #[Test]
+    public function numericFieldNamesRemainStringsInTheFailureList(): void
+    {
+        $result = (new ValidatorEngine())->validate([3 => '', '03' => ''], [3 => ['required'], '03' => ['required']]);
+
+        self::assertSame(['3', '03'], $result->failedFields());
+        self::assertSame('3', $result->errors[0]->field);
+        self::assertSame('03', $result->errors[1]->field);
+        self::assertSame([3, '03'], array_keys($result->messages()));
+    }
+
+    #[Test]
     public function theRegistryKeepsRulesByAlias(): void
     {
         $registry = new InMemoryRuleRegistry();

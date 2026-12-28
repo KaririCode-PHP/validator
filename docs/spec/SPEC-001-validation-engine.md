@@ -117,6 +117,10 @@ Invariants:
 | INV-008 | A field whose rules include `nullable` and whose value is null runs no rule. |
 | INV-009 | Results are immutable. |
 
+Failure field names and registry alias lists are strings, including
+canonical numeric names. The message map follows PHP array-key coercion
+for canonical numeric string names; `failedFields()` returns string names.
+
 Messages: the resolver receives the violation's code and message and
 the parameters plus `field`. `DefaultMessageResolver` uses the locale
 asked for, else the configured one, then `en`, then the fallback;

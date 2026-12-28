@@ -97,7 +97,7 @@ use KaririCode\Validator\Core\Rule\Type\TypeRule;
  */
 final class InMemoryRuleRegistry implements RuleRegistry
 {
-    /** @var array<string, ValidationRule> */
+    /** @var array<array-key, ValidationRule> PHP canonicalizes numeric string keys. */
     private array $rules = [];
 
     /**
@@ -160,10 +160,16 @@ final class InMemoryRuleRegistry implements RuleRegistry
         return isset($this->rules[$alias]);
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * Registration order is preserved; canonical integer array keys are
+     * converted back to strings.
+     */
     #[\Override]
     public function aliases(): array
     {
-        return array_keys($this->rules);
+        return array_map(strval(...), array_keys($this->rules));
     }
 
     /**

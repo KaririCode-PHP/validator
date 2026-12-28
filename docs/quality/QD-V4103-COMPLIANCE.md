@@ -161,13 +161,49 @@ or analyzer overrides were introduced. Existing documented E-077
 limitations remain in ADR-010; the two soft public-method budgets remain
 visible. The G6 verdict is not carried from a predecessor.
 
+## String names and PHP array-key contract
+
+The independent member review reproduced two existing type-contract
+violations: registering alias `"123"` yielded integer `123` in the alias
+list, and validating a numeric field name yielded an integer in the
+failed-field list even though ValidationError's stored field was a string.
+The approved Validator 5.0 follow-up normalizes the two public lists to
+strings, without changing alias lookup, error ordering or the message
+map's native PHP key coercion. The message projection's reference type
+now correctly permits integer and string array keys. Regression tests
+exercise canonical numeric, leading-zero and negative names and repeated
+errors, including real engine validation.
+
+The resulting candidate (before writing this evidence note) passed
+DevKit 1.14.0 style, maximum PHPStan, serial Psalm, 694 tests / 8,628
+assertions, 51 executable examples, validation and documentation integrity
+checks; complexity 321 methods, zero breaches (the historical two soft
+warnings remain), performance audit 96 files / zero findings.
+Full Xdebug 3.4.5 instrumentation on PHP 8.4.29 returned 770/770 lines
+(100%), 863/894 branches (96.53%) and 500/843 paths (59.31%, informative).
+
+The unchanged mutation campaign generated 1,265 mutants: 1,263 direct
+kills, one mathematically equivalent Luhn mutation and the same generated
+ternary error. Both new mutants are directly killed; MSI and covered MSI
+99.92%, mutation coverage 100%, no timeout. No threshold changed.
+
+The formal 8.4.28 OCI runtime and Valgrind 3.24.0 from the dependency
+matrix repeated the unchanged performance gate: OPcache 142,788,085
+instructions (−3.5275% versus the locked reference), JIT 110,445,416
+(−2.5249%), zero GC runs. The prior v3 A/B measurement differed by only
+4,000 instructions in either direction, within the unchanged 1% gate.
+DevKit evidence digest:
+`a4e7bde8e1ab1e56e4c56d1e3c13d9bdcf0da73587f0bb571d28188da9beae99`.
+The measurement preceded the documentation of the results; final hosted
+CI and source-bound G6 must still run on the successor.
+
 ## Production-readiness gates (§29.3)
 
 - G1: incomplete until G6 and the final documentary revision's ordinary checks finish.
-- G2: runnable example repair verified, but reviewer content criteria C1–C5 remain open and unscored.
-- G3: strict exception split and production-example changes reviewed in scope; independent no-P0 whole-candidate review remains open and unscored.
+- G2: independent content review of the public type/member references, required documents and executable examples completed in scope; self-evident members inherit adequate type/interface references. The reviewer judgment is not an automated score (E-006).
+- G3: independent design review of the strict exception split, runtime boundaries and documented changes found no P0; the reproduced numeric-name defects were corrected and retested. This manual review is not an automated score.
 - G4: PASS, ARFA and ASVS levels declared.
-- G5: conformance and complexity pass; final known-antipattern disposition remains to be reviewed.
+- G5: conformance and complexity pass. The independent review found no known forbidden pattern in the reviewed source; the existing documented E-077 analyzer limitations and soft public-method warnings remain visible. The strict concrete exception contract has no historical shape exemptions.
 - G6: BLOCKED, exact final candidate owner evidence pending.
 
 ## Reproduction and provenance

@@ -68,6 +68,16 @@ interface RuleRegistry
     public function has(string $alias): bool;
 
     /**
+     * List all registered aliases as strings.
+     *
+     * Preconditions: none; numeric aliases remain their exact string names.
+     *
+     * Thread-safety: Implementations decide; finish registration before sharing.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-001; SPEC-001 §3.
+     *
      * @return list<string>
      */
     public function aliases(): array;

@@ -99,18 +99,30 @@ final readonly class ValidationResult implements ValidationResultContract
     }
 
     /**
+     * List distinct failed field names in their first-failure order.
+     *
+     * Preconditions: none; canonical integer keys in the message projection
+     * are converted back to string field names.
+     *
+     * Thread-safety: Immutable.
+     *
+     * Side effects: none.
+     *
+     * References: ADR-002; SPEC-001 §6.
+     *
      * @return list<string>
      */
     public function failedFields(): array
     {
-        return array_keys($this->messages());
+        return array_map(strval(...), array_keys($this->messages()));
     }
 
     /**
      * Project localized messages by failed field for presentation.
      *
      * Preconditions: Messages retain their failure order inside each field; fields appear as first
-     * encountered.
+     * encountered. PHP canonicalizes numeric string array keys to integers;
+     * use failedFields() for a list of string names.
      *
      * Thread-safety: Immutable.
      *
@@ -118,7 +130,7 @@ final readonly class ValidationResult implements ValidationResultContract
      *
      * References: ADR-005; SPEC-001 §6.
      *
-     * @return array<string, list<string>> field => messages, fields in the order they failed
+     * @return array<array-key, list<string>> field => messages, fields in the order they failed
      */
     public function messages(): array
     {
