@@ -40,6 +40,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   including numeric names. The message map retains PHP's normal array-key
   behavior and is documented accordingly.
 
+## [4.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [4.2.0] - 2026-12-18
 
 ### Added
