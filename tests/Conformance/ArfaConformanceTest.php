@@ -437,10 +437,10 @@ final class ArfaConformanceTest extends TestCase
             'Spec V4.3.3 E-044 and gate G4',
         );
 
-        // Spec V4.3.3 §31: PHP and the integrator packages only;
+        // Spec V4.3.3 §31: PHP, its extensions and the integrator packages only;
         // kariricode/property-inspector is a suggestion (ADR-003).
         self::assertSame(
-            ['php' => '^8.4', 'kariricode/contract' => '^2.13', 'kariricode/exception' => '^2.0.3 || ^3.0'],
+            ['php' => '^8.4', 'ext-mbstring' => '*', 'kariricode/contract' => '^2.13', 'kariricode/exception' => '^2.0.3 || ^3.0'],
             self::at($composer, 'require'),
         );
         self::assertSame(['kariricode/property-inspector'], array_keys((array) self::at($composer, 'suggest')));
