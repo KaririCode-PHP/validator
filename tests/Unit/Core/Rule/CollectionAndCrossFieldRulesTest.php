@@ -103,6 +103,17 @@ final class CollectionAndCrossFieldRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
+    public function uniqueRejectsAnArrayItCannotSerialize(): void
+    {
+        $rule = new UniqueElementsRule();
+        $callback = static fn(): int => 1;
+
+        self::assertFalse($rule->validate([['callback' => $callback]], self::context()));
+        self::assertTrue($rule->validate([$callback], self::context()));
+    }
+
+    #[Test]
     public function violationsNameTheirCodes(): void
     {
         self::assertViolation('collection.count_min', new CountRule(), ['min' => 1]);

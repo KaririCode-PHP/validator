@@ -77,7 +77,7 @@ client ─► data ─► ValidatorEngine ─► rules (pure functions of value,
 | A value passing with a trailing newline or surrounding text | Every pattern anchors with `\A` and `\z`; `cpf`, `cep`, `pis`, `cnpj` match their format exactly instead of stripping characters | Rules that normalize on purpose (`iban`, `bic`, `luhn`) say so in SPEC-002; the numeric rules accept whitespace around a number, a trailing newline included, so convert the value before you store it | V2.2.1 |
 | Links to `javascript:`, `data:` or `file:` URLs | `url` allows http and https unless `schemes` lists others | Where the link points (SSRF, open redirects) is the application's check | V1.2.2, V2.2.1 |
 | A rule that stops checking because of a typo | Missing or mistyped parameters, unknown aliases and types, malformed definitions throw with a VAL code; rules read parameters before values | A rule left out of the map is not detected | V2.2.1 |
-| Input that makes a rule throw instead of fail | A date with a null byte, for which PHP throws a `ValueError`, is not a date and fails the rule | `unique` throws when an item is an array that holds an object PHP cannot serialize, such as an uploaded file; a rule the application registers must return false for input it does not accept | V2.2.1 |
+| Input that makes a rule throw instead of fail | A date with a null byte fails the date rule; an item whose serialization throws fails `unique` | A rule the application registers must return false for input it does not accept | V2.2.1 |
 | Unbounded work | Rules loop over characters or items once; `pattern` returns false when PCRE hits its backtracking limit instead of passing | The size of the input is bounded by the transport; a pattern the application writes can still be slow up to that limit | V1.3 (ReDoS) |
 | Messages leaking input | Messages name fields and the rule's parameters, never the value; exception messages quote identifiers through kariricode/exception, which neutralizes control characters | Messages are plain text: HTML rendering must escape them | V16.5.1 |
 | Values compared loosely | `choice`, `equal_to`, `same_as`, `unique` compare by type and value; numbers exclude booleans, INF and NAN | — | V2.2.1 |
@@ -92,7 +92,7 @@ Level 2 is the target. The controls above map to these tests:
 | Anchored patterns, exact document formats | `StringRulesTest` (trailing newline cases), `DocumentRulesTest::anInvalidDocumentIsRejected` |
 | URL schemes | `StringRulesTest` (`url:` cases) |
 | Misconfiguration throws | `misconfiguredRulesThrow` in the string, numeric, date and type, and collection suites, `LogicRulesTest::choiceNeedsANonEmptyList` and `compositesNeedAtLeastOneRule`, `ValidatorEngineTest::malformedDefinitionsAreRefused`, `RuleContextTest` |
-| Pathological input fails closed | `StringRulesTest` (`pattern: invalid UTF-8 under /u`), `DateAndTypeRulesTest::aDateWithANullByteIsRejected` |
+| Pathological input fails closed | `StringRulesTest` (`pattern: invalid UTF-8 under /u`), `DateAndTypeRulesTest::aDateWithANullByteIsRejected`, `CollectionAndCrossFieldRulesTest::uniqueRejectsAnArrayItCannotSerialize` |
 | A pipeline stops at invalid input | `IntegrationTest::theProcessorStopsAtInvalidInput`, `theProcessorValidatesArraysOnly` |
 | Messages without values | `MessagesTest`, `ExceptionsTest` |
 | Strict comparisons | `LogicRulesTest` (choice), `NumericRulesTest`, `CollectionAndCrossFieldRulesTest` |
