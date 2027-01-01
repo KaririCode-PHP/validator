@@ -1,6 +1,6 @@
 # SPEC-002: KaririCode\Validator 5.0 — Rule Reference
 
-- **Version:** 5.1.0
+- **Version:** 5.1.1
 - **Rules:** 57; 52 registered by alias in `InMemoryRuleRegistry::withDefaults()`, 5 built in code
 
 Every rule returns false for value types it does not handle and reads

@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [5.1.1] - 2027-01-01
+
 ### Fixed
 
 - `unique` fails instead of throwing when an array contains an object
