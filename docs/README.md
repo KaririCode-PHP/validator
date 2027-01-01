@@ -32,7 +32,7 @@ kariricode/contract container ─► ValidatorServiceProvider: registry, resolve
 | [ADR-009](adr/ADR-009-declared-parameter-names.md) | Rules declare the parameter names they read; the engine refuses any other |
 | [ADR-010](adr/ADR-010-specification-4.8.1-failures-and-a-validate-lane.md) | Specification 4.8.1: one rule per named constructor, typed failure data, a validate lane |
 | [ADR-011](adr/ADR-011-strict-exception-contract-5.md) | Strict one-code-per-concrete-exception contract for 5.0.0 |
-| [QD-V4110-COMPLIANCE](quality/QD-V4110-COMPLIANCE.md) | Gate results of 5.1.0 against Specification 4.11.0 |
+| [QD-V4110-COMPLIANCE](quality/QD-V4110-COMPLIANCE.md) | Gate results of 5.1.1 against Specification 4.11.0 |
 | [QD-V4103-COMPLIANCE](quality/QD-V4103-COMPLIANCE.md) | Measured gate results of 5.0.0 against Specification 4.10.3 |
 | [SPEC-001](spec/SPEC-001-validation-engine.md) | The engine: context, definitions, results, attributes, configuration |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 57 rules |
