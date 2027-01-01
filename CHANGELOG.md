@@ -6,8 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `unique` fails instead of throwing when an array contains an object
+  that cannot be serialized (#21).
+
 ### Documentation
 
+- SPEC-002 §3 documents the precision limit of `range` for integer
+  strings outside the native integer range (#21).
 - SPEC-001 calls ARFA level 1 by its name in the standard, Core.
 
 ## [5.1.0] - 2026-12-28

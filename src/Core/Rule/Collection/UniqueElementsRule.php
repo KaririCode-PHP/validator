@@ -8,6 +8,7 @@ use KaririCode\Validator\Contract\DeclaresParameters;
 use KaririCode\Validator\Contract\ValidationContext;
 use KaririCode\Validator\Contract\ValidationRule;
 use KaririCode\Validator\Core\Result\Violation;
+use Throwable;
 
 // ── Rule: UniqueElementsRule ─────────────────────────────────────────
 // An array without repeated items.
@@ -17,7 +18,7 @@ use KaririCode\Validator\Core\Result\Violation;
  * Fails when two items are identical: scalars and arrays compare by
  * type and value (1, "1" and 1.0 are three items), objects by identity.
  *
- * Preconditions: none; non-arrays fail.
+ * Preconditions: none; non-arrays and items that cannot be compared fail.
  *
  * Thread-safety: stateless.
  *
@@ -40,9 +41,25 @@ final readonly class UniqueElementsRule implements ValidationRule, DeclaresParam
             return false;
         }
 
-        $keys = array_map(static fn(mixed $item): int|string => is_object($item) ? spl_object_id($item) : serialize($item), $value);
+        $seen = [];
 
-        return count(array_unique($keys)) === count($keys);
+        /** @var mixed $item Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
+        foreach ($value as $item) {
+            try {
+                $key = is_object($item) ? spl_object_id($item) : serialize($item);
+            } catch (Throwable) {
+                // A nested object can refuse serialization or throw from __serialize().
+                return false;
+            }
+
+            if (isset($seen[$key])) {
+                return false;
+            }
+
+            $seen[$key] = $key;
+        }
+
+        return true;
     }
 
     #[\Override]

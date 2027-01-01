@@ -52,7 +52,11 @@ Every pattern anchors with `\A` and `\z`: a trailing newline fails.
 
 A number is an int, a finite float or a numeric string; booleans, INF
 and NAN are not (`Core\NumericValue`). Integers are compared as
-integers.
+integers. An integer string outside `PHP_INT_MIN` to `PHP_INT_MAX` is
+read as a float, so `range` cannot distinguish every adjacent value.
+For example, on 64-bit PHP, `'9223372036854775808'` passes a maximum
+of `PHP_INT_MAX`. For integer strings, combine `integer` with `range`
+to reject values that do not fit a native int.
 
 | Alias | Parameters | Passes | Code |
 |---|---|---|---|
@@ -103,7 +107,7 @@ as instants.
 | Alias / class | Parameters | Passes | Code |
 |---|---|---|---|
 | count | `min`, `max` (int, at least one) | an array or Countable within inclusive bounds | collection.count, collection.count_min, collection.count_max |
-| unique | — | no two identical items: scalars and arrays by type and value, objects by identity | collection.unique |
+| unique | — | no two identical items: scalars and arrays by type and value, objects by identity; fails if serializing an item throws | collection.unique |
 | key_exists | `key` (int or string) | `array_key_exists()` | collection.key_exists |
 | EachRule | inner rule | an array whose every item passes; `[]` passes | collection.each |
 
