@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `kariricode/contract` ^3.0 is required, and 2.x is no longer accepted. This package used none of the types
+  that 3.0 removes, so nothing else changes with it. While another package of a project asks for 2.x,
+  Composer keeps the release before this one.
+
 ## [5.1.1] - 2027-01-01
 
 ### Fixed

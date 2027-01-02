@@ -121,7 +121,7 @@ convert it use
 ## Requirements
 
 - PHP 8.4 or later.
-- `kariricode/contract` ^2.13 and `kariricode/exception` ^3.0. Composer
+- `kariricode/contract` ^3.0 and `kariricode/exception` ^3.0. Composer
   installs both.
 - Optional: `kariricode/property-inspector` ^4.0, to validate objects by
   attributes.
